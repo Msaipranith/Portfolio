@@ -652,20 +652,243 @@ html.theme-light .skill-card-badge--learning {
 }
 
 /* -------------------------------------------------------------
- * 5. SELECTED PROJECTS FOLLOW HOVER THUMBNAIL EFFECT
+ * 5. PERSONAL PROJECTS CARDS & GITHUB STATS
  * ------------------------------------------------------------- */
-.project-item {
-  position: relative;
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  cursor: none;
-  border-bottom: 1px solid hsl(var(--border));
+.personal-projects-wrap {
+  margin-top: 4.5rem;
+  padding-top: 3.5rem;
+  border-top: 1px solid hsl(var(--border) / 0.75);
 }
 
-#project-hover-container {
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  border-radius: 4px;
+.personal-projects-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.personal-projects-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .personal-projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.personal-project-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid hsl(var(--border));
+  background: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+  transition: border-color 0.28s ease, background-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+  min-width: 0;
+}
+
+.personal-project-card:hover {
+  border-color: hsl(var(--primary) / 0.55);
+  background: rgba(255, 255, 255, 0.035);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 240, 76, 0.06);
+}
+
+.personal-project-card--featured {
+  border-color: hsl(var(--primary) / 0.35);
+}
+
+.personal-card-media {
+  position: relative;
+  height: 175px;
+  overflow: hidden;
+  border-bottom: 1px solid hsl(var(--border) / 0.8);
+}
+
+.personal-card-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.65) 100%);
+  pointer-events: none;
+}
+
+.personal-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.personal-project-card:hover .personal-card-media img {
+  transform: scale(1.04);
+}
+
+.personal-card-badges {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.personal-badge {
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(12, 12, 14, 0.78);
+  color: #f3f4f6;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.personal-badge--featured {
+  border-color: hsl(var(--primary) / 0.55);
+  background: rgba(0, 24, 10, 0.82);
+  color: hsl(var(--primary));
+}
+
+.personal-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.4rem 1.5rem 1.5rem;
+}
+
+.personal-card-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: hsl(var(--foreground));
+  margin: 0 0 0.5rem 0;
+}
+
+.personal-card-desc {
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: hsl(var(--body-foreground));
+  margin: 0 0 1rem 0;
+}
+
+.personal-card-features {
+  margin-bottom: 1rem;
+}
+
+.personal-feature-list {
+  margin: 0.35rem 0 0 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: hsl(var(--muted-foreground));
+}
+
+.personal-feature-list li::marker {
+  color: hsl(var(--primary));
+}
+
+.personal-card-stack {
+  margin-bottom: 1.15rem;
+}
+
+.repo-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid hsl(var(--border) / 0.8);
+  background: rgba(255, 255, 255, 0.02);
+  margin-top: auto;
+  margin-bottom: 1rem;
+  font-size: 0.76rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: hsl(var(--muted-foreground));
+}
+
+.repo-stat-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.repo-stat-item[hidden] {
+  display: none;
+}
+
+.repo-lang-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: hsl(var(--primary));
+}
+
+.repo-fallback-label {
+  margin-left: auto;
+}
+
+.personal-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.personal-btn {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0.62rem 1rem;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.personal-btn[hidden] {
+  display: none;
+}
+
+.personal-btn-primary {
+  border: 1px solid hsl(var(--primary) / 0.65);
+  background: hsl(var(--primary) / 0.06);
+  color: hsl(var(--primary));
+}
+
+.personal-btn-primary:hover {
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.personal-btn-secondary {
+  border: 1px solid hsl(var(--border));
+  background: transparent;
+  color: hsl(var(--foreground));
+}
+
+.personal-btn-secondary:hover {
+  border-color: hsl(var(--primary));
+  color: hsl(var(--primary));
 }
 
 /* Enterprise Engineering Case Study Cards */
@@ -1968,9 +2191,22 @@ html.theme-light .case-modal-section {
   border-color: hsl(214 22% 86%);
 }
 
-/* ── Light mode: project hover thumbnail shadow ── */
-html.theme-light #project-hover-container {
-  box-shadow: 0 10px 40px rgba(30, 50, 90, 0.2);
+/* ── Light mode: personal project cards & repo stats ── */
+html.theme-light .personal-project-card {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: hsl(214 22% 86%);
+  box-shadow: 0 6px 24px rgba(30, 50, 90, 0.06);
+}
+
+html.theme-light .personal-project-card:hover {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: hsl(var(--primary));
+  box-shadow: 0 12px 32px rgba(22, 153, 90, 0.12);
+}
+
+html.theme-light .repo-stats-bar {
+  background: rgba(248, 250, 252, 0.92);
+  border-color: hsl(214 22% 86%);
 }
 
 /* ── Light mode: footer social buttons ── */

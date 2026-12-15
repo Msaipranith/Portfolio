@@ -196,78 +196,133 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ==========================================================
-   * 6. PROJECT LIST CARDS IMAGE FOLLOW PARALLAX
+   * 6. GITHUB REPOSITORY STATS (PERSONAL PROJECTS)
+   * Fetches stars, forks, primary language, and optional homepage
+   * with sessionStorage caching and graceful fallback.
    * ========================================================== */
-  const projectsWrapper = document.querySelector('.group\\/projects');
-  const hoverContainer = document.getElementById('project-hover-container');
-  const projectItems = document.querySelectorAll('.project-item');
-  const projectImages = document.querySelectorAll('.project-img');
+  (function initGitHubRepoStats() {
+    const cards = document.querySelectorAll('.personal-project-card');
+    if (!cards.length) return;
 
-  if (projectsWrapper && hoverContainer) {
-    // Reveal hover container on projects enter
-    projectsWrapper.addEventListener('mouseenter', () => {
-      gsap.to(hoverContainer, {
-        opacity: 1,
-        scale: 1,
-        duration: 0.3,
-        ease: 'power2.out'
-      });
-    });
+    const CACHE_KEY = 'portfolio_gh_repo_stats_v1';
+    const CACHE_TTL_MS = 15 * 60 * 1000;
 
-    // Hide hover container on projects exit
-    projectsWrapper.addEventListener('mouseleave', () => {
-      gsap.to(hoverContainer, {
-        opacity: 0,
-        scale: 0.8,
-        duration: 0.3,
-        ease: 'power2.in'
-      });
-    });
-
-    // Move hover container following mouse — always to the right, clamped vertically
-    projectsWrapper.addEventListener('mousemove', (e) => {
-      const popupW = hoverContainer.offsetWidth;
-      const popupH = hoverContainer.offsetHeight;
-      const margin = 16;
-
-      // Always to the right of cursor
-      let xPos = e.clientX + 24;
-
-      // If popup overflows right edge, pin it to the right margin instead
-      if (xPos + popupW + margin > window.innerWidth) {
-        xPos = window.innerWidth - popupW - margin;
+    function readCache() {
+      try {
+        const raw = sessionStorage.getItem(CACHE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return {};
+        return parsed;
+      } catch (_) {
+        return {};
       }
+    }
 
-      // Center popup vertically on cursor, clamped to viewport
-      let yPos = e.clientY - popupH / 2;
-      if (yPos < margin) yPos = margin;
-      if (yPos + popupH + margin > window.innerHeight) {
-        yPos = window.innerHeight - popupH - margin;
+    function writeCache(cache) {
+      try {
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify(cache));
+      } catch (_) {
+        // Ignore storage restrictions
       }
+    }
 
-      gsap.to(hoverContainer, {
-        left: xPos,
-        top: yPos,
-        duration: 0.2,
-        ease: 'power2.out'
-      });
-    });
-
-    // Trigger image display transitions based on hovered project item index
-    projectItems.forEach(item => {
-      item.addEventListener('mouseenter', () => {
-        const itemIndex = parseInt(item.getAttribute('data-index'), 10);
-        
-        projectImages.forEach((img, idx) => {
-          if (idx === itemIndex) {
-            gsap.to(img, { opacity: 1, duration: 0.35, ease: 'power2.out' });
-          } else {
-            gsap.to(img, { opacity: 0, duration: 0.35, ease: 'power2.out' });
-          }
+    async function fetchJson(url) {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 5000) : null;
+      try {
+        const res = await fetch(url, {
+          method: 'GET',
+          signal: controller ? controller.signal : undefined
         });
-      });
-    });
-  }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
+    function applyRepoToCard(card, repo) {
+      if (!repo || typeof repo !== 'object') return;
+
+      const langText = card.querySelector('.repo-lang-text');
+      const starsWrap = card.querySelector('.repo-stars');
+      const starsCount = card.querySelector('.repo-stars-count');
+      const forksWrap = card.querySelector('.repo-forks');
+      const forksCount = card.querySelector('.repo-forks-count');
+      const fallbackLabel = card.querySelector('.repo-fallback-label');
+      const repoBtn = card.querySelector('.repo-link-btn');
+      const repoBtnLabel = card.querySelector('.repo-btn-label');
+      const demoBtn = card.querySelector('.repo-demo-btn');
+
+      if (langText && repo.language) {
+        langText.textContent = repo.language;
+      }
+      if (starsWrap && starsCount && typeof repo.stargazers_count === 'number') {
+        starsCount.textContent = String(repo.stargazers_count);
+        starsWrap.hidden = false;
+      }
+      if (forksWrap && forksCount && typeof repo.forks_count === 'number') {
+        forksCount.textContent = String(repo.forks_count);
+        forksWrap.hidden = false;
+      }
+      if (fallbackLabel && (typeof repo.stargazers_count === 'number' || typeof repo.forks_count === 'number')) {
+        fallbackLabel.hidden = true;
+      }
+      if (repoBtn && repo.html_url) {
+        repoBtn.href = repo.html_url;
+        if (repoBtnLabel) repoBtnLabel.textContent = 'GitHub Repository';
+      }
+      if (demoBtn && typeof repo.homepage === 'string' && /^https?:\/\//i.test(repo.homepage.trim())) {
+        demoBtn.href = repo.homepage.trim();
+        demoBtn.hidden = false;
+      }
+    }
+
+    async function loadCardStats(card) {
+      const cache = readCache();
+      const now = Date.now();
+      const exactRepo = card.getAttribute('data-github-repo');
+      const ghUser = card.getAttribute('data-github-user');
+      const matchToken = (card.getAttribute('data-repo-match') || '').toLowerCase();
+
+      const cacheId = exactRepo || `${ghUser}:${matchToken}`;
+      const cached = cache[cacheId];
+      if (cached && now - cached.ts < CACHE_TTL_MS && cached.data) {
+        applyRepoToCard(card, cached.data);
+        return;
+      }
+
+      try {
+        let repoData = null;
+        if (exactRepo) {
+          repoData = await fetchJson(`https://api.github.com/repos/${exactRepo}`);
+        } else if (ghUser && matchToken) {
+          const repos = await fetchJson(`https://api.github.com/users/${ghUser}/repos?per_page=100&sort=updated`);
+          if (Array.isArray(repos)) {
+            repoData = repos.find(r => r && typeof r.name === 'string' && r.name.toLowerCase().includes(matchToken)) || null;
+          }
+        }
+
+        if (repoData) {
+          const snapshot = {
+            language: repoData.language,
+            stargazers_count: repoData.stargazers_count,
+            forks_count: repoData.forks_count,
+            html_url: repoData.html_url,
+            homepage: repoData.homepage
+          };
+          cache[cacheId] = { ts: now, data: snapshot };
+          writeCache(cache);
+          applyRepoToCard(card, snapshot);
+        }
+      } catch (_) {
+        // Graceful fallback: keep static verified Java & GitHub link
+      }
+    }
+
+    cards.forEach(loadCardStats);
+  }());
 
   /* ==========================================================
    * 7. SCROLL TRIGGER REVEAL ARRAYS

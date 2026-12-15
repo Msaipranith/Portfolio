@@ -1588,121 +1588,178 @@
                     </article>
                   </div>
 
-                  <!-- ── PERSONAL PROJECTS (Preserved) ── -->
-                  <div class="group/projects relative slide-reveal mt-16">
-                    <div class="pt-4 pb-6">
-                      <p class="text-xs uppercase tracking-widest text-primary font-medium">Personal Projects</p>
+                  <!-- ── PERSONAL PROJECTS ── -->
+                  <div class="personal-projects-wrap slide-reveal">
+                    <div class="personal-projects-header">
+                      <div>
+                        <p class="text-xs uppercase tracking-widest text-primary font-medium mb-1">Personal Projects</p>
+                        <h3 class="text-2xl sm:text-3xl font-anton uppercase tracking-wide text-foreground">
+                          Independent &amp; Open-Source Builds
+                        </h3>
+                      </div>
+                      <p class="text-xs sm:text-sm text-muted-foreground font-mono">
+                        Hands-on backend &amp; full-stack engineering
+                      </p>
                     </div>
 
-                    <!-- Floating Thumbnail Follow cursor element for personal projects -->
-                    <div
-                      class="max-md:hidden fixed z-[999] pointer-events-none overflow-hidden opacity-0 rounded-lg shadow-2xl"
-                      style="width: 320px; height: 220px;" id="project-hover-container">
-                      <img alt="Reservation Management System" loading="lazy" width="400" height="500"
-                        class="absolute inset-0 transition-all duration-500 w-full h-full object-cover project-img opacity-0"
-                        src="assets/banner.jpg" />
-                      <img alt="Task Management" loading="lazy" width="400" height="500"
-                        class="absolute inset-0 transition-all duration-500 w-full h-full object-cover project-img opacity-0"
-                        src="assets/Task_management-3-1.webp" />
-                    </div>
-
-                    <div class="flex flex-col max-md:gap-10">
-                      <!-- Personal Project 1 — Reservation Management System -->
-                      <div
-                        class="project-item group leading-none py-5 md:border-b first:!pt-0 last:pb-0 last:border-none md:group-hover/projects:opacity-30 md:hover:!opacity-100 transition-all"
-                        data-index="0">
-                        <div class="flex gap-2 md:gap-5">
-                          <div class="font-anton text-muted-foreground text-xl">_ 01 .</div>
-                          <div class="flex-1">
-                            <h4
-                              class="text-4xl xs:text-6xl flex gap-4 font-anton transition-all duration-700 bg-gradient-to-r from-primary to-foreground from-[50%] to-[50%] bg-[length:200%] bg-right bg-clip-text text-transparent group-hover:bg-left">
-                              Reservation System
-                              <a href="https://github.com/Msaipranith/reservation-management-system" target="_blank"
-                                rel="noopener noreferrer"
-                                class="text-foreground opacity-0 group-hover:opacity-100 transition-all"
-                                aria-label="View on GitHub">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24"
-                                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round">
-                                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                  <path d="M10 14 21 3"></path>
-                                  <path d="M15 3h6v6"></path>
-                                </svg>
-                              </a>
-                            </h4>
-                            <div class="mt-2 flex flex-wrap gap-3 text-muted-foreground text-xs font-medium">
-                              <div class="gap-3 flex items-center">
-                                <span>Java &amp; Spring Boot</span>
-                                <span class="inline-block size-2 rounded-full bg-background-light"></span>
-                              </div>
-                              <div class="gap-3 flex items-center">
-                                <span>HTML &amp; CSS</span>
-                                <span class="inline-block size-2 rounded-full bg-background-light"></span>
-                              </div>
-                              <div class="gap-3 flex items-center">
-                                <span>REST APIs</span>
-                                <span class="inline-block size-2 rounded-full bg-background-light"></span>
-                              </div>
-                              <div class="gap-3 flex items-center">
-                                <span>H2 / MySQL</span>
-                              </div>
-                            </div>
-                            <p class="mt-2 text-xs text-muted-foreground max-w-xl leading-relaxed">
-                              A full-stack reservation management application built with Spring Boot. Handles booking
-                              workflows, manages customer reservations, and exposes RESTful endpoints for frontend
-                              integration.
-                            </p>
+                    <div class="personal-projects-grid" aria-label="Personal Projects">
+                      <!-- Personal Project 1 — Reservation Management System (Featured) -->
+                      <article class="personal-project-card personal-project-card--featured slide-up"
+                        data-github-repo="Msaipranith/reservation-management-system">
+                        <div class="personal-card-media">
+                          <img src="assets/banner.jpg" alt="Reservation Management System preview" loading="lazy" />
+                          <div class="personal-card-badges">
+                            <span class="personal-badge personal-badge--featured">Featured</span>
+                            <span class="personal-badge personal-badge--status">Completed</span>
                           </div>
                         </div>
-                      </div>
 
-                      <!-- Personal Project 2 — Task Management -->
-                      <div
-                        class="project-item group leading-none py-5 md:border-b first:!pt-0 last:pb-0 last:border-none md:group-hover/projects:opacity-30 md:hover:!opacity-100 transition-all"
-                        data-index="1">
-                        <div class="flex gap-2 md:gap-5">
-                          <div class="font-anton text-muted-foreground text-xl">_ 02 .</div>
-                          <div class="flex-1">
-                            <h4
-                              class="text-4xl xs:text-6xl flex gap-4 font-anton transition-all duration-700 bg-gradient-to-r from-primary to-foreground from-[50%] to-[50%] bg-[length:200%] bg-right bg-clip-text text-transparent group-hover:bg-left">
-                              Task Management
-                              <a href="https://github.com/Msaipranith" target="_blank" rel="noopener noreferrer"
-                                class="text-foreground opacity-0 group-hover:opacity-100 transition-all"
-                                aria-label="View on GitHub">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24"
-                                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round">
-                                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                  <path d="M10 14 21 3"></path>
-                                  <path d="M15 3h6v6"></path>
-                                </svg>
-                              </a>
-                            </h4>
-                            <div class="mt-2 flex flex-wrap gap-3 text-muted-foreground text-xs font-medium">
-                              <div class="gap-3 flex items-center">
-                                <span>Java &amp; Spring Boot</span>
-                                <span class="inline-block size-2 rounded-full bg-background-light"></span>
-                              </div>
-                              <div class="gap-3 flex items-center">
-                                <span>Spring Security</span>
-                                <span class="inline-block size-2 rounded-full bg-background-light"></span>
-                              </div>
-                              <div class="gap-3 flex items-center">
-                                <span>REST APIs</span>
-                                <span class="inline-block size-2 rounded-full bg-background-light"></span>
-                              </div>
-                              <div class="gap-3 flex items-center">
-                                <span>MySQL</span>
-                              </div>
-                            </div>
-                            <p class="mt-2 text-xs text-muted-foreground max-w-xl leading-relaxed">
-                              A backend-focused task management system built with Spring Boot and Spring Security.
-                              Supports user authentication, task creation, assignment, priority tracking, and status
-                              updates via secure REST endpoints.
-                            </p>
+                        <div class="personal-card-body">
+                          <h4 class="personal-card-title">Reservation Management System</h4>
+                          <p class="personal-card-desc">
+                            Full-stack reservation management web application built with Spring Boot to handle booking workflows, customer reservations, and RESTful integration.
+                          </p>
+
+                          <div class="personal-card-features">
+                            <h5 class="case-block-heading">Key Features</h5>
+                            <ul class="personal-feature-list">
+                              <li>Customer booking and reservation workflow management</li>
+                              <li>RESTful API endpoints for frontend integration</li>
+                              <li>Relational persistence with H2 and MySQL</li>
+                            </ul>
+                          </div>
+
+                          <div class="personal-card-stack">
+                            <ul class="case-tech-chips" aria-label="Technologies used">
+                              <li>Java</li>
+                              <li>Spring Boot</li>
+                              <li>REST APIs</li>
+                              <li>HTML &amp; CSS</li>
+                              <li>H2 / MySQL</li>
+                            </ul>
+                          </div>
+
+                          <!-- Live GitHub Stats (Graceful Fallback) -->
+                          <div class="repo-stats-bar" aria-label="Repository Metadata">
+                            <span class="repo-stat-item repo-lang">
+                              <span class="repo-lang-dot" aria-hidden="true"></span>
+                              <span class="repo-lang-text">Java</span>
+                            </span>
+                            <span class="repo-stat-item repo-stars" hidden>
+                              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                              </svg>
+                              <span class="repo-stars-count">0</span>
+                            </span>
+                            <span class="repo-stat-item repo-forks" hidden>
+                              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="18" r="3"></circle>
+                                <circle cx="6" cy="6" r="3"></circle>
+                                <circle cx="18" cy="6" r="3"></circle>
+                                <path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"></path>
+                                <path d="M12 12v3"></path>
+                              </svg>
+                              <span class="repo-forks-count">0</span>
+                            </span>
+                            <span class="repo-stat-item repo-fallback-label">Open Source</span>
+                          </div>
+
+                          <div class="personal-card-actions">
+                            <a href="https://github.com/Msaipranith/reservation-management-system" target="_blank"
+                              rel="noopener noreferrer" class="personal-btn personal-btn-primary repo-link-btn">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+                              </svg>
+                              <span class="repo-btn-label">GitHub Repository</span>
+                              <span aria-hidden="true">↗</span>
+                            </a>
+                            <a href="#" target="_blank" rel="noopener noreferrer"
+                              class="personal-btn personal-btn-secondary repo-demo-btn" hidden>
+                              <span>Live Demo</span>
+                              <span aria-hidden="true">↗</span>
+                            </a>
                           </div>
                         </div>
-                      </div>
+                      </article>
+
+                      <!-- Personal Project 2 — Task Management System -->
+                      <article class="personal-project-card slide-up"
+                        data-github-user="Msaipranith" data-repo-match="task">
+                        <div class="personal-card-media">
+                          <img src="assets/Task_management-3-1.webp" alt="Task Management System preview" loading="lazy" />
+                          <div class="personal-card-badges">
+                            <span class="personal-badge">Personal Build</span>
+                            <span class="personal-badge personal-badge--status">Completed</span>
+                          </div>
+                        </div>
+
+                        <div class="personal-card-body">
+                          <h4 class="personal-card-title">Task Management System</h4>
+                          <p class="personal-card-desc">
+                            Backend-focused task management system built with Spring Boot and Spring Security for authenticated task tracking and lifecycle management.
+                          </p>
+
+                          <div class="personal-card-features">
+                            <h5 class="case-block-heading">Key Features</h5>
+                            <ul class="personal-feature-list">
+                              <li>User authentication and secured endpoints with Spring Security</li>
+                              <li>Task creation, assignment, and priority tracking workflows</li>
+                              <li>Status updates persisted via MySQL relational storage</li>
+                            </ul>
+                          </div>
+
+                          <div class="personal-card-stack">
+                            <ul class="case-tech-chips" aria-label="Technologies used">
+                              <li>Java</li>
+                              <li>Spring Boot</li>
+                              <li>Spring Security</li>
+                              <li>REST APIs</li>
+                              <li>MySQL</li>
+                            </ul>
+                          </div>
+
+                          <!-- Live GitHub Stats (Graceful Fallback) -->
+                          <div class="repo-stats-bar" aria-label="Repository Metadata">
+                            <span class="repo-stat-item repo-lang">
+                              <span class="repo-lang-dot" aria-hidden="true"></span>
+                              <span class="repo-lang-text">Java</span>
+                            </span>
+                            <span class="repo-stat-item repo-stars" hidden>
+                              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                              </svg>
+                              <span class="repo-stars-count">0</span>
+                            </span>
+                            <span class="repo-stat-item repo-forks" hidden>
+                              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="18" r="3"></circle>
+                                <circle cx="6" cy="6" r="3"></circle>
+                                <circle cx="18" cy="6" r="3"></circle>
+                                <path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"></path>
+                                <path d="M12 12v3"></path>
+                              </svg>
+                              <span class="repo-forks-count">0</span>
+                            </span>
+                            <span class="repo-stat-item repo-fallback-label">Backend API</span>
+                          </div>
+
+                          <div class="personal-card-actions">
+                            <a href="https://github.com/Msaipranith" target="_blank"
+                              rel="noopener noreferrer" class="personal-btn personal-btn-primary repo-link-btn">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+                              </svg>
+                              <span class="repo-btn-label">View on GitHub</span>
+                              <span aria-hidden="true">↗</span>
+                            </a>
+                            <a href="#" target="_blank" rel="noopener noreferrer"
+                              class="personal-btn personal-btn-secondary repo-demo-btn" hidden>
+                              <span>Live Demo</span>
+                              <span aria-hidden="true">↗</span>
+                            </a>
+                          </div>
+                        </div>
+                      </article>
                     </div>
                   </div>
                 </div>

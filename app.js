@@ -10,11 +10,15 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
   /* ==========================================================
-   * 1. IMMEDIATE HERO REVEAL (ZERO PRELOADER BLOCKING)
+   * 1. DESKTOP GRAIN OVERLAY (NO MOBILE SVG NOISE OVERHEAD)
    * Hero content renders at t=0 for optimal FCP / LCP.
    * ========================================================== */
-  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-    gsap.registerPlugin(ScrollTrigger);
+  const isTouchCursor = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  if (!isTouchCursor && !prefersReducedMotion) {
+    const grainEl = document.createElement('div');
+    grainEl.id = 'grain-overlay';
+    grainEl.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(grainEl);
   }
 
   /* ==========================================================
@@ -46,8 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
       };
   window.__portfolioLenis = lenis;
 
-  if (hasLenis && typeof ScrollTrigger !== 'undefined' && typeof gsap !== 'undefined') {
-    lenis.on('scroll', ScrollTrigger.update);
+  if (hasLenis && typeof gsap !== 'undefined') {
     gsap.ticker.add((time) => {
       if (!document.hidden) lenis.raf(time * 1000);
     });
@@ -58,7 +61,6 @@ document.addEventListener('DOMContentLoaded', () => {
    * 3. FLUID DUAL CUSTOM CURSOR TRACKERS (desktop hover only)
    * Created dynamically on desktop so mobile parses zero extra nodes.
    * ========================================================== */
-  const isTouchCursor = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
   let cursorDot = null;
   let cursorRing = null;
 
@@ -190,21 +192,27 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ==========================================================
-   * 5. FLOATING SCROLLBAR PROGRESS INDICATOR (GPU transform)
+   * 5. FLOATING SCROLLBAR PROGRESS INDICATOR (GPU transform, cached height)
    * ========================================================== */
   const scrollThumb = document.getElementById('scroll-thumb');
   if (scrollThumb) {
+    let maxScroll = Math.max(0, document.documentElement.scrollHeight - document.documentElement.clientHeight);
     let scrollTicking = false;
+
+    const refreshMaxScroll = () => {
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+    };
+    window.__refreshScrollMetrics = refreshMaxScroll;
 
     const updateThumb = () => {
       scrollTicking = false;
       const winScroll = window.scrollY || document.documentElement.scrollTop || 0;
-      const maxScroll = Math.max(0, document.documentElement.scrollHeight - document.documentElement.clientHeight);
       const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, winScroll / maxScroll)) : 0;
       scrollThumb.style.transform = `scaleY(${ratio.toFixed(4)})`;
     };
 
     window.addEventListener('resize', () => {
+      refreshMaxScroll();
       if (!scrollTicking) {
         scrollTicking = true;
         requestAnimationFrame(updateThumb);
@@ -674,11 +682,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const moveX = gsap.quickTo(btn, 'x', { duration: 0.5, ease: 'power3.out' });
     const moveY = gsap.quickTo(btn, 'y', { duration: 0.5, ease: 'power3.out' });
     let isInsideRadius = false;
+    let cachedRect = btn.getBoundingClientRect();
+
+    const updateRect = () => {
+      cachedRect = btn.getBoundingClientRect();
+    };
+    window.addEventListener('load', updateRect, { once: true });
+    window.addEventListener('resize', updateRect, { passive: true });
+    window.addEventListener('scroll', updateRect, { passive: true });
+    btn.addEventListener('mouseenter', updateRect, { passive: true });
 
     window.addEventListener('mousemove', (e) => {
-      const rect = btn.getBoundingClientRect();
-      const cx   = rect.left + rect.width  / 2;
-      const cy   = rect.top  + rect.height / 2;
+      const cx   = cachedRect.left + cachedRect.width  / 2;
+      const cy   = cachedRect.top  + cachedRect.height / 2;
       const dx   = e.clientX - cx;
       const dy   = e.clientY - cy;
       const dist = Math.sqrt(dx * dx + dy * dy);
@@ -1169,8 +1185,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const isOpen = card.classList.toggle('is-open');
         btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
 
-        if (typeof ScrollTrigger !== 'undefined') {
-          setTimeout(() => ScrollTrigger.refresh(), 340);
+        if (typeof window.__refreshScrollMetrics === 'function') {
+          setTimeout(window.__refreshScrollMetrics, 340);
         }
       });
     });
@@ -2102,8 +2118,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (hasStaticCards) {
       section.hidden = false;
       section.querySelectorAll('.slide-reveal').forEach(el => el.classList.add('revealed'));
-      if (typeof ScrollTrigger !== 'undefined') {
-        ScrollTrigger.refresh();
+      if (typeof window.__refreshScrollMetrics === 'function') {
+        window.__refreshScrollMetrics();
       }
     } else {
       section.hidden = true;

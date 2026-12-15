@@ -1723,7 +1723,7 @@ html.theme-light .marquee-section {
  * FOOTER REDESIGN
  * ------------------------------------------------------------- */
 .footer-cta {
-  padding: 6rem 0 3rem;
+  padding: 3.5rem 0 2.5rem;
   position: relative;
   overflow: hidden;
 }
@@ -1732,7 +1732,17 @@ html.theme-light .marquee-section {
   width: 100%;
   height: 1px;
   background: linear-gradient(90deg, transparent, hsl(var(--primary)/0.4), transparent);
-  margin-bottom: 5rem;
+  margin-bottom: 2.75rem;
+}
+
+@media (min-width: 768px) {
+  .footer-cta {
+    padding: 5.5rem 0 3rem;
+  }
+
+  .footer-rule {
+    margin-bottom: 4.5rem;
+  }
 }
 
 .footer-headline-wrap {
@@ -3322,16 +3332,24 @@ html.theme-light .recommendation-card:hover {
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2.25rem;
-  margin-bottom: 4rem;
+  gap: 2rem;
+  margin-bottom: 2.75rem;
   align-items: start;
+  width: 100%;
+  min-width: 0;
 }
 
 @media (min-width: 1024px) {
   .contact-layout {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: 2.75rem;
+    margin-bottom: 4rem;
   }
+}
+
+.contact-info-col {
+  min-width: 0;
+  width: 100%;
 }
 
 .contact-eyebrow {
@@ -3345,7 +3363,7 @@ html.theme-light .recommendation-card:hover {
 }
 
 .contact-heading {
-  font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+  font-size: clamp(2rem, 8vw, 3.1rem);
   line-height: 1;
   letter-spacing: 0.02em;
   color: hsl(var(--foreground));
@@ -3353,16 +3371,25 @@ html.theme-light .recommendation-card:hover {
 }
 
 .contact-subtext {
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   line-height: 1.6;
   color: hsl(var(--muted-foreground));
-  margin: 0 0 1.65rem 0;
+  margin: 0 0 1.4rem 0;
   max-width: 440px;
+}
+
+@media (min-width: 768px) {
+  .contact-subtext {
+    margin-bottom: 1.65rem;
+  }
 }
 
 .contact-cards-list {
   display: grid;
-  gap: 0.85rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+  width: 100%;
+  min-width: 0;
 }
 
 .contact-info-card {
@@ -3370,13 +3397,20 @@ html.theme-light .recommendation-card:hover {
   align-items: center;
   justify-content: space-between;
   gap: 0.85rem;
-  padding: 0.95rem 1.15rem;
+  width: 100%;
+  padding: 0.9rem 1rem;
   border-radius: 12px;
   border: 1px solid hsl(var(--border));
   background: rgba(255, 255, 255, 0.02);
   text-decoration: none;
   min-width: 0;
   transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (min-width: 640px) {
+  .contact-info-card {
+    padding: 0.95rem 1.15rem;
+  }
 }
 
 .contact-info-card:hover {
@@ -3498,21 +3532,37 @@ html.theme-light .recommendation-card:hover {
   flex-shrink: 0;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .contact-email-card {
     flex-wrap: wrap;
+    gap: 0.75rem;
   }
 
   .contact-card-actions {
     width: 100%;
-    justify-content: flex-end;
-    padding-top: 0.45rem;
-    border-top: 1px solid hsl(var(--border) / 0.5);
+    justify-content: space-between;
+    padding-top: 0.65rem;
+    border-top: 1px solid hsl(var(--border) / 0.55);
+  }
+
+  .contact-copy-btn {
+    flex: 1 1 auto;
+    min-height: 40px;
+    justify-content: center;
+  }
+
+  .contact-card-actions .contact-card-arrow {
+    width: 40px;
+    height: 40px;
+    border: 1px solid hsl(var(--border));
+    background: rgba(255, 255, 255, 0.03);
   }
 }
 
 /* Contact Form Card */
 .contact-form-card {
+  width: 100%;
+  min-width: 0;
   padding: 1.65rem;
   border-radius: 14px;
   border: 1px solid hsl(var(--border));
@@ -3521,7 +3571,7 @@ html.theme-light .recommendation-card:hover {
 
 @media (max-width: 640px) {
   .contact-form-card {
-    padding: 1.25rem;
+    padding: 1.2rem;
   }
 }
 
@@ -3546,7 +3596,10 @@ html.theme-light .recommendation-card:hover {
 
 .contact-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
+  width: 100%;
+  min-width: 0;
 }
 
 .contact-form-row {
@@ -3585,10 +3638,16 @@ html.theme-light .recommendation-card:hover {
   border: 1px solid hsl(var(--border));
   background: rgba(0, 0, 0, 0.35);
   color: hsl(var(--foreground));
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-family: var(--font-roboto-flex);
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  .contact-input {
+    font-size: 0.9rem;
+  }
 }
 
 .contact-input::placeholder {

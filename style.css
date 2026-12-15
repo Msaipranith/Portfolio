@@ -4151,10 +4151,14 @@ html.theme-light .contact-status-box--error {
 }
 
 @keyframes askTypingBounce {
-  0%, 80%, 100% {
+
+  0%,
+  80%,
+  100% {
     transform: translateY(0);
     opacity: 0.45;
   }
+
   40% {
     transform: translateY(-4px);
     opacity: 1;
@@ -4476,7 +4480,9 @@ html.theme-light .modal-content-wrap {
  * RESPONSIVE OPTIMIZATION (320px -> 1920px & LANDSCAPE MODES)
  * ------------------------------------------------------------- */
 /* Hide custom desktop cursor artifacts & SVG grain on touch screens */
-@media (hover: none), (pointer: coarse) {
+@media (hover: none),
+(pointer: coarse) {
+
   #custom-cursor-dot,
   #custom-cursor-ring,
   .cursor-trail,

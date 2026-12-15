@@ -1653,4 +1653,448 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 })();
 
+/* ==========================================================
+ * 22. RESUME PREVIEW MODAL & RELIABLE DOWNLOAD
+ * Lazy-loads assets/resume.pdf, supports native/CSS fullscreen,
+ * handles mobile/unsupported inline preview fallback, and ensures
+ * downloads save as Mugala_Sai_Pranith_Resume.pdf.
+ * ========================================================== */
+(function initResumeModal() {
+  const PDF_URL = 'assets/resume.pdf';
+  const PDF_VIEW_URL = `${PDF_URL}#view=FitH`;
+  const PDF_FILENAME = 'Mugala_Sai_Pranith_Resume.pdf';
+
+  function setup() {
+    const modal = document.getElementById('resume-modal');
+    const dialog = modal ? modal.querySelector('.resume-modal-dialog') : null;
+    const frame = document.getElementById('resume-pdf-frame');
+    const fallback = document.getElementById('resume-preview-fallback');
+    const closeBtn = document.getElementById('resume-modal-close');
+    const fsBtn = document.getElementById('resume-fullscreen-btn');
+    const fsEnterIcon = document.getElementById('resume-fs-enter-icon');
+    const fsExitIcon = document.getElementById('resume-fs-exit-icon');
+    const fsLabel = document.getElementById('resume-fs-label');
+    const tryInlineBtn = document.getElementById('resume-try-inline-btn');
+    const previewTriggers = document.querySelectorAll('[data-resume-preview]');
+    const downloadLinks = document.querySelectorAll('[data-resume-download]');
+
+    if (!modal || !dialog || !frame || !fallback || !closeBtn) return;
+
+    let lastFocused = null;
+    let frameLoaded = false;
+
+    function supportsInlinePdf() {
+      if (typeof navigator.pdfViewerEnabled === 'boolean' && !navigator.pdfViewerEnabled) {
+        return false;
+      }
+      const ua = navigator.userAgent || '';
+      const isTouchCoarse = Boolean(
+        window.matchMedia &&
+        window.matchMedia('(hover: none) and (pointer: coarse)').matches
+      );
+      const isMobileUA = /Android|iPhone|iPad|iPod|IEMobile|Opera Mini/i.test(ua);
+      if (isMobileUA || (isTouchCoarse && window.innerWidth <= 900)) {
+        return false;
+      }
+      return true;
+    }
+
+    function showInlinePreview() {
+      fallback.hidden = true;
+      frame.hidden = false;
+      if (!frameLoaded) {
+        frame.src = PDF_VIEW_URL;
+        frameLoaded = true;
+      }
+    }
+
+    function showFallbackPreview() {
+      frame.hidden = true;
+      fallback.hidden = false;
+    }
+
+    function syncFullscreenUI(active) {
+      modal.classList.toggle('is-fullscreen', active);
+      if (fsBtn) {
+        fsBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        fsBtn.setAttribute('aria-label', active ? 'Exit fullscreen preview' : 'Enter fullscreen preview');
+      }
+      if (fsEnterIcon) fsEnterIcon.classList.toggle('hidden', active);
+      if (fsExitIcon) fsExitIcon.classList.toggle('hidden', !active);
+      if (fsLabel) fsLabel.textContent = active ? 'Exit Fullscreen' : 'Fullscreen';
+    }
+
+    function isNativeFullscreen() {
+      return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+
+    function enterFullscreen() {
+      syncFullscreenUI(true);
+      if (typeof dialog.requestFullscreen === 'function') {
+        dialog.requestFullscreen().catch(() => {
+          // Keep CSS .is-fullscreen expanded mode
+        });
+      } else if (typeof dialog.webkitRequestFullscreen === 'function') {
+        try { dialog.webkitRequestFullscreen(); } catch (_) {}
+      }
+    }
+
+    function exitFullscreen() {
+      syncFullscreenUI(false);
+      if (isNativeFullscreen()) {
+        if (typeof document.exitFullscreen === 'function') {
+          document.exitFullscreen().catch(() => {});
+        } else if (typeof document.webkitExitFullscreen === 'function') {
+          try { document.webkitExitFullscreen(); } catch (_) {}
+        }
+      }
+    }
+
+    function openModal(triggerEl) {
+      lastFocused = triggerEl || document.activeElement;
+
+      if (supportsInlinePdf()) {
+        showInlinePreview();
+      } else {
+        showFallbackPreview();
+      }
+
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+
+      if (window.__portfolioLenis && typeof window.__portfolioLenis.stop === 'function') {
+        window.__portfolioLenis.stop();
+      }
+
+      requestAnimationFrame(() => {
+        setTimeout(() => closeBtn.focus(), 50);
+      });
+    }
+
+    function closeModal() {
+      if (modal.classList.contains('is-fullscreen') || isNativeFullscreen()) {
+        exitFullscreen();
+      }
+
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+
+      const cursorDot = document.getElementById('custom-cursor-dot');
+      const cursorRing = document.getElementById('custom-cursor-ring');
+      if (cursorDot) cursorDot.style.opacity = '';
+      if (cursorRing) cursorRing.style.opacity = '';
+
+      if (window.__portfolioLenis && typeof window.__portfolioLenis.start === 'function') {
+        window.__portfolioLenis.start();
+      }
+
+      if (lastFocused && typeof lastFocused.focus === 'function') {
+        lastFocused.focus();
+      }
+    }
+
+    previewTriggers.forEach(trigger => {
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        openModal(trigger);
+      });
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+
+    if (fsBtn) {
+      fsBtn.addEventListener('click', () => {
+        const active = modal.classList.contains('is-fullscreen') || isNativeFullscreen();
+        if (active) {
+          exitFullscreen();
+        } else {
+          enterFullscreen();
+        }
+      });
+    }
+
+    if (tryInlineBtn) {
+      tryInlineBtn.addEventListener('click', showInlinePreview);
+    }
+
+    frame.addEventListener('error', showFallbackPreview);
+
+    // Hide frozen custom cursor while pointer is inside embedded PDF iframe
+    frame.addEventListener('mouseenter', () => {
+      const cursorDot = document.getElementById('custom-cursor-dot');
+      const cursorRing = document.getElementById('custom-cursor-ring');
+      if (cursorDot) cursorDot.style.opacity = '0';
+      if (cursorRing) cursorRing.style.opacity = '0';
+    });
+    frame.addEventListener('mouseleave', () => {
+      const cursorDot = document.getElementById('custom-cursor-dot');
+      const cursorRing = document.getElementById('custom-cursor-ring');
+      if (cursorDot) cursorDot.style.opacity = '';
+      if (cursorRing) cursorRing.style.opacity = '';
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!modal.classList.contains('active')) return;
+      syncFullscreenUI(document.fullscreenElement === dialog);
+    });
+    document.addEventListener('webkitfullscreenchange', () => {
+      if (!modal.classList.contains('active')) return;
+      syncFullscreenUI(document.webkitFullscreenElement === dialog);
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!modal.classList.contains('active')) return;
+
+      if (e.key === 'Escape') {
+        if (modal.classList.contains('is-fullscreen') && !isNativeFullscreen()) {
+          exitFullscreen();
+        } else {
+          closeModal();
+        }
+        return;
+      }
+
+      if (e.key === 'Tab') {
+        const focusable = Array.from(
+          modal.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])')
+        ).filter(el => !el.hidden && el.offsetParent !== null);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          last.focus();
+          e.preventDefault();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          first.focus();
+          e.preventDefault();
+        }
+      }
+    });
+
+    // Enforce consistent Mugala_Sai_Pranith_Resume.pdf filename across HTTP/HTTPS hosts
+    downloadLinks.forEach(link => {
+      link.addEventListener('click', async (e) => {
+        if (window.location.protocol === 'file:') return;
+        e.preventDefault();
+        try {
+          const res = await fetch(PDF_URL, { cache: 'no-cache' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const blob = await res.blob();
+          const blobUrl = URL.createObjectURL(blob);
+          const tempLink = document.createElement('a');
+          tempLink.href = blobUrl;
+          tempLink.download = PDF_FILENAME;
+          tempLink.style.display = 'none';
+          document.body.appendChild(tempLink);
+          tempLink.click();
+          setTimeout(() => {
+            document.body.removeChild(tempLink);
+            URL.revokeObjectURL(blobUrl);
+          }, 1500);
+        } catch (_) {
+          // Graceful fallback: open or trigger native link target
+          window.open(PDF_URL, '_blank', 'noopener,noreferrer');
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup);
+  } else {
+    setup();
+  }
+})();
+
+/* ==========================================================
+ * 23. RECOMMENDATIONS (Hidden until genuine items exist)
+ * Add verified recommendations approved for public display
+ * below. Leave empty to keep #recommendations hidden.
+ * ========================================================== */
+(function initRecommendations() {
+  /**
+   * Schema for each permission-approved recommendation:
+   * {
+   *   name: 'Recommender Name',
+   *   designation: 'Manager / Technical Lead / Colleague Title',
+   *   organization: 'Company Name',
+   *   relationship: 'Optional context (e.g., Managed directly)',
+   *   date: 'Optional date (e.g., May 2025)',
+   *   quote: 'Exact approved recommendation text.',
+   *   linkedinUrl: 'https://www.linkedin.com/in/...' // optional HTTPS URL
+   * }
+   */
+  const RECOMMENDATIONS = [];
+
+  function getInitials(name) {
+    return name
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(part => part[0].toUpperCase())
+      .join('') || '?';
+  }
+
+  function createQuoteSvg() {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('width', '22');
+    svg.setAttribute('height', '22');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'currentColor');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.classList.add('rec-quote-icon');
+
+    const path = document.createElementNS(svgNS, 'path');
+    path.setAttribute(
+      'd',
+      'M10 7H4C2.9 7 2 7.9 2 9v6c0 1.1.9 2 2 2h4v2c0 1.1-.9 2-2 2H5v2h1c2.2 0 4-1.8 4-4V7zm12 0h-6c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2h4v2c0 1.1-.9 2-2 2h-1v2h1c2.2 0 4-1.8 4-4V7z'
+    );
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function createLinkedInSvg() {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('width', '14');
+    svg.setAttribute('height', '14');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'currentColor');
+    svg.setAttribute('aria-hidden', 'true');
+
+    const path = document.createElementNS(svgNS, 'path');
+    path.setAttribute(
+      'd',
+      'M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z'
+    );
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function buildCard(item) {
+    const card = document.createElement('article');
+    card.className = 'recommendation-card';
+
+    const top = document.createElement('div');
+    top.className = 'rec-card-top';
+    top.appendChild(createQuoteSvg());
+
+    const contextParts = [item.relationship, item.date]
+      .map(v => (typeof v === 'string' ? v.trim() : ''))
+      .filter(Boolean);
+    if (contextParts.length) {
+      const tag = document.createElement('span');
+      tag.className = 'rec-context-tag';
+      tag.textContent = contextParts.join(' · ');
+      top.appendChild(tag);
+    }
+    card.appendChild(top);
+
+    const quote = document.createElement('blockquote');
+    quote.className = 'rec-quote-text';
+    quote.textContent = `“${item.quote.trim()}”`;
+    card.appendChild(quote);
+
+    const footer = document.createElement('footer');
+    footer.className = 'rec-author-footer';
+
+    const info = document.createElement('div');
+    info.className = 'rec-author-info';
+
+    const avatar = document.createElement('span');
+    avatar.className = 'rec-avatar';
+    avatar.setAttribute('aria-hidden', 'true');
+    avatar.textContent = getInitials(item.name);
+    info.appendChild(avatar);
+
+    const textWrap = document.createElement('div');
+    textWrap.className = 'min-w-0';
+
+    const nameEl = document.createElement('h3');
+    nameEl.className = 'rec-author-name';
+    nameEl.textContent = item.name.trim();
+    textWrap.appendChild(nameEl);
+
+    const roleEl = document.createElement('p');
+    roleEl.className = 'rec-author-role';
+    roleEl.appendChild(document.createTextNode(`${item.designation.trim()} · `));
+
+    const orgEl = document.createElement('span');
+    orgEl.className = 'rec-author-org';
+    orgEl.textContent = item.organization.trim();
+    roleEl.appendChild(orgEl);
+    textWrap.appendChild(roleEl);
+
+    info.appendChild(textWrap);
+    footer.appendChild(info);
+
+    if (typeof item.linkedinUrl === 'string' && /^https:\/\/([a-z0-9-]+\.)?linkedin\.com\//i.test(item.linkedinUrl.trim())) {
+      const link = document.createElement('a');
+      link.href = item.linkedinUrl.trim();
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.className = 'rec-linkedin-btn';
+      link.setAttribute('aria-label', `View ${item.name.trim()}'s recommendation on LinkedIn`);
+      link.appendChild(createLinkedInSvg());
+      const label = document.createElement('span');
+      label.textContent = 'LinkedIn';
+      link.appendChild(label);
+      const arrow = document.createElement('span');
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '↗';
+      link.appendChild(arrow);
+      footer.appendChild(link);
+    }
+
+    card.appendChild(footer);
+    return card;
+  }
+
+  function setup() {
+    const section = document.getElementById('recommendations');
+    const grid = document.getElementById('recommendations-grid');
+    if (!section || !grid) return;
+
+    const validEntries = RECOMMENDATIONS.filter(item =>
+      item &&
+      typeof item.name === 'string' && item.name.trim() &&
+      typeof item.designation === 'string' && item.designation.trim() &&
+      typeof item.organization === 'string' && item.organization.trim() &&
+      typeof item.quote === 'string' && item.quote.trim()
+    );
+
+    if (validEntries.length > 0) {
+      grid.textContent = '';
+      validEntries.forEach(entry => {
+        grid.appendChild(buildCard(entry));
+      });
+    }
+
+    const hasStaticCards = grid.querySelectorAll('.recommendation-card').length > 0;
+    if (hasStaticCards) {
+      section.hidden = false;
+      section.querySelectorAll('.slide-reveal').forEach(el => el.classList.add('revealed'));
+      if (typeof ScrollTrigger !== 'undefined') {
+        ScrollTrigger.refresh();
+      }
+    } else {
+      section.hidden = true;
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup);
+  } else {
+    setup();
+  }
+})();
+
+
+
 

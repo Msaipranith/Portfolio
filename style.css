@@ -95,6 +95,18 @@ body {
   * {
     cursor: none !important;
   }
+
+  .resume-modal-dialog:fullscreen,
+  .resume-modal-dialog:fullscreen *,
+  .resume-modal-iframe,
+  .resume-modal-iframe:hover {
+    cursor: auto !important;
+  }
+
+  .resume-modal-dialog:fullscreen a,
+  .resume-modal-dialog:fullscreen button {
+    cursor: pointer !important;
+  }
 }
 
 * {
@@ -2782,6 +2794,528 @@ html.theme-light body {
   top: 0;
 }
 
+/* -------------------------------------------------------------
+ * RESUME PDF PREVIEW MODAL
+ * ------------------------------------------------------------- */
+.resume-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid hsl(var(--primary) / 0.3);
+  background: hsl(var(--primary) / 0.1);
+  color: hsl(var(--primary));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.resume-btn {
+  min-height: 44px;
+  padding: 0.65rem 1.05rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.resume-btn-outline {
+  border: 1px solid hsl(var(--primary) / 0.75);
+  background: hsl(var(--primary) / 0.05);
+  color: hsl(var(--primary));
+}
+
+.resume-btn-outline:hover {
+  background: hsl(var(--primary) / 0.14);
+  border-color: hsl(var(--primary));
+}
+
+.resume-btn-primary {
+  border: 1px solid hsl(var(--primary));
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.resume-btn-primary:hover {
+  background: hsl(140, 100%, 42%);
+  border-color: hsl(140, 100%, 42%);
+  box-shadow: 0 6px 20px rgba(0, 240, 76, 0.22);
+}
+
+/* Resume Preview Modal */
+#resume-modal {
+  padding: 1rem;
+}
+
+.resume-modal-dialog {
+  width: min(94vw, 980px);
+  max-width: 980px;
+  height: min(88dvh, 840px);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid hsl(var(--border));
+  background: #0a0a0c;
+}
+
+#resume-modal.is-fullscreen {
+  padding: 0;
+}
+
+#resume-modal.is-fullscreen .resume-modal-dialog,
+.resume-modal-dialog:fullscreen {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+  border: none;
+  transform: none !important;
+  transition: none !important;
+}
+
+.resume-modal-header {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid hsl(var(--border));
+  background: rgba(255, 255, 255, 0.025);
+  flex-shrink: 0;
+}
+
+.resume-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.resume-modal-file-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid hsl(var(--primary) / 0.3);
+  background: hsl(var(--primary) / 0.1);
+  color: hsl(var(--primary));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.resume-modal-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.resume-modal-subtitle {
+  font-size: 0.72rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: hsl(var(--muted-foreground));
+  margin: 0.1rem 0 0 0;
+}
+
+.resume-modal-controls {
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.resume-modal-ctrl-btn {
+  min-height: 38px;
+  padding: 0.42rem 0.75rem;
+  border-radius: 7px;
+  border: 1px solid hsl(var(--border));
+  background: rgba(255, 255, 255, 0.03);
+  color: hsl(var(--foreground));
+  font-size: 0.78rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.resume-modal-ctrl-btn:hover {
+  border-color: hsl(var(--primary));
+  color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.08);
+}
+
+.resume-modal-ctrl-btn--primary {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-weight: 600;
+}
+
+.resume-modal-ctrl-btn--primary:hover {
+  background: hsl(140, 100%, 42%);
+  border-color: hsl(140, 100%, 42%);
+  color: hsl(var(--primary-foreground));
+}
+
+.resume-modal-close-icon {
+  min-width: 38px;
+  padding: 0.42rem;
+}
+
+.resume-modal-close-icon:hover {
+  border-color: #f87171;
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.1);
+}
+
+@media (max-width: 640px) {
+  #resume-modal {
+    padding: 0.5rem;
+  }
+
+  .resume-modal-dialog {
+    width: 100%;
+    height: 88dvh;
+  }
+
+  .resume-modal-header {
+    padding: 0.75rem;
+  }
+
+  .resume-ctrl-label {
+    display: none;
+  }
+
+  .resume-modal-ctrl-btn {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0.45rem;
+  }
+}
+
+.resume-modal-viewport {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #141418;
+  display: flex;
+  flex-direction: column;
+}
+
+.resume-modal-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #ffffff;
+  flex: 1;
+}
+
+.resume-modal-iframe[hidden] {
+  display: none;
+}
+
+.resume-preview-fallback {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.75rem;
+  overflow-y: auto;
+}
+
+.resume-preview-fallback[hidden] {
+  display: none;
+}
+
+.resume-fallback-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 1.75rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid hsl(var(--border));
+  background: rgba(255, 255, 255, 0.03);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.resume-fallback-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  margin: 1rem 0 0.5rem 0;
+}
+
+.resume-fallback-text {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: hsl(var(--muted-foreground));
+  margin: 0 0 1.25rem 0;
+}
+
+.resume-fallback-actions {
+  width: 100%;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.resume-try-inline-link {
+  margin-top: 0.95rem;
+  background: transparent;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.78rem;
+  color: hsl(var(--muted-foreground));
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.resume-try-inline-link:hover {
+  color: hsl(var(--primary));
+}
+
+.resume-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 1.1rem;
+  border-top: 1px solid hsl(var(--border));
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+  flex-shrink: 0;
+}
+
+.resume-modal-footer-link {
+  color: hsl(var(--primary));
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.resume-modal-footer-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Light mode: resume modal ── */
+html.theme-light .resume-modal-dialog {
+  background: #ffffff;
+  border-color: hsl(214 22% 84%);
+}
+
+html.theme-light .resume-modal-header,
+html.theme-light .resume-modal-footer {
+  background: hsl(214 32% 96%);
+  border-color: hsl(214 22% 86%);
+}
+
+html.theme-light .resume-modal-ctrl-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: hsl(214 22% 82%);
+  color: hsl(220 30% 14%);
+}
+
+html.theme-light .resume-modal-ctrl-btn--primary {
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+  color: #ffffff;
+}
+
+html.theme-light .resume-modal-viewport {
+  background: hsl(214 26% 93%);
+}
+
+html.theme-light .resume-fallback-card {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: hsl(214 22% 84%);
+}
+
+/* -------------------------------------------------------------
+ * RECOMMENDATIONS SECTION & TESTIMONIAL CARDS
+ * ------------------------------------------------------------- */
+.recommendations-section[hidden] {
+  display: none !important;
+}
+
+.recommendations-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .recommendations-grid {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+}
+
+.recommendation-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.6rem;
+  border-radius: 12px;
+  border: 1px solid hsl(var(--border));
+  background: rgba(255, 255, 255, 0.02);
+  min-width: 0;
+  transition: border-color 0.28s ease, background-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.recommendation-card:hover {
+  border-color: hsl(var(--primary) / 0.55);
+  background: rgba(255, 255, 255, 0.035);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 240, 76, 0.06);
+}
+
+.rec-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.rec-quote-icon {
+  color: hsl(var(--primary));
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.rec-context-tag {
+  font-size: 0.7rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: hsl(var(--muted-foreground));
+  letter-spacing: 0.04em;
+  text-align: right;
+}
+
+.rec-quote-text {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: hsl(var(--body-foreground));
+}
+
+.rec-author-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-top: 1rem;
+  border-top: 1px solid hsl(var(--border) / 0.75);
+}
+
+.rec-author-info {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.rec-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid hsl(var(--primary) / 0.35);
+  background: hsl(var(--primary) / 0.08);
+  color: hsl(var(--primary));
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rec-author-name {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  line-height: 1.25;
+}
+
+.rec-author-role {
+  margin: 0.18rem 0 0 0;
+  font-size: 0.8rem;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.35;
+}
+
+.rec-author-org {
+  color: hsl(var(--primary));
+  font-weight: 500;
+}
+
+.rec-linkedin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0.38rem 0.75rem;
+  border-radius: 7px;
+  border: 1px solid hsl(var(--primary) / 0.45);
+  background: hsl(var(--primary) / 0.05);
+  color: hsl(var(--primary));
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.rec-linkedin-btn:hover {
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+/* ── Light mode: recommendation cards ── */
+html.theme-light .recommendation-card {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: hsl(214 22% 86%);
+  box-shadow: 0 6px 24px rgba(30, 50, 90, 0.06);
+}
+
+html.theme-light .recommendation-card:hover {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: hsl(var(--primary));
+  box-shadow: 0 12px 32px rgba(22, 153, 90, 0.12);
+}
+
 /* Print Styles */
 @media print {
   body {
@@ -2794,6 +3328,7 @@ html.theme-light body {
   #theme-toggle,
   #menu-toggle,
   #scroll-to-top,
+  #resume-modal,
   .preloader,
   .cursor-trail,
   #custom-cursor-dot,

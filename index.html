@@ -461,9 +461,25 @@
                   </svg>
                 </a>
 
+                <!-- Secondary CTA: View Resume -->
+                <button type="button" data-resume-preview
+                  class="group h-12 px-5 sm:px-6 inline-flex justify-center items-center gap-2 text-sm sm:text-base uppercase font-anton tracking-widest outline-none relative overflow-hidden border-2 border-primary text-primary banner-button rounded-sm hover:text-black transition-colors duration-300 cursor-pointer"
+                  aria-label="View Resume PDF">
+                  <span
+                    class="absolute top-[200%] left-0 right-0 h-full bg-primary rounded-[50%] group-hover:top-0 transition-all duration-500 scale-150 z-0"></span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                    class="relative z-[1]" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <span class="relative z-[1]">View Resume</span>
+                </button>
+
                 <!-- Secondary CTA: Download Resume -->
-                <a class="group h-12 px-5 sm:px-6 inline-flex justify-center items-center gap-2 text-sm sm:text-base uppercase font-anton tracking-widest outline-none relative overflow-hidden border-2 border-primary text-primary banner-button rounded-sm hover:text-black transition-colors duration-300"
-                  href="assets/resume.pdf" download="Mugala_Sai_Pranith_Resume.pdf" aria-label="Download Resume">
+                <a class="group h-12 px-5 sm:px-6 inline-flex justify-center items-center gap-2 text-sm sm:text-base uppercase font-anton tracking-widest outline-none relative overflow-hidden border border-border hover:border-primary text-foreground hover:text-black banner-button rounded-sm transition-colors duration-300"
+                  href="assets/resume.pdf" download="Mugala_Sai_Pranith_Resume.pdf" data-resume-download
+                  aria-label="Download Mugala Sai Pranith Resume PDF">
                   <span
                     class="absolute top-[200%] left-0 right-0 h-full bg-primary rounded-[50%] group-hover:top-0 transition-all duration-500 scale-150 z-0"></span>
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
@@ -1842,6 +1858,29 @@
                 </div>
               </div>
 
+              <!-- Section: Recommendations (Remains hidden until genuine recommendations are added) -->
+              <section class="pb-section section recommendations-section" id="recommendations"
+                aria-label="Recommendations" hidden>
+                <div class="container">
+                  <div class="flex flex-wrap items-center justify-between gap-4 mb-10 slide-reveal">
+                    <div class="flex items-center gap-4">
+                      <svg viewBox="0 0 25 29" width="25" height="29" class="animate-spin duration-7000" aria-hidden="true">
+                        <use href="#section-flower"></use>
+                      </svg>
+                      <h2 class="text-xl uppercase leading-none text-foreground">Recommendations</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-muted-foreground font-mono">
+                      Endorsements from managers, technical leads &amp; colleagues
+                    </p>
+                  </div>
+
+                  <div class="recommendations-grid slide-reveal" id="recommendations-grid"
+                    aria-label="Professional Recommendations">
+                    <!-- Populated from verified entries in app.js or approved static cards -->
+                  </div>
+                </div>
+              </section>
+
               <!-- Section: Footer Redesign / CTA -->
               <footer id="contact" class="footer-cta">
                 <div class="container">
@@ -1933,6 +1972,129 @@
 
             </div>
   </main>
+
+  <!-- Resume PDF Preview Modal (Root-level fixed overlay) -->
+  <div id="resume-modal" class="modal-overlay" role="dialog" aria-modal="true"
+    aria-labelledby="resume-modal-title" aria-hidden="true">
+    <div class="modal-content-wrap resume-modal-dialog" data-lenis-prevent>
+      <div class="resume-modal-header">
+        <div class="resume-modal-title-group">
+          <span class="resume-card-icon resume-modal-file-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <h3 id="resume-modal-title" class="resume-modal-title">Mugala_Sai_Pranith_Resume.pdf</h3>
+            <p class="resume-modal-subtitle">Resume Preview &middot; PDF Document</p>
+          </div>
+        </div>
+
+        <div class="resume-modal-controls">
+          <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer"
+            class="resume-modal-ctrl-btn" aria-label="Open resume PDF in a new tab"
+            title="Open in new tab">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span class="resume-ctrl-label">Open Tab</span>
+          </a>
+
+          <button type="button" id="resume-fullscreen-btn" class="resume-modal-ctrl-btn"
+            aria-label="Enter fullscreen preview" aria-pressed="false" title="Toggle fullscreen">
+            <svg id="resume-fs-enter-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            <svg id="resume-fs-exit-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="hidden" aria-hidden="true">
+              <polyline points="4 14 10 14 10 20"></polyline>
+              <polyline points="20 10 14 10 14 4"></polyline>
+              <line x1="14" y1="10" x2="21" y2="3"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            <span class="resume-ctrl-label" id="resume-fs-label">Fullscreen</span>
+          </button>
+
+          <a href="assets/resume.pdf" download="Mugala_Sai_Pranith_Resume.pdf" data-resume-download
+            class="resume-modal-ctrl-btn resume-modal-ctrl-btn--primary" aria-label="Download Mugala Sai Pranith Resume PDF"
+            title="Download PDF">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span class="resume-ctrl-label">Download</span>
+          </a>
+
+          <button type="button" id="resume-modal-close" class="resume-modal-ctrl-btn resume-modal-close-icon"
+            aria-label="Close resume preview modal" title="Close preview">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="resume-modal-viewport">
+        <iframe id="resume-pdf-frame" class="resume-modal-iframe"
+          title="Mugala Sai Pranith Resume PDF"></iframe>
+
+        <div id="resume-preview-fallback" class="resume-preview-fallback" hidden>
+          <div class="resume-fallback-card">
+            <span class="resume-card-icon mx-auto" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+            </span>
+            <h4 class="resume-fallback-title">Inline PDF Preview Unavailable</h4>
+            <p class="resume-fallback-text">
+              This browser or mobile WebView does not support inline PDF embedding. Open the resume directly in a new tab or download the PDF below.
+            </p>
+            <div class="resume-fallback-actions">
+              <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer"
+                class="resume-btn resume-btn-primary">
+                <span>Open PDF in New Tab</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+              <a href="assets/resume.pdf" download="Mugala_Sai_Pranith_Resume.pdf" data-resume-download
+                class="resume-btn resume-btn-outline">
+                <span>Download PDF</span>
+              </a>
+            </div>
+            <button type="button" id="resume-try-inline-btn" class="resume-try-inline-link">
+              Attempt inline preview anyway
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="resume-modal-footer">
+        <span>Mugala Sai Pranith &middot; Java Backend Engineer</span>
+        <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="resume-modal-footer-link">
+          Open in New Tab &#8599;
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- GSAP & Lenis Smooth Scroll CDNs -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>

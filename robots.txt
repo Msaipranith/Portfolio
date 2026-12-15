@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://msaipranith.github.io/Portfolio/sitemap.xml
+

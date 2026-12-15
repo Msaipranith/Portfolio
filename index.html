@@ -396,7 +396,7 @@
         </div>
 
         <!-- Section: Banner / Home -->
-        <section class="relative overflow-hidden section h-[100svh] min-h-[530px]" id="banner" aria-label="Introduction Banner">
+        <section class="relative overflow-hidden section min-h-[max(530px,100svh)] md:h-[100svh]" id="banner" aria-label="Introduction Banner">
           <!-- SVG background arrows -->
           <svg id="banner-arrow-svg" width="376" height="111" viewBox="0 0 376 111" fill="none"
             xmlns="http://www.w3.org/2000/svg" class="absolute bottom-20 left-1/2 -translate-x-1/2 z-0">
@@ -503,7 +503,7 @@
 
             <!-- Banner Stats -->
             <div
-              class="md:absolute bottom-[10%] right-[4%] flex md:flex-col gap-4 md:gap-8 text-center md:text-right max-md:mt-8">
+              class="md:absolute bottom-[10%] right-[4%] flex md:flex-col max-md:flex-wrap max-md:justify-center max-md:w-full gap-4 sm:gap-6 md:gap-8 text-center md:text-right max-md:mt-8">
               <div class="slide-up-and-fade">
                 <h5 class="text-3xl sm:text-4xl font-anton text-primary mb-1.5 stat-number" data-target="4"
                   data-suffix="+">4+</h5>
@@ -519,7 +519,7 @@
                 <h5 class="text-3xl sm:text-4xl font-anton text-primary mb-1.5" id="banner-visitor-count">
                   <span class="visitor-count-dots">···</span>
                 </h5>
-                <p class="text-muted-foreground text-sm flex items-center justify-end gap-1.5">
+                <p class="text-muted-foreground text-sm flex items-center justify-center md:justify-end gap-1.5">
                   <span class="visitor-live-dot"></span>
                   Total Visitors
                 </p>

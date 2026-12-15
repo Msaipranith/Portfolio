@@ -1014,7 +1014,15 @@ html.theme-light .footer-headline-accent {
 .visitor-footer-badge {
   display: flex;
   justify-content: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .footer-bottom {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
 }
 
 .visitor-badge-inner {

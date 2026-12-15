@@ -168,7 +168,7 @@
   <div class="sticky top-0 z-[4]">
     <!-- Theme toggle switcher -->
     <button
-      class="size-12 absolute top-20 right-5 md:right-10 z-[2] flex items-center justify-center rounded-full text-foreground hover:text-primary transition-colors duration-300"
+      class="size-12 absolute top-5 right-[4.5rem] md:top-20 md:right-10 z-[2] flex items-center justify-center rounded-full text-foreground hover:text-primary transition-colors duration-300"
       id="theme-toggle" aria-label="Toggle Theme">
       <!-- Moon Icon -->
       <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
@@ -203,8 +203,8 @@
     class="overlay fixed inset-0 z-[2] bg-black/70 transition-all duration-150 opacity-0 invisible pointer-events-none"
     id="menu-overlay-bg"></div>
   <div
-    class="fixed top-0 right-0 h-[100dvh] w-[500px] max-w-[calc(100vw-3rem)] transform translate-x-full transition-transform duration-700 z-[3] overflow-hidden gap-y-14 flex flex-col lg:justify-center py-10"
-    id="menu-drawer" role="navigation" aria-label="Primary Navigation">
+    class="fixed top-0 right-0 h-[100dvh] w-[500px] max-w-[calc(100vw-2.5rem)] transform translate-x-full transition-transform duration-700 z-[3] overflow-y-auto overflow-x-hidden gap-y-10 sm:gap-y-14 flex flex-col lg:justify-center py-10"
+    id="menu-drawer" role="navigation" aria-label="Primary Navigation" data-lenis-prevent>
     <div
       class="fixed inset-0 scale-150 translate-x-1/2 rounded-[50%] bg-background-light duration-700 delay-150 z-[-1]">
     </div>
@@ -336,9 +336,9 @@
     </a>
   </div>
 
-  <!-- Sidebar Active Scroll Indicator -->
+  <!-- Sidebar Active Scroll Indicator (desktop/tablet) -->
   <div
-    class="fixed top-[50svh] right-[2%] -translate-y-1/2 w-1.5 h-[100px] rounded-full bg-background-light overflow-hidden z-50">
+    class="hidden sm:block fixed top-[50svh] right-[2%] -translate-y-1/2 w-1.5 h-[100px] rounded-full bg-background-light overflow-hidden z-50">
     <div class="w-full bg-primary rounded-full h-full" id="scroll-thumb"></div>
   </div>
 
@@ -424,9 +424,9 @@
               </p>
 
               <!-- Primary Designation -->
-              <h1 class="banner-title leading-[.95] text-5xl xs:text-6xl sm:text-[76px] font-anton slide-up-and-fade">
+              <h1 class="banner-title leading-[.95] text-[clamp(2.35rem,11vw,4.75rem)] font-anton slide-up-and-fade">
                 <span class="text-primary" id="scramble-line-1">JAVA BACKEND</span><br />
-                <span class="ml-3 sm:ml-4 text-foreground" id="scramble-line-2">ENGINEER</span>
+                <span class="ml-2 sm:ml-4 text-foreground" id="scramble-line-2">ENGINEER</span>
               </h1>
 
               <!-- Concise Value Proposition -->

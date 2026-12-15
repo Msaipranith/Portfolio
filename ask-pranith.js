@@ -291,8 +291,89 @@
       return kbPromise;
     }
 
-    function scrollToBottom() {
-      messagesEl.scrollTop = messagesEl.scrollHeight;
+    function scrollToBottom(smooth = true) {
+      requestAnimationFrame(() => {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (typeof messagesEl.scrollTo === 'function') {
+          messagesEl.scrollTo({
+            top: messagesEl.scrollHeight,
+            behavior: !smooth || reduced ? 'auto' : 'smooth'
+          });
+        } else {
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+      });
+    }
+
+    function appendLabeledText(parentEl, rawLine) {
+      const colonIdx = rawLine.indexOf(':');
+      const hasSafePrefix =
+        colonIdx > 1 &&
+        colonIdx <= 44 &&
+        !/^https?$/i.test(rawLine.slice(0, colonIdx).trim());
+
+      if (hasSafePrefix) {
+        const strong = document.createElement('strong');
+        strong.className = 'ask-msg-strong';
+        strong.textContent = rawLine.slice(0, colonIdx + 1);
+        parentEl.appendChild(strong);
+        parentEl.appendChild(document.createTextNode(rawLine.slice(colonIdx + 1)));
+      } else {
+        parentEl.textContent = rawLine;
+      }
+    }
+
+    function renderFormattedContent(text, container) {
+      const content = document.createElement('div');
+      content.className = 'ask-msg-content';
+
+      const lines = String(text || '').split(/\r?\n/);
+      let currentList = null;
+      let currentOrdered = false;
+
+      function flushList() {
+        if (currentList) {
+          content.appendChild(currentList);
+          currentList = null;
+          currentOrdered = false;
+        }
+      }
+
+      lines.forEach(line => {
+        const trimmed = line.trim();
+        if (!trimmed) {
+          flushList();
+          return;
+        }
+
+        const bulletMatch = trimmed.match(/^(?:[•\-])\s+(.+)$/);
+        const orderedMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+
+        if (bulletMatch || orderedMatch) {
+          const isOrdered = Boolean(orderedMatch);
+          if (!currentList || currentOrdered !== isOrdered) {
+            flushList();
+            currentList = document.createElement(isOrdered ? 'ol' : 'ul');
+            currentList.className = isOrdered
+              ? 'ask-msg-list ask-msg-list--ordered'
+              : 'ask-msg-list';
+            currentOrdered = isOrdered;
+          }
+          const li = document.createElement('li');
+          appendLabeledText(li, (orderedMatch || bulletMatch)[1]);
+          currentList.appendChild(li);
+          return;
+        }
+
+        flushList();
+        const para = document.createElement('p');
+        para.className = 'ask-msg-para';
+        appendLabeledText(para, trimmed);
+        content.appendChild(para);
+      });
+
+      flushList();
+      container.appendChild(content);
     }
 
     function executeAction(actionId) {
@@ -345,10 +426,14 @@
       const bubble = document.createElement('div');
       bubble.className = 'ask-msg-bubble';
 
-      const body = document.createElement('p');
-      body.className = 'ask-msg-text';
-      body.textContent = text;
-      bubble.appendChild(body);
+      if (role === 'bot') {
+        renderFormattedContent(text, bubble);
+      } else {
+        const body = document.createElement('p');
+        body.className = 'ask-msg-text';
+        body.textContent = text;
+        bubble.appendChild(body);
+      }
 
       if (Array.isArray(actions) && actions.length > 0) {
         const actionRow = document.createElement('div');
@@ -369,7 +454,7 @@
       msgRow.appendChild(bubble);
       msgRow.appendChild(time);
       messagesEl.appendChild(msgRow);
-      scrollToBottom();
+      scrollToBottom(true);
     }
 
     function showTypingIndicator() {
@@ -462,6 +547,8 @@
       launcher.setAttribute('aria-expanded', 'true');
       if (!initializedWelcome) {
         renderWelcome();
+      } else {
+        scrollToBottom(false);
       }
       setTimeout(() => {
         if (isOpen) input.focus();

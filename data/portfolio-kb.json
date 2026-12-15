@@ -39,7 +39,7 @@
       "id": "overview",
       "phrases": ["about pranith", "tell me about", "introduce", "who is pranith", "summary", "profile"],
       "keywords": ["about", "summary", "profile", "bio", "overview", "engineer", "pranith"],
-      "answer": "Mugala Sai Pranith is a Java Backend Engineer based in Hyderabad, India with 4+ years of experience building scalable, secure enterprise applications using Java, Spring Boot, Microservices, REST APIs, event-driven systems (Apache Kafka, Azure Service Bus), and SQL/cloud databases. He is also currently exploring Python, FastAPI, Generative AI, RAG, MCP, and Agentic AI.",
+      "answer": "Mugala Sai Pranith is a Java Backend Engineer based in Hyderabad, India:\n\n• Experience: 4+ years building scalable, secure enterprise applications.\n• Core Stack: Java, Spring Boot, Microservices, REST APIs, Apache Kafka, Azure Service Bus, PostgreSQL, AlloyDB, and MySQL.\n• Exploring: Python, FastAPI, Generative AI, RAG, MCP, and Agentic AI.",
       "actions": ["resume", "projects"]
     },
     {
@@ -219,7 +219,7 @@
         "ssc",
         "study"
       ],
-      "answer": "Pranith completed his Bachelor of Technology (B.Tech) in Electrical and Electronics Engineering (EEE) from Sree Chaitanya Institute Of Technological Sciences in June 2021 with 8.2 / 10.0 CGPA.\n\nEarlier academic credentials: Intermediate (MPC) at Sree Chaitanya Junior College (9.0 / 10.0 CGPA) and SSC at Sree Chaitanya High School (8.2 / 10.0 CGPA).",
+      "answer": "Academic background:\n\n• B.Tech (EEE): Sree Chaitanya Institute Of Technological Sciences (June 2021 · CGPA: 8.2 / 10.0)\n• Intermediate (MPC): Sree Chaitanya Junior College (CGPA: 9.0 / 10.0)\n• SSC: Sree Chaitanya High School (CGPA: 8.2 / 10.0)",
       "actions": ["resume"]
     },
     {

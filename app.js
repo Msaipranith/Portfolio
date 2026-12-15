@@ -8,60 +8,66 @@ document.addEventListener('DOMContentLoaded', () => {
   // Register GSAP ScrollTrigger Plugin
   gsap.registerPlugin(ScrollTrigger);
 
+  const prefersReducedMotion = Boolean(
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+
   /* ==========================================================
    * 1. INERTIAL PRELOADER SEQUENCES
    * ========================================================== */
-  const preloaderTimeline = gsap.timeline({
-    onComplete: () => {
-      // Release document blocking and clean preloader node
-      const preloader = document.getElementById('preloader');
-      if (preloader) {
-        preloader.style.display = 'none';
+  const preloaderEl = document.getElementById('preloader');
+  if (prefersReducedMotion) {
+    if (preloaderEl) preloaderEl.style.display = 'none';
+    requestAnimationFrame(() => {
+      if (typeof triggerBannerReveal === 'function') triggerBannerReveal();
+    });
+  } else {
+    const preloaderTimeline = gsap.timeline({
+      onComplete: () => {
+        if (preloaderEl) {
+          preloaderEl.style.display = 'none';
+        }
+        triggerBannerReveal();
       }
-      // Reveal banner details
-      triggerBannerReveal();
-    }
-  });
+    });
 
-  // Slide name characters up into viewport
-  preloaderTimeline.to('.preloader-name .char', {
-    y: '0%',
-    duration: 0.7,
-    stagger: 0.08,
-    ease: 'power3.out'
-  });
+    preloaderTimeline.to('.preloader-name .char', {
+      y: '0%',
+      duration: 0.55,
+      stagger: 0.055,
+      ease: 'power3.out'
+    });
 
-  // Hold momentarily
-  preloaderTimeline.to({}, { duration: 0.5 });
+    preloaderTimeline.to({}, { duration: 0.25 });
 
-  // Slide name characters out upwards
-  preloaderTimeline.to('.preloader-name .char', {
-    y: '-115%',
-    duration: 0.5,
-    stagger: 0.04,
-    ease: 'power3.in'
-  });
+    preloaderTimeline.to('.preloader-name .char', {
+      y: '-115%',
+      duration: 0.4,
+      stagger: 0.03,
+      ease: 'power3.in'
+    });
 
-  // Slide preloader columns upwards staggering scaleY values
-  preloaderTimeline.to('.preloader-item', {
-    scaleY: 0,
-    duration: 0.8,
-    stagger: {
-      amount: 0.35,
-      from: 'random'
-    },
-    ease: 'power4.inOut'
-  }, '-=0.1');
+    preloaderTimeline.to('.preloader-item', {
+      scaleY: 0,
+      duration: 0.65,
+      stagger: {
+        amount: 0.28,
+        from: 'random'
+      },
+      ease: 'power4.inOut'
+    }, '-=0.1');
+  }
 
   /* ==========================================================
    * 2. SMOOTH LENIS INITIALIZATIONS
    * ========================================================== */
   const lenis = new Lenis({
-    duration: 1.2,
+    duration: prefersReducedMotion ? 0 : 0.95,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     direction: 'vertical',
     gestureDirection: 'vertical',
-    smooth: true,
+    smooth: !prefersReducedMotion,
     mouseMultiplier: 1,
     smoothTouch: false,
     touchMultiplier: 2,
@@ -69,7 +75,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   window.__portfolioLenis = lenis;
 
-  // Sync scroll triggers with Lenis
   lenis.on('scroll', ScrollTrigger.update);
 
   gsap.ticker.add((time) => {
@@ -364,169 +369,179 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Bind trigger reveals on active segments
   const revealElements = document.querySelectorAll('.slide-reveal');
-  
-  revealElements.forEach((elem) => {
-    gsap.to(elem, {
-      scrollTrigger: {
-        trigger: elem,
-        start: 'top 82%',
-        toggleActions: 'play none none none'
-      },
-      opacity: 1,
-      y: 0,
-      duration: 0.95,
-      ease: 'power3.out',
-      onStart: () => {
-        // Also stagger reveal any child .slide-up elements (like the stack badges)
-        const children = elem.querySelectorAll('.slide-up');
-        if (children.length > 0) {
-          gsap.to(children, {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            stagger: 0.05,
-            ease: 'power2.out',
-            overwrite: 'auto'
-          });
-        }
 
-        // Also stagger reveal any child .experience-item elements
-        const expItems = elem.querySelectorAll('.experience-item');
-        if (expItems.length > 0) {
-          expItems.forEach((item, idx) => {
-            setTimeout(() => {
-              item.classList.add('revealed');
-            }, idx * 120);
-          });
-        }
-      }
+  if (prefersReducedMotion) {
+    revealElements.forEach((elem) => {
+      elem.classList.add('revealed');
+      elem.querySelectorAll('.slide-up').forEach(child => {
+        child.style.opacity = '1';
+        child.style.transform = 'none';
+      });
+      elem.querySelectorAll('.experience-item').forEach(item => {
+        item.classList.add('revealed');
+      });
     });
-  });
+  } else {
+    revealElements.forEach((elem) => {
+      gsap.to(elem, {
+        scrollTrigger: {
+          trigger: elem,
+          start: 'top 90%',
+          toggleActions: 'play none none none'
+        },
+        opacity: 1,
+        y: 0,
+        duration: 0.65,
+        ease: 'power3.out',
+        onStart: () => {
+          const children = elem.querySelectorAll('.slide-up');
+          if (children.length > 0) {
+            gsap.to(children, {
+              opacity: 1,
+              y: 0,
+              duration: 0.55,
+              stagger: 0.04,
+              ease: 'power2.out',
+              overwrite: 'auto'
+            });
+          }
+
+          const expItems = elem.querySelectorAll('.experience-item');
+          if (expItems.length > 0) {
+            expItems.forEach((item, idx) => {
+              setTimeout(() => {
+                item.classList.add('revealed');
+              }, idx * 90);
+            });
+          }
+        }
+      });
+    });
+  }
 
   // High-Performance Space Canvas Parallax Starfield
   const canvas = document.getElementById('space-canvas');
   if (canvas) {
     const ctx = canvas.getContext('2d');
-    const dpr = window.devicePixelRatio || 1;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let width = window.innerWidth;
     let height = window.innerHeight;
 
-    // Set canvas dimensions considering high-DPI scaling for mathematical sharpness
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    ctx.scale(dpr, dpr);
+    function getStarCount() {
+      if (width < 768) return 55;
+      if (width >= 1600) return 150;
+      return 115;
+    }
 
-    // Track resizing to update resolution correctly
-    window.addEventListener('resize', () => {
+    function sizeCanvas() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = width * dpr;
       canvas.height = height * dpr;
-      ctx.scale(dpr, dpr);
-      initStars();
-    });
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    sizeCanvas();
 
     const stars = [];
-    const starCount = 240; // 240 stars/particles to achieve the dense visual space-dust atmosphere
+
+    window.addEventListener('resize', () => {
+      sizeCanvas();
+      initStars();
+      if (prefersReducedMotion) {
+        drawStaticFrame();
+      }
+    });
 
     class Star {
       constructor() {
-        this.reset(true); // distribute initially throughout the viewport
+        this.reset(true);
       }
 
       reset(initial = false) {
-        // Initial setup distributes particles randomly on canvas; subsequent resets spawn them on bounds
         if (initial) {
           this.x = Math.random() * width;
           this.y = Math.random() * height;
         } else {
-          // Re-spawn particles exclusively along the top boundary for clean top-to-bottom drift
           this.x = Math.random() * width;
-          this.y = -10; // spawn slightly above screen to avoid sudden pops
+          this.y = -10;
         }
 
-        // Divide the 240 particles into 4 distinct layers:
         const depth = Math.random();
-        
-        if (depth < 0.60) {
-          // LAYER 1: SPACE DUST (Deep Atmosphere - 60% of all particles)
-          this.size = Math.random() * 0.5 + 0.5; // micro-dust size: 0.5px to 1.0px radius (1.0px to 2.0px diameter)
-          this.baseAlpha = Math.random() * 0.3 + 0.3; // visible faint: 0.3 to 0.6
-          this.speedX = 0; // perfectly vertical top-to-bottom drift
-          this.speedY = Math.random() * 0.12 + 0.12; // drifting slowly top-to-bottom
+
+        if (depth < 0.62) {
+          // Subtle micro-dust layer
+          this.size = Math.random() * 0.4 + 0.45;
+          this.baseAlpha = Math.random() * 0.14 + 0.1;
+          this.speedX = 0;
+          this.speedY = Math.random() * 0.08 + 0.07;
           this.glow = false;
           this.twinkle = false;
-        } else if (depth < 0.85) {
-          // LAYER 2: SMALL STARS (25% of all particles)
-          this.size = Math.random() * 0.5 + 1.0; // 1.0px to 1.5px radius (2.0px to 3.0px diameter)
-          this.baseAlpha = Math.random() * 0.3 + 0.5; // brighter: 0.5 to 0.8
-          this.speedX = 0; // perfectly vertical top-to-bottom drift
-          this.speedY = Math.random() * 0.22 + 0.22; // medium drift top-to-bottom
+        } else if (depth < 0.88) {
+          // Soft small stars
+          this.size = Math.random() * 0.4 + 0.85;
+          this.baseAlpha = Math.random() * 0.14 + 0.18;
+          this.speedX = 0;
+          this.speedY = Math.random() * 0.14 + 0.14;
           this.glow = false;
           this.twinkle = true;
-          this.twinkleSpeed = Math.random() * 0.015 + 0.005;
-        } else if (depth < 0.95) {
-          // LAYER 3: MEDIUM STARS (10% of all particles)
-          this.size = Math.random() * 0.5 + 1.5; // 1.5px to 2.0px radius (3.0px to 4.0px diameter)
-          this.baseAlpha = Math.random() * 0.2 + 0.7; // bright: 0.7 to 0.9
-          this.speedX = 0; // perfectly vertical top-to-bottom drift
-          this.speedY = Math.random() * 0.35 + 0.35; // faster drift top-to-bottom
+          this.twinkleSpeed = Math.random() * 0.01 + 0.004;
+        } else if (depth < 0.96) {
+          // Gentle mid-layer stars
+          this.size = Math.random() * 0.35 + 1.15;
+          this.baseAlpha = Math.random() * 0.14 + 0.28;
+          this.speedX = 0;
+          this.speedY = Math.random() * 0.22 + 0.22;
           this.glow = true;
           this.twinkle = true;
-          this.twinkleSpeed = Math.random() * 0.02 + 0.008;
+          this.twinkleSpeed = Math.random() * 0.012 + 0.006;
         } else {
-          // LAYER 4: LARGE 5PX STARS (Bloom Stars - 5% of all particles)
-          // To ensure we have EXACTLY 5px dots (in diameter, radius is 2.5px), we set this.size = 2.5
-          this.size = 2.5; // Exact 5px diameter dots (radius 2.5px) for high visibility
-          this.baseAlpha = Math.random() * 0.1 + 0.9; // highly luminous: 0.9 to 1.0
-          this.speedX = 0; // perfectly vertical top-to-bottom drift
-          this.speedY = Math.random() * 0.45 + 0.55; // fastest drift top-to-bottom
+          // Subtle focal stars (capped radius & restrained opacity)
+          this.size = 1.65;
+          this.baseAlpha = Math.random() * 0.12 + 0.38;
+          this.speedX = 0;
+          this.speedY = Math.random() * 0.28 + 0.32;
           this.glow = true;
           this.twinkle = true;
-          this.twinkleSpeed = Math.random() * 0.025 + 0.01; // slow twinkling
+          this.twinkleSpeed = Math.random() * 0.015 + 0.007;
         }
 
         this.angle = Math.random() * Math.PI * 2;
       }
 
       update() {
-        // Continuous, smooth, direct top-to-bottom drifting motion
         this.x += this.speedX;
         this.y += this.speedY;
 
-        // Apply organic Sinusoidal Twinkle pulse (breathing animation)
         if (this.twinkle) {
           this.angle += this.twinkleSpeed;
-          this.alpha = this.baseAlpha + Math.sin(this.angle) * 0.15;
-          
-          // Keep the stars highly visible and prevent them from fully disappearing
-          const minAlpha = this.size >= 2.5 ? 0.6 : 0.3;
+          this.alpha = this.baseAlpha + Math.sin(this.angle) * 0.08;
+
+          const minAlpha = this.size >= 1.5 ? 0.22 : 0.08;
           if (this.alpha < minAlpha) this.alpha = minAlpha;
-          if (this.alpha > 1.0) this.alpha = 1.0;
+          if (this.alpha > 0.55) this.alpha = 0.55;
         } else {
           this.alpha = this.baseAlpha;
         }
 
-        // Recycle particles seamlessly once they drift past the bottom boundary
         if (this.y > height + 10 || this.x < -10 || this.x > width + 10) {
           this.reset(false);
         }
       }
 
       draw() {
-        // Draw the solid, sharp, highly visible core for all stars
         ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha})`;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
 
-        // For Layer 3 and Layer 4, add a soft outer glow/bloom surrounding the core
         if (this.glow) {
-          const glowRadius = this.size * 2.5;
+          const glowRadius = this.size * 2.1;
           const grad = ctx.createRadialGradient(this.x, this.y, this.size, this.x, this.y, glowRadius);
-          grad.addColorStop(0, `rgba(255, 255, 255, ${this.alpha * 0.45})`);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${this.alpha * 0.18})`);
           grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-          
+
           ctx.fillStyle = grad;
           ctx.beginPath();
           ctx.arc(this.x, this.y, glowRadius, 0, Math.PI * 2);
@@ -536,9 +551,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function initStars() {
+      const targetCount = getStarCount();
       stars.length = 0;
-      for (let i = 0; i < starCount; i++) {
+      for (let i = 0; i < targetCount; i++) {
         stars.push(new Star());
+      }
+    }
+
+    function drawStaticFrame() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < stars.length; i++) {
+        stars[i].alpha = stars[i].baseAlpha;
+        stars[i].draw();
       }
     }
 
@@ -547,9 +571,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let isPaused = false;
 
     function loop() {
-      if (isPaused) return;
+      if (isPaused || prefersReducedMotion) return;
       ctx.clearRect(0, 0, width, height);
-      
+
       for (let i = 0; i < stars.length; i++) {
         stars[i].update();
         stars[i].draw();
@@ -558,8 +582,8 @@ document.addEventListener('DOMContentLoaded', () => {
       animationFrameId = requestAnimationFrame(loop);
     }
 
-    // Page Visibility API listener
     document.addEventListener('visibilitychange', () => {
+      if (prefersReducedMotion) return;
       if (document.hidden) {
         isPaused = true;
         if (animationFrameId) cancelAnimationFrame(animationFrameId);
@@ -570,7 +594,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     initStars();
-    loop();
+    if (prefersReducedMotion) {
+      drawStaticFrame();
+    } else {
+      loop();
+    }
   }
 
   /* Visitor Counter is initialized independently below (Section 8) */
@@ -587,7 +615,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) { percentEl.textContent = '100%'; return; }
 
-    const TOTAL_DURATION = 2650; // ms — matches GSAP timeline
+    const TOTAL_DURATION = 1950; // ms — synced with refined GSAP timeline
     const start = performance.now();
 
     function tick(now) {
@@ -633,8 +661,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }, delay);
     }
 
-    // Trigger after preloader is done (preloader timeline ≈ 2.65s)
-    const preloaderDoneAt = 2750; // ms
+    // Trigger after preloader is done (preloader timeline ≈ 1.95s)
+    const preloaderDoneAt = 2050; // ms
     scramble(document.getElementById('scramble-line-1'), 'JAVA BACKEND', 1300, preloaderDoneAt);
     scramble(document.getElementById('scramble-line-2'), 'ENGINEER',     1000, preloaderDoneAt + 400);
   }());

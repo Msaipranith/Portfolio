@@ -460,7 +460,7 @@
     function showTypingIndicator() {
       const row = document.createElement('div');
       row.className = 'ask-msg ask-msg--bot ask-typing-row';
-      row.setAttribute('aria-label', 'Ask Pranith is typing');
+      row.setAttribute('aria-hidden', 'true');
 
       const bubble = document.createElement('div');
       bubble.className = 'ask-msg-bubble ask-typing-bubble';
@@ -543,6 +543,7 @@
     function openPanel() {
       isOpen = true;
       root.classList.add('is-open');
+      panel.removeAttribute('inert');
       panel.setAttribute('aria-hidden', 'false');
       launcher.setAttribute('aria-expanded', 'true');
       if (!initializedWelcome) {
@@ -559,6 +560,7 @@
       isOpen = false;
       root.classList.remove('is-open');
       panel.setAttribute('aria-hidden', 'true');
+      panel.setAttribute('inert', '');
       launcher.setAttribute('aria-expanded', 'false');
       launcher.focus();
     }

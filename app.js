@@ -34,29 +34,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
     preloaderTimeline.to('.preloader-name .char', {
       y: '0%',
-      duration: 0.55,
-      stagger: 0.055,
+      duration: 0.36,
+      stagger: 0.024,
       ease: 'power3.out'
     });
 
-    preloaderTimeline.to({}, { duration: 0.25 });
+    preloaderTimeline.to({}, { duration: 0.12 });
 
     preloaderTimeline.to('.preloader-name .char', {
       y: '-115%',
-      duration: 0.4,
-      stagger: 0.03,
+      duration: 0.28,
+      stagger: 0.015,
       ease: 'power3.in'
     });
 
     preloaderTimeline.to('.preloader-item', {
       scaleY: 0,
-      duration: 0.65,
+      duration: 0.42,
       stagger: {
-        amount: 0.28,
+        amount: 0.18,
         from: 'random'
       },
       ease: 'power4.inOut'
-    }, '-=0.1');
+    }, '-=0.08');
   }
 
   /* ==========================================================
@@ -84,47 +84,39 @@ document.addEventListener('DOMContentLoaded', () => {
   gsap.ticker.lagSmoothing(0);
 
   /* ==========================================================
-   * 3. FLUID DUAL CUSTOM CURSOR TRACKERS
+   * 3. FLUID DUAL CUSTOM CURSOR TRACKERS (desktop hover only)
    * ========================================================== */
   const cursorDot = document.getElementById('custom-cursor-dot');
   const cursorRing = document.getElementById('custom-cursor-ring');
+  const isTouchCursor = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
-  // Track mouse movements to update coordinates
-  window.addEventListener('mousemove', (e) => {
-    // Dot follows cursor immediately
-    gsap.to(cursorDot, {
-      x: e.clientX,
-      y: e.clientY,
-      xPercent: -50,
-      yPercent: -50,
-      duration: 0
-    });
+  if (cursorDot && cursorRing && !isTouchCursor && !prefersReducedMotion) {
+    gsap.set([cursorDot, cursorRing], { xPercent: -50, yPercent: -50 });
+    const ringX = gsap.quickTo(cursorRing, 'x', { duration: 0.15, ease: 'power2.out' });
+    const ringY = gsap.quickTo(cursorRing, 'y', { duration: 0.15, ease: 'power2.out' });
+    const dotX = gsap.quickTo(cursorDot, 'x', { duration: 0 });
+    const dotY = gsap.quickTo(cursorDot, 'y', { duration: 0 });
 
-    // Ring follows cursor with inertia lag
-    gsap.to(cursorRing, {
-      x: e.clientX,
-      y: e.clientY,
-      xPercent: -50,
-      yPercent: -50,
-      duration: 0.15,
-      ease: 'power2.out'
-    });
-  });
+    window.addEventListener('mousemove', (e) => {
+      dotX(e.clientX);
+      dotY(e.clientY);
+      ringX(e.clientX);
+      ringY(e.clientY);
+    }, { passive: true });
 
-  // Cursor expansion hovers on interactive links
-  const interactives = document.querySelectorAll('a, button, .menu-btn, #menu-toggle');
-  
-  interactives.forEach(elem => {
-    elem.addEventListener('mouseenter', () => {
-      cursorRing.classList.add('cursor-active');
-      cursorDot.classList.add('cursor-active');
-    });
+    const interactives = document.querySelectorAll('a, button, .menu-btn, #menu-toggle');
+    interactives.forEach(elem => {
+      elem.addEventListener('mouseenter', () => {
+        cursorRing.classList.add('cursor-active');
+        cursorDot.classList.add('cursor-active');
+      });
 
-    elem.addEventListener('mouseleave', () => {
-      cursorRing.classList.remove('cursor-active');
-      cursorDot.classList.remove('cursor-active');
+      elem.addEventListener('mouseleave', () => {
+        cursorRing.classList.remove('cursor-active');
+        cursorDot.classList.remove('cursor-active');
+      });
     });
-  });
+  }
 
   /* ==========================================================
    * 4. STICKY HAMBURGER TOGGLES & DRAWERS
@@ -134,71 +126,117 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuDrawer = document.getElementById('menu-drawer');
   const menuButtons = document.querySelectorAll('.menu-btn');
 
-  function toggleMenuDrawer() {
-    const isActive = menuToggle.classList.toggle('active');
-    menuDrawer.classList.toggle('active', isActive);
-    menuOverlayBg.classList.toggle('active', isActive);
-    
-    if (isActive) {
+  function toggleMenuDrawer(forceState, skipFocusRestore = false) {
+    if (!menuToggle || !menuDrawer || !menuOverlayBg) return;
+    const nextState = typeof forceState === 'boolean'
+      ? forceState
+      : !menuToggle.classList.contains('active');
+
+    menuToggle.classList.toggle('active', nextState);
+    menuToggle.setAttribute('aria-expanded', nextState ? 'true' : 'false');
+    menuDrawer.classList.toggle('active', nextState);
+    menuDrawer.setAttribute('aria-hidden', nextState ? 'false' : 'true');
+    menuOverlayBg.classList.toggle('active', nextState);
+
+    if (nextState) {
+      menuDrawer.removeAttribute('inert');
       lenis.stop();
+      const firstFocusable = menuDrawer.querySelector('a, button');
+      if (firstFocusable) {
+        setTimeout(() => firstFocusable.focus(), 60);
+      }
     } else {
+      menuDrawer.setAttribute('inert', '');
       lenis.start();
+      if (!skipFocusRestore) {
+        menuToggle.focus();
+      }
     }
   }
 
   if (menuToggle) {
-    menuToggle.addEventListener('click', toggleMenuDrawer);
+    menuToggle.addEventListener('click', () => toggleMenuDrawer());
   }
 
   if (menuOverlayBg) {
-    menuOverlayBg.addEventListener('click', toggleMenuDrawer);
+    menuOverlayBg.addEventListener('click', () => toggleMenuDrawer(false));
   }
 
   // Smooth scroll links inside drawer menu
   menuButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       const targetId = btn.getAttribute('data-target');
-      
-      // Shut drawer
-      toggleMenuDrawer();
 
-      // Scroll to target element
+      toggleMenuDrawer(false, true);
+
       const targetElement = document.querySelector(targetId);
       if (targetElement) {
         setTimeout(() => {
+          if (prefersReducedMotion) {
+            targetElement.scrollIntoView({ behavior: 'auto' });
+            return;
+          }
           lenis.scrollTo(targetElement, {
             offset: 0,
-            duration: 1.4,
+            duration: 1.2,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
           });
-        }, 350); // slight sync delay for menu slideout
+        }, 280);
       }
     });
   });
 
-  // ESC close listeners
+  // ESC & focus management for drawer menu
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menuToggle.classList.contains('active')) {
-      toggleMenuDrawer();
+    if (!menuToggle || !menuToggle.classList.contains('active')) return;
+    if (e.key === 'Escape') {
+      toggleMenuDrawer(false);
+      return;
+    }
+    if (e.key === 'Tab' && menuDrawer) {
+      const focusable = Array.from(menuDrawer.querySelectorAll('a, button, [tabindex]:not([tabindex="-1"])'));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        last.focus();
+        e.preventDefault();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        first.focus();
+        e.preventDefault();
+      }
     }
   });
 
   /* ==========================================================
-   * 5. FLOATING SCROLLBAR PROGRESS INDICATOR
+   * 5. FLOATING SCROLLBAR PROGRESS INDICATOR (GPU transform)
    * ========================================================== */
   const scrollThumb = document.getElementById('scroll-thumb');
+  if (scrollThumb) {
+    let scrollTicking = false;
 
-  window.addEventListener('scroll', () => {
-    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    
-    if (height > 0) {
-      const scrolled = (winScroll / height) * 100;
-      if (scrollThumb) {
-        scrollThumb.style.height = `${scrolled}%`;
+    const updateThumb = () => {
+      scrollTicking = false;
+      const winScroll = window.scrollY || document.documentElement.scrollTop || 0;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, winScroll / maxScroll)) : 0;
+      scrollThumb.style.transform = `scaleY(${ratio.toFixed(4)})`;
+    };
+
+    window.addEventListener('resize', () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateThumb);
       }
-    }
-  });
+    }, { passive: true });
+
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateThumb);
+      }
+    }, { passive: true });
+  }
 
   /* ==========================================================
    * 6. GITHUB REPOSITORY STATS (PERSONAL PROJECTS)
@@ -442,17 +480,34 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
+    // Pre-render one offscreen radial glow sprite (zero per-frame gradient allocations)
+    const glowSprite = document.createElement('canvas');
+    glowSprite.width = 64;
+    glowSprite.height = 64;
+    const gCtx = glowSprite.getContext('2d');
+    if (gCtx) {
+      const grad = gCtx.createRadialGradient(32, 32, 8, 32, 32, 32);
+      grad.addColorStop(0, 'rgba(255, 255, 255, 0.2)');
+      grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      gCtx.fillStyle = grad;
+      gCtx.fillRect(0, 0, 64, 64);
+    }
+
     sizeCanvas();
 
     const stars = [];
+    let resizeTimer = null;
 
     window.addEventListener('resize', () => {
-      sizeCanvas();
-      initStars();
-      if (prefersReducedMotion) {
-        drawStaticFrame();
-      }
-    });
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        sizeCanvas();
+        initStars();
+        if (prefersReducedMotion) {
+          drawStaticFrame();
+        }
+      }, 150);
+    }, { passive: true });
 
     class Star {
       constructor() {
@@ -536,16 +591,18 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
 
-        if (this.glow) {
+        if (this.glow && gCtx) {
           const glowRadius = this.size * 2.1;
-          const grad = ctx.createRadialGradient(this.x, this.y, this.size, this.x, this.y, glowRadius);
-          grad.addColorStop(0, `rgba(255, 255, 255, ${this.alpha * 0.18})`);
-          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(this.x, this.y, glowRadius, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.save();
+          ctx.globalAlpha = this.alpha;
+          ctx.drawImage(
+            glowSprite,
+            this.x - glowRadius,
+            this.y - glowRadius,
+            glowRadius * 2,
+            glowRadius * 2
+          );
+          ctx.restore();
         }
       }
     }
@@ -615,7 +672,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) { percentEl.textContent = '100%'; return; }
 
-    const TOTAL_DURATION = 1950; // ms — synced with refined GSAP timeline
+    const TOTAL_DURATION = 1050; // ms — synced with refined GSAP timeline
     const start = performance.now();
 
     function tick(now) {
@@ -661,10 +718,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }, delay);
     }
 
-    // Trigger after preloader is done (preloader timeline ≈ 1.95s)
-    const preloaderDoneAt = 2050; // ms
-    scramble(document.getElementById('scramble-line-1'), 'JAVA BACKEND', 1300, preloaderDoneAt);
-    scramble(document.getElementById('scramble-line-2'), 'ENGINEER',     1000, preloaderDoneAt + 400);
+    // Trigger after preloader is done (preloader timeline ≈ 1.05s)
+    const preloaderDoneAt = 1120; // ms
+    scramble(document.getElementById('scramble-line-1'), 'JAVA BACKEND', 1100, preloaderDoneAt);
+    scramble(document.getElementById('scramble-line-2'), 'ENGINEER',     900, preloaderDoneAt + 320);
   }());
 
   /* ==========================================================
@@ -709,6 +766,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const moveX = gsap.quickTo(btn, 'x', { duration: 0.5, ease: 'power3.out' });
     const moveY = gsap.quickTo(btn, 'y', { duration: 0.5, ease: 'power3.out' });
+    let isInsideRadius = false;
 
     window.addEventListener('mousemove', (e) => {
       const rect = btn.getBoundingClientRect();
@@ -719,16 +777,18 @@ document.addEventListener('DOMContentLoaded', () => {
       const dist = Math.sqrt(dx * dx + dy * dy);
 
       if (dist < RADIUS) {
+        isInsideRadius = true;
         const f = (1 - dist / RADIUS) * STRENGTH;
         moveX(dx * f);
         moveY(dy * f);
-        gsap.to(btn, { scale: 1.04, duration: 0.3, ease: 'power2.out' });
-      } else {
+        gsap.to(btn, { scale: 1.04, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
+      } else if (isInsideRadius) {
+        isInsideRadius = false;
         moveX(0);
         moveY(0);
-        gsap.to(btn, { scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.45)' });
+        gsap.to(btn, { scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.45)', overwrite: 'auto' });
       }
-    });
+    }, { passive: true });
   }());
 
   /* ==========================================================
@@ -867,20 +927,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const DELAYS   = [4, 8, 12]; // history indices each trail tracks
     let   visible  = false;
     let   idleTimer;
+    let   rafId    = null;
 
-    window.addEventListener('mousemove', (e) => {
-      history.unshift({ x: e.clientX, y: e.clientY });
-      if (history.length > 16) history.pop();
-
-      if (!visible) {
-        visible = true;
-        trails.forEach(t => (t.style.opacity = '0')); // CSS handles fade in via rAF
-      }
-      clearTimeout(idleTimer);
-      idleTimer = setTimeout(() => { visible = false; }, 150);
-    }, { passive: true });
-
-    (function loop() {
+    function tick() {
+      rafId = null;
       trails.forEach((trail, i) => {
         const pos = history[DELAYS[i]];
         if (!pos) return;
@@ -895,8 +945,30 @@ document.addEventListener('DOMContentLoaded', () => {
           scale,
         });
       });
-      requestAnimationFrame(loop);
-    }());
+
+      if (visible && !document.hidden) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function ensureRunning() {
+      if (!rafId && !document.hidden) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      history.unshift({ x: e.clientX, y: e.clientY });
+      if (history.length > 16) history.pop();
+
+      visible = true;
+      ensureRunning();
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => {
+        visible = false;
+        ensureRunning(); // run one fade-out frame, then stop loop
+      }, 150);
+    }, { passive: true });
   }());
 
   /* ==========================================================
@@ -914,8 +986,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
 
     btn.addEventListener('click', () => {
+      if (prefersReducedMotion) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
       lenis.scrollTo(0, {
-        duration: 1.4,
+        duration: 1.2,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
       });
     });
@@ -1016,10 +1092,12 @@ document.addEventListener('DOMContentLoaded', () => {
         document.documentElement.classList.add('theme-light');
         moonIcon.classList.remove('hidden');
         sunIcon.classList.add('hidden');
+        toggleBtn.setAttribute('aria-pressed', 'true');
       } else {
         document.documentElement.classList.remove('theme-light');
         sunIcon.classList.remove('hidden');
         moonIcon.classList.add('hidden');
+        toggleBtn.setAttribute('aria-pressed', 'false');
       }
       localStorage.setItem('theme', theme);
     }
@@ -1053,6 +1131,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <img
             src="assets/1707991092404.jpg"
             alt="Google Cloud Certified – Cloud Digital Leader"
+            decoding="async"
             class="w-full max-w-2xl rounded-xl shadow-2xl border border-white/10 object-contain"
             style="max-height: 70vh;"
           />
@@ -1066,6 +1145,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <img
             src="assets/Sai_Pranith_Mugala_Ocean.png"
             alt="Capgemini OCEAN – Java Core Java Practitioner"
+            decoding="async"
             class="w-full max-w-2xl rounded-xl shadow-2xl border border-white/10 object-contain"
             style="max-height: 70vh;"
           />
@@ -1082,6 +1162,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       lastFocusedElement = triggerEl || document.activeElement;
       modalBody.innerHTML = template;
+      modal.removeAttribute('inert');
       modal.classList.add('active');
       modal.setAttribute('aria-hidden', 'false');
 
@@ -1099,6 +1180,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeModal() {
       modal.classList.remove('active');
       modal.setAttribute('aria-hidden', 'true');
+      modal.setAttribute('inert', '');
 
       if (window.__portfolioLenis && typeof window.__portfolioLenis.start === 'function') {
         window.__portfolioLenis.start();
@@ -1305,7 +1387,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const stackHtml = data.stack.map(tech => `<li>${tech}</li>`).join('');
 
       return `
-        <img src="${data.image}" alt="${data.imageAlt}" class="case-modal-hero-img" loading="lazy" />
+        <img src="${data.image}" alt="${data.imageAlt}" class="case-modal-hero-img" width="780" height="190" loading="lazy" decoding="async" />
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
           <p class="case-card-eyebrow mb-0">${data.eyebrow}</p>
           ${badgeHtml}
@@ -1348,6 +1430,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       lastFocused = triggerEl || document.activeElement;
       modalBody.innerHTML = buildMarkup(data);
+      modal.removeAttribute('inert');
       modal.classList.add('active');
       modal.setAttribute('aria-hidden', 'false');
 
@@ -1366,6 +1449,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeCaseModal() {
       modal.classList.remove('active');
       modal.setAttribute('aria-hidden', 'true');
+      modal.setAttribute('inert', '');
 
       if (window.__portfolioLenis && typeof window.__portfolioLenis.start === 'function') {
         window.__portfolioLenis.start();
@@ -1787,6 +1871,7 @@ document.addEventListener('DOMContentLoaded', () => {
         showFallbackPreview();
       }
 
+      modal.removeAttribute('inert');
       modal.classList.add('active');
       modal.setAttribute('aria-hidden', 'false');
 
@@ -1806,6 +1891,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       modal.classList.remove('active');
       modal.setAttribute('aria-hidden', 'true');
+      modal.setAttribute('inert', '');
 
       const cursorDot = document.getElementById('custom-cursor-dot');
       const cursorRing = document.getElementById('custom-cursor-ring');

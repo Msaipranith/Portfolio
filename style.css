@@ -55,21 +55,21 @@
   --body-foreground: 220 20% 22%;
   /* #2D3548 – body text, good contrast */
 
-  /* ── Brand accent (electric emerald – slightly darker for readability) */
-  --primary: 152 72% 32%;
-  /* #16995A – rich emerald on white */
+  /* ── Brand accent (electric emerald – WCAG AA contrast with white & light surfaces) */
+  --primary: 152 76% 26%;
+  /* #107544 – deep emerald */
   --primary-foreground: 0 0% 100%;
 
   /* ── Secondary accent */
-  --secondary: 205 90% 38%;
-  /* #0B76BD – deep sky blue */
+  --secondary: 205 90% 34%;
+  /* #0968A7 – deep sky blue */
   --secondary-foreground: 0 0% 100%;
 
   /* ── UI chrome ───────────────────────────────────────── */
   --border: 214 22% 84%;
   /* #CDD6E4 – soft slate border */
-  --muted-foreground: 220 14% 46%;
-  /* #697285 – subdued label / caption text */
+  --muted-foreground: 220 16% 36%;
+  /* #4D576B – WCAG AA compliant muted label text */
 
   --surface-card: rgba(255, 255, 255, 0.9);
   --surface-card-hover: rgba(255, 255, 255, 0.98);
@@ -370,12 +370,20 @@ html.theme-light .preloader-item {
 #menu-drawer {
   background-color: hsl(var(--background-light));
   border-left: 1px solid hsl(var(--border));
-  transition: transform 0.7s cubic-bezier(0.85, 0, 0.15, 1);
+  visibility: hidden;
+  transition: transform 0.7s cubic-bezier(0.85, 0, 0.15, 1), visibility 0.7s ease;
   box-shadow: -10px 0 30px rgba(0, 0, 0, 0.4);
 }
 
 #menu-drawer.active {
   transform: translateX(0) !important;
+  visibility: visible;
+}
+
+#scroll-thumb {
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
 }
 
 #menu-overlay-bg.active {
@@ -2762,9 +2770,11 @@ html.theme-light .edu-card:hover {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid hsl(var(--primary));
-  outline-offset: 4px;
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid hsl(var(--primary)) !important;
+  outline-offset: 3px;
 }
 
 /* Cert card shimmer shine effect */
@@ -3699,7 +3709,7 @@ html.theme-light .recommendation-card:hover {
 }
 
 .contact-input::placeholder {
-  color: hsl(var(--muted-foreground) / 0.65);
+  color: hsl(var(--muted-foreground) / 0.78);
 }
 
 .contact-input:focus {
@@ -4281,7 +4291,7 @@ html.theme-light .contact-status-box--error {
 }
 
 .ask-input::placeholder {
-  color: hsl(var(--muted-foreground) / 0.7);
+  color: hsl(var(--muted-foreground) / 0.78);
 }
 
 .ask-input:focus {
@@ -4328,8 +4338,30 @@ html.theme-light .contact-status-box--error {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-spin,
+  .marquee-track,
+  .otw-ring,
+  .exp-status-dot,
+  .visitor-badge-live,
+  .pulse-indicator,
   .ask-typing-dot {
     animation: none !important;
+  }
+
+  .slide-reveal,
+  .slide-up,
+  .experience-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  #menu-drawer,
+  .modal-overlay,
+  .modal-content-wrap,
+  .exp-project-body,
+  .ask-panel {
+    transition-duration: 0.01ms !important;
   }
 }
 

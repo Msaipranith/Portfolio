@@ -255,19 +255,30 @@ document.addEventListener('DOMContentLoaded', () => {
       const repoBtnLabel = card.querySelector('.repo-btn-label');
       const demoBtn = card.querySelector('.repo-demo-btn');
 
+      const hasStars = typeof repo.stargazers_count === 'number' && repo.stargazers_count > 0;
+      const hasForks = typeof repo.forks_count === 'number' && repo.forks_count > 0;
+
       if (langText && repo.language) {
         langText.textContent = repo.language;
       }
-      if (starsWrap && starsCount && typeof repo.stargazers_count === 'number') {
-        starsCount.textContent = String(repo.stargazers_count);
-        starsWrap.hidden = false;
+      if (starsWrap && starsCount) {
+        if (hasStars) {
+          starsCount.textContent = String(repo.stargazers_count);
+          starsWrap.hidden = false;
+        } else {
+          starsWrap.hidden = true;
+        }
       }
-      if (forksWrap && forksCount && typeof repo.forks_count === 'number') {
-        forksCount.textContent = String(repo.forks_count);
-        forksWrap.hidden = false;
+      if (forksWrap && forksCount) {
+        if (hasForks) {
+          forksCount.textContent = String(repo.forks_count);
+          forksWrap.hidden = false;
+        } else {
+          forksWrap.hidden = true;
+        }
       }
-      if (fallbackLabel && (typeof repo.stargazers_count === 'number' || typeof repo.forks_count === 'number')) {
-        fallbackLabel.hidden = true;
+      if (fallbackLabel) {
+        fallbackLabel.hidden = hasStars || hasForks;
       }
       if (repoBtn && repo.html_url) {
         repoBtn.href = repo.html_url;
@@ -999,12 +1010,12 @@ document.addEventListener('DOMContentLoaded', () => {
    * 19. CERTIFICATIONS MODAL & DYNAMIC SVG RENDERER
    * ========================================================== */
   (function initCertifications() {
-    const cards = document.querySelectorAll('.cert-card');
+    const triggers = document.querySelectorAll('[data-cert-trigger]');
     const modal = document.getElementById('cert-modal');
     const modalClose = document.getElementById('modal-close');
     const modalBody = document.getElementById('modal-body');
 
-    if (!modal || !modalClose || !modalBody) return;
+    if (!modal || !modalClose || !modalBody || !triggers.length) return;
 
     let lastFocusedElement = null;
 
@@ -1017,7 +1028,9 @@ document.addEventListener('DOMContentLoaded', () => {
             class="w-full max-w-2xl rounded-xl shadow-2xl border border-white/10 object-contain"
             style="max-height: 70vh;"
           />
-          <p class="text-xs text-muted-foreground font-mono tracking-widest uppercase">Google Cloud Certified · Cloud Digital Leader · Feb 2024</p>
+          <p class="text-xs text-muted-foreground font-mono tracking-widest uppercase text-center">
+            Google Cloud Certified &middot; Cloud Digital Leader &middot; Issued 13 Feb 2024 &middot; Expires 13 Feb 2027
+          </p>
         </div>
       `,
       'capgemini-java': `
@@ -1028,7 +1041,9 @@ document.addEventListener('DOMContentLoaded', () => {
             class="w-full max-w-2xl rounded-xl shadow-2xl border border-white/10 object-contain"
             style="max-height: 70vh;"
           />
-          <p class="text-xs text-muted-foreground font-mono tracking-widest uppercase">Capgemini OCEAN · Java – Core Java · Practitioner · Dec 2023</p>
+          <p class="text-xs text-muted-foreground font-mono tracking-widest uppercase text-center">
+            Capgemini OCEAN &middot; Java – Core Java &middot; Practitioner &middot; Issued Dec 2023
+          </p>
         </div>
       `
     };
@@ -1036,15 +1051,16 @@ document.addEventListener('DOMContentLoaded', () => {
     function openModal(certKey, triggerEl) {
       const template = certTemplates[certKey];
       if (!template) return;
-      
-      // Save last active element to return focus later
+
       lastFocusedElement = triggerEl || document.activeElement;
-      
       modalBody.innerHTML = template;
       modal.classList.add('active');
       modal.setAttribute('aria-hidden', 'false');
-      
-      // Wait for animation frame or browser layout then focus the close button
+
+      if (window.__portfolioLenis && typeof window.__portfolioLenis.stop === 'function') {
+        window.__portfolioLenis.stop();
+      }
+
       requestAnimationFrame(() => {
         setTimeout(() => {
           modalClose.focus();
@@ -1055,28 +1071,22 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeModal() {
       modal.classList.remove('active');
       modal.setAttribute('aria-hidden', 'true');
-      
-      // Return focus to triggering card element
+
+      if (window.__portfolioLenis && typeof window.__portfolioLenis.start === 'function') {
+        window.__portfolioLenis.start();
+      }
+
       if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
         lastFocusedElement.focus();
       }
-      
+
       setTimeout(() => { modalBody.innerHTML = ''; }, 400);
     }
 
-    // Set up click & keydown trigger listeners for cards
-    cards.forEach(card => {
-      card.addEventListener('click', () => {
-        const certKey = card.getAttribute('data-cert');
-        openModal(certKey, card);
-      });
-
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault(); // Prevent spacebar scroll
-          const certKey = card.getAttribute('data-cert');
-          openModal(certKey, card);
-        }
+    triggers.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const certKey = btn.getAttribute('data-cert-trigger');
+        openModal(certKey, btn);
       });
     });
 

@@ -1261,48 +1261,109 @@
               <!-- Section: Certifications -->
               <section class="pb-section section" id="certifications" aria-label="Certifications">
                 <div class="container">
-                  <div class="flex items-center gap-4 mb-10 slide-reveal">
-                    <!-- Rotating Flower SVG using global reusable template -->
-                    <svg viewBox="0 0 25 29" width="25" height="29" class="animate-spin duration-7000">
-                      <use href="#section-flower"></use>
-                    </svg>
-                    <h2 class="text-xl uppercase leading-none text-foreground">Certifications</h2>
+                  <div class="flex flex-wrap items-center justify-between gap-4 mb-10 slide-reveal">
+                    <div class="flex items-center gap-4">
+                      <svg viewBox="0 0 25 29" width="25" height="29" class="animate-spin duration-7000" aria-hidden="true">
+                        <use href="#section-flower"></use>
+                      </svg>
+                      <h2 class="text-xl uppercase leading-none text-foreground">Certifications</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-muted-foreground font-mono">
+                      Verified credentials &amp; practitioner programs
+                    </p>
                   </div>
 
                   <div class="cert-grid slide-reveal">
-                    <!-- Cert 1: Google Cloud Digital Leader -->
-                    <div class="cert-card group" data-cert="gcp-cdl" role="button" tabindex="0" aria-label="View Google Cloud Cloud Digital Leader certificate">
-                      <p class="text-sm text-primary uppercase font-mono tracking-widest mb-3">Google Cloud</p>
-                      <h3 class="text-2xl font-anton text-foreground mb-4 uppercase leading-tight">Cloud Digital Leader
-                      </h3>
-                      <div class="flex justify-between items-end mt-8 border-t border-border/50 pt-4">
-                        <div>
-                          <p class="text-xs text-muted-foreground uppercase tracking-wider">Credential ID</p>
-                          <p class="text-sm font-mono text-foreground mt-0.5">f2fb68cd…094b90f</p>
+                    <!-- Cert 1: Google Cloud Certified — Cloud Digital Leader -->
+                    <article class="cert-card" data-cert="gcp-cdl">
+                      <div class="cert-card-header">
+                        <div class="cert-issuer-wrap">
+                          <div class="cert-badge-icon" aria-hidden="true">
+                            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/googlecloud/googlecloud-original.svg"
+                              alt="" width="24" height="24" loading="lazy" />
+                          </div>
+                          <div>
+                            <p class="cert-issuer">Google Cloud</p>
+                            <span class="cert-status-chip cert-status-chip--active">Active Credential</span>
+                          </div>
                         </div>
-                        <span class="text-xs text-muted-foreground uppercase">Feb 2024</span>
+                        <span class="cert-series-tag">Series 64125</span>
                       </div>
-                    </div>
+
+                      <h3 class="cert-title">Google Cloud Certified &mdash; Cloud Digital Leader</h3>
+
+                      <dl class="cert-meta-grid">
+                        <div class="cert-meta-item">
+                          <dt>Issued</dt>
+                          <dd>13 Feb 2024</dd>
+                        </div>
+                        <div class="cert-meta-item">
+                          <dt>Expires</dt>
+                          <dd>13 Feb 2027</dd>
+                        </div>
+                        <div class="cert-meta-item cert-meta-item--full">
+                          <dt>Credential ID</dt>
+                          <dd class="font-mono text-xs break-all">f2fb68cde83d418b9ca13437e094b90f</dd>
+                        </div>
+                      </dl>
+
+                      <div class="cert-card-actions">
+                        <button type="button" class="cert-action-btn" data-cert-trigger="gcp-cdl">
+                          <span>View Certificate</span>
+                          <span aria-hidden="true">↗</span>
+                        </button>
+                      </div>
+                    </article>
 
                     <!-- Cert 2: Capgemini OCEAN Core Java -->
-                    <div class="cert-card group" data-cert="capgemini-java" role="button" tabindex="0" aria-label="View Capgemini Core Java certificate">
-                      <p class="text-sm text-primary uppercase font-mono tracking-widest mb-3">Capgemini</p>
-                      <h3 class="text-2xl font-anton text-foreground mb-4 uppercase leading-tight">Java – Core Java</h3>
-                      <div class="flex justify-between items-end mt-8 border-t border-border/50 pt-4">
-                        <div>
-                          <p class="text-xs text-muted-foreground uppercase tracking-wider">Program</p>
-                          <p class="text-sm font-mono text-foreground mt-0.5">OCEAN · Practitioner</p>
+                    <article class="cert-card" data-cert="capgemini-java">
+                      <div class="cert-card-header">
+                        <div class="cert-issuer-wrap">
+                          <div class="cert-badge-icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+                              <path d="M21 10.5A7 7 0 1 0 21 21.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                              <circle cx="22" cy="16" r="2.2" fill="hsl(var(--primary))" />
+                            </svg>
+                          </div>
+                          <div>
+                            <p class="cert-issuer">Capgemini</p>
+                            <span class="cert-status-chip">Practitioner</span>
+                          </div>
                         </div>
-                        <span class="text-xs text-muted-foreground uppercase">Dec 2023</span>
+                        <span class="cert-series-tag">OCEAN Program</span>
                       </div>
-                    </div>
+
+                      <h3 class="cert-title">Java &ndash; Core Java</h3>
+
+                      <dl class="cert-meta-grid">
+                        <div class="cert-meta-item">
+                          <dt>Issued</dt>
+                          <dd>Dec 2023</dd>
+                        </div>
+                        <div class="cert-meta-item">
+                          <dt>Proficiency</dt>
+                          <dd>Practitioner &middot; Grade A5</dd>
+                        </div>
+                        <div class="cert-meta-item cert-meta-item--full">
+                          <dt>Track</dt>
+                          <dd class="font-mono text-xs">Software Engineering &middot; Capability Baselining</dd>
+                        </div>
+                      </dl>
+
+                      <div class="cert-card-actions">
+                        <button type="button" class="cert-action-btn" data-cert-trigger="capgemini-java">
+                          <span>View Certificate</span>
+                          <span aria-hidden="true">↗</span>
+                        </button>
+                      </div>
+                    </article>
                   </div>
                 </div>
               </section>
 
               <!-- Certifications Viewer Modal -->
-              <div id="cert-modal" class="modal-overlay" aria-hidden="true">
-                <button class="modal-close-btn" id="modal-close" aria-label="Close modal">
+              <div id="cert-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Certificate Viewer" aria-hidden="true">
+                <button type="button" class="modal-close-btn" id="modal-close" aria-label="Close modal">
                   <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -1310,7 +1371,7 @@
                   </svg>
                 </button>
                 <div class="modal-content-wrap">
-                  <div id="modal-body" class="flex flex-col items-center justify-center min-h-[350px]">
+                  <div id="modal-body" class="flex flex-col items-center justify-center min-h-[320px]">
                     <!-- Dynamic certificate layout is loaded here by JS -->
                   </div>
                 </div>
@@ -1319,81 +1380,80 @@
               <!-- Section: Education -->
               <section class="pb-section section" id="education" aria-label="Education History">
                 <div class="container">
-                  <div class="flex items-center gap-4 mb-10 slide-reveal">
-                    <!-- Rotating Flower SVG using global reusable template -->
-                    <svg viewBox="0 0 25 29" width="25" height="29" class="animate-spin duration-7000">
-                      <use href="#section-flower"></use>
-                    </svg>
-                    <h2 class="text-xl uppercase leading-none text-foreground">Education</h2>
+                  <div class="flex flex-wrap items-center justify-between gap-4 mb-10 slide-reveal">
+                    <div class="flex items-center gap-4">
+                      <svg viewBox="0 0 25 29" width="25" height="29" class="animate-spin duration-7000" aria-hidden="true">
+                        <use href="#section-flower"></use>
+                      </svg>
+                      <h2 class="text-xl uppercase leading-none text-foreground">Education</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-muted-foreground font-mono">
+                      Academic foundation &amp; engineering degree
+                    </p>
                   </div>
 
-                  <div class="education-timeline slide-reveal">
-                    <!-- BTech -->
-                    <div class="education-item">
-                      <span class="education-dot"></span>
-                      <div class="edu-card">
-                        <div class="flex justify-between items-start max-md:flex-col gap-2 mb-3">
-                          <div>
-                            <h3 class="text-3xl font-anton text-foreground uppercase leading-tight">Bachelor of
-                              Technology</h3>
-                            <p class="text-lg text-primary font-medium mt-1">EEE – Electrical and Electronics
-                              Engineering</p>
+                  <div class="edu-layout slide-reveal">
+                    <!-- Primary Highlight: Bachelor of Technology -->
+                    <article class="edu-card edu-card--featured">
+                      <div class="edu-featured-top">
+                        <div class="edu-degree-wrap">
+                          <div class="edu-icon-box" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                            </svg>
                           </div>
-                          <span class="text-sm font-mono text-muted-foreground">BTech</span>
+                          <div>
+                            <span class="edu-level-badge">Undergraduate Degree &middot; B.Tech</span>
+                            <h3 class="edu-featured-title font-anton">Bachelor of Technology</h3>
+                            <p class="edu-featured-branch">EEE &ndash; Electrical and Electronics Engineering</p>
+                          </div>
                         </div>
-                        <p class="text-base text-muted-foreground leading-relaxed mb-4">
-                          Sree Chaitanya Institute Of Technological Sciences
-                        </p>
-                        <div class="flex flex-wrap gap-4 items-center border-t border-border/40 pt-4">
-                          <span
-                            class="px-3 py-1 bg-primary/10 border border-primary/20 text-primary text-xs rounded-full uppercase tracking-wider font-mono">CGPA:
-                            8.2 / 10.0</span>
-                        </div>
-                      </div>
-                    </div>
 
-                    <!-- Intermediate -->
-                    <div class="education-item">
-                      <span class="education-dot"></span>
-                      <div class="edu-card">
-                        <div class="flex justify-between items-start max-md:flex-col gap-2 mb-3">
-                          <div>
-                            <h3 class="text-3xl font-anton text-foreground uppercase leading-tight">Intermediate</h3>
-                            <p class="text-lg text-primary font-medium mt-1">MPC – Maths, Physics & Chemistry</p>
-                          </div>
-                          <span class="text-sm font-mono text-muted-foreground">Intermediate</span>
-                        </div>
-                        <p class="text-base text-muted-foreground leading-relaxed mb-4">
-                          Sree Chaitanya Junior College
-                        </p>
-                        <div class="flex flex-wrap gap-4 items-center border-t border-border/40 pt-4">
-                          <span
-                            class="px-3 py-1 bg-primary/10 border border-primary/20 text-primary text-xs rounded-full uppercase tracking-wider font-mono">CGPA:
-                            9.0 / 10.0</span>
+                        <div class="edu-badges-right">
+                          <span class="exp-date-badge">June 2021</span>
+                          <span class="edu-score-pill">CGPA: 8.2 / 10.0</span>
                         </div>
                       </div>
-                    </div>
 
-                    <!-- SSC -->
-                    <div class="education-item">
-                      <span class="education-dot"></span>
-                      <div class="edu-card">
-                        <div class="flex justify-between items-start max-md:flex-col gap-2 mb-3">
-                          <div>
-                            <h3 class="text-3xl font-anton text-foreground uppercase leading-tight">SSC</h3>
-                            <p class="text-lg text-primary font-medium mt-1">Secondary School Certificate</p>
-                          </div>
-                          <span class="text-sm font-mono text-muted-foreground">SSC</span>
-                        </div>
-                        <p class="text-base text-muted-foreground leading-relaxed mb-4">
-                          Sree Chaitanya High School
-                        </p>
-                        <div class="flex flex-wrap gap-4 items-center border-t border-border/40 pt-4">
-                          <span
-                            class="px-3 py-1 bg-primary/10 border border-primary/20 text-primary text-xs rounded-full uppercase tracking-wider font-mono">CGPA:
-                            8.2 / 10.0</span>
-                        </div>
+                      <div class="edu-featured-footer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                          class="text-primary shrink-0" aria-hidden="true">
+                          <path d="M3 21h18"></path>
+                          <path d="M5 21V7l7-4 7 4v14"></path>
+                          <path d="M9 21v-6h6v6"></path>
+                        </svg>
+                        <span>Sree Chaitanya Institute Of Technological Sciences</span>
                       </div>
+                    </article>
+
+                    <!-- Compact Secondary Qualifications -->
+                    <div class="edu-secondary-grid">
+                      <!-- Intermediate -->
+                      <article class="edu-card edu-card--compact">
+                        <div class="edu-compact-head">
+                          <div>
+                            <h3 class="edu-compact-title">Intermediate (MPC)</h3>
+                            <p class="edu-compact-sub">Maths, Physics &amp; Chemistry</p>
+                          </div>
+                          <span class="edu-score-pill">CGPA: 9.0 / 10.0</span>
+                        </div>
+                        <p class="edu-compact-inst">Sree Chaitanya Junior College</p>
+                      </article>
+
+                      <!-- SSC -->
+                      <article class="edu-card edu-card--compact">
+                        <div class="edu-compact-head">
+                          <div>
+                            <h3 class="edu-compact-title">SSC</h3>
+                            <p class="edu-compact-sub">Secondary School Certificate</p>
+                          </div>
+                          <span class="edu-score-pill">CGPA: 8.2 / 10.0</span>
+                        </div>
+                        <p class="edu-compact-inst">Sree Chaitanya High School</p>
+                      </article>
                     </div>
                   </div>
                 </div>
@@ -1749,7 +1809,7 @@
                               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
                               </svg>
-                              <span class="repo-btn-label">View on GitHub</span>
+                              <span class="repo-btn-label">GitHub Repository</span>
                               <span aria-hidden="true">↗</span>
                             </a>
                             <a href="#" target="_blank" rel="noopener noreferrer"

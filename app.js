@@ -272,14 +272,18 @@ document.addEventListener('DOMContentLoaded', () => {
    * 7. SCROLL TRIGGER REVEAL ARRAYS
    * ========================================================== */
   
-  // Custom entrance reveals for banner headers
+  // Custom entrance reveals for hero section
   function triggerBannerReveal() {
-    gsap.to('#banner .slide-up', {
-      opacity: 1,
-      y: 0,
-      duration: 0.95,
-      stagger: 0.12,
-      ease: 'power3.out'
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || typeof gsap === 'undefined') return;
+
+    gsap.from('#banner .hero-stagger', {
+      opacity: 0,
+      y: 16,
+      duration: 0.7,
+      stagger: 0.08,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity'
     });
   }
 
@@ -521,83 +525,66 @@ document.addEventListener('DOMContentLoaded', () => {
   }());
 
   /* ==========================================================
-   * 10. TEXT SCRAMBLE — Banner Title
-   * Characters resolve from random chars → final text with a
-   * staggered per-character reveal (earlier chars resolve first).
-   * Triggered after preloader completes via a timeout.
+   * 10. HERO ROLE ROTATOR
+   * Cycles through accurate backend engineering titles with a
+   * subtle fade/slide transition, respecting prefers-reduced-motion.
    * ========================================================== */
-  (function initTextScramble() {
-    const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@!%';
+  (function initHeroRoleRotator() {
+    const rotatorEl = document.getElementById('hero-role-rotator');
+    if (!rotatorEl) return;
+
+    const roles = [
+      'Java Backend Engineer',
+      'Spring Boot Developer',
+      'Microservices Developer',
+      'Backend Systems Engineer'
+    ];
+
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function scramble(el, finalText, duration, delay) {
-      if (!el || reducedMotion) return;
-      setTimeout(() => {
-        const totalFrames = Math.round((duration / 1000) * 60);
-        let frame = 0;
-
-        function tick() {
-          let out = '';
-          for (let i = 0; i < finalText.length; i++) {
-            const resolveAt = Math.floor((i / finalText.length) * totalFrames * 0.72);
-            if (finalText[i] === ' ') { out += ' '; continue; }
-            out += frame >= resolveAt
-              ? finalText[i]
-              : CHARS[Math.floor(Math.random() * CHARS.length)];
-          }
-          el.textContent = out;
-          frame++;
-          if (frame < totalFrames) requestAnimationFrame(tick);
-          else el.textContent = finalText;
-        }
-        requestAnimationFrame(tick);
-      }, delay);
+    if (reducedMotion) {
+      rotatorEl.textContent = roles[0];
+      return;
     }
 
-    // Trigger after preloader is done (preloader timeline ≈ 2.65s)
-    const preloaderDoneAt = 2750; // ms
-    scramble(document.getElementById('scramble-line-1'), 'JAVA BACK-END', 1300, preloaderDoneAt);
-    scramble(document.getElementById('scramble-line-2'), 'DEVELOPER',    1000, preloaderDoneAt + 400);
+    let index = 0;
+    setInterval(() => {
+      rotatorEl.classList.add('is-switching');
+      setTimeout(() => {
+        index = (index + 1) % roles.length;
+        rotatorEl.textContent = roles[index];
+        rotatorEl.classList.remove('is-switching');
+      }, 260);
+    }, 3200);
   }());
 
   /* ==========================================================
-   * 11. MAGNETIC CTA BUTTON — "Let's Talk"
-   * Desktop / hover-capable devices only.
-   * Button lerps toward cursor within a 120px proximity zone.
-   * Springs back elastically on mouse leave.
+   * 11. HERO SMOOTH NAVIGATION — "Explore My Work"
+   * Smoothly scrolls to #selected-projects via Lenis or native fallback.
    * ========================================================== */
-  (function initMagneticBtn() {
-    const btn = document.getElementById('magnetic-btn');
-    if (!btn) return;
+  (function initHeroNavigation() {
+    const exploreBtn = document.getElementById('hero-explore-btn');
+    if (!exploreBtn) return;
 
-    // Skip on touch devices or reduced-motion
-    const isTouch      = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isTouch || reducedMotion) return;
+    exploreBtn.addEventListener('click', (e) => {
+      const targetId = exploreBtn.getAttribute('href');
+      const targetEl = targetId ? document.querySelector(targetId) : null;
+      if (!targetEl) return;
 
-    const RADIUS   = 120; // px proximity zone
-    const STRENGTH = 0.38; // max displacement factor
+      e.preventDefault();
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) {
+        targetEl.scrollIntoView({ behavior: 'auto' });
+        return;
+      }
 
-    const moveX = gsap.quickTo(btn, 'x', { duration: 0.5, ease: 'power3.out' });
-    const moveY = gsap.quickTo(btn, 'y', { duration: 0.5, ease: 'power3.out' });
-
-    window.addEventListener('mousemove', (e) => {
-      const rect = btn.getBoundingClientRect();
-      const cx   = rect.left + rect.width  / 2;
-      const cy   = rect.top  + rect.height / 2;
-      const dx   = e.clientX - cx;
-      const dy   = e.clientY - cy;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-
-      if (dist < RADIUS) {
-        const f = (1 - dist / RADIUS) * STRENGTH;
-        moveX(dx * f);
-        moveY(dy * f);
-        gsap.to(btn, { scale: 1.04, duration: 0.3, ease: 'power2.out' });
+      if (typeof lenis !== 'undefined' && lenis && typeof lenis.scrollTo === 'function') {
+        lenis.scrollTo(targetEl, {
+          offset: 0,
+          duration: 1.2,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+        });
       } else {
-        moveX(0);
-        moveY(0);
-        gsap.to(btn, { scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.45)' });
+        targetEl.scrollIntoView({ behavior: 'smooth' });
       }
     });
   }());
@@ -778,17 +765,25 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
       const email = link.getAttribute('href').replace('mailto:', '');
-      
+
       navigator.clipboard.writeText(email).then(() => {
+        if (link.hasAttribute('data-copy-tooltip')) {
+          link.classList.add('is-copied');
+          setTimeout(() => {
+            link.classList.remove('is-copied');
+          }, 2000);
+          return;
+        }
+
         const originalText = link.innerHTML;
         link.textContent = 'Copied to clipboard!';
         link.style.color = 'hsl(var(--primary))';
-        
+
         setTimeout(() => {
           link.innerHTML = originalText;
           link.style.color = '';
         }, 2000);
-      }).catch(err => {
+      }).catch(() => {
         // Fallback if clipboard fails
         window.location.href = link.getAttribute('href');
       });

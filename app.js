@@ -494,87 +494,7 @@ document.addEventListener('DOMContentLoaded', () => {
     loop();
   }
 
-  /* ==========================================================
-   * 8. VISITOR COUNTER — CountAPI (Every Page Load = +1)
-   * ==========================================================
-   * Uses api.counterapi.dev (free, persistent, no-auth).
-   * Increments on every single page open, on any host.
-   * ========================================================== */
-
-  (function initVisitorCounter() {
-    const NAMESPACE = 'msaipranith';
-    const KEY       = 'portfolio-visitor-count';
-
-    // Exclude local development (localhost, loopback IPs, file protocol) from incrementing count
-    const isLocalhost = Boolean(
-      window.location.hostname === 'localhost' ||
-      window.location.hostname === '127.0.0.1' ||
-      window.location.hostname === '[::1]' ||
-      window.location.protocol === 'file:'
-    );
-
-    // Fetch the current count, only increment (using "/up") if not on localhost
-    const API_URL = isLocalhost
-      ? `https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}/`
-      : `https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}/up`;
-
-    const bannerEl = document.getElementById('banner-visitor-count');
-    const footerEl = document.getElementById('footer-visitor-count');
-
-    // Animate a counter element from 0 → targetValue with ease-out
-    function animateCount(el, targetValue) {
-      if (!el) return;
-      const duration  = 1800;
-      const startTime = performance.now();
-
-      function step(now) {
-        const elapsed  = now - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const eased    = 1 - Math.pow(1 - progress, 3);
-        const current  = Math.round(targetValue * eased);
-
-        el.innerHTML = `<span class="visitor-number-revealed">${formatCount(current)}</span>`;
-
-        if (progress < 1) requestAnimationFrame(step);
-      }
-
-      requestAnimationFrame(step);
-    }
-
-    // Format: 1200 → "1.2K", 12000 → "12K", else raw number
-    function formatCount(n) {
-      if (n >= 1000) {
-        const k = n / 1000;
-        return k >= 10 ? `${Math.floor(k)}K` : `${k.toFixed(1)}K`;
-      }
-      return n.toString();
-    }
-
-    // Push count to both display elements
-    function renderCount(count) {
-      animateCount(bannerEl, count);
-      if (footerEl) {
-        setTimeout(() => { footerEl.textContent = formatCount(count); }, 300);
-      }
-    }
-
-    async function fetchAndRender() {
-      try {
-        const res  = await fetch(API_URL, { method: 'GET', mode: 'cors' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const count = (data && typeof data.count === 'number') ? data.count : 0;
-        renderCount(count);
-      } catch (err) {
-        console.warn('[VisitorCounter] Fetch failed:', err.message);
-        if (bannerEl) bannerEl.innerHTML = '<span style="opacity:0.4">—</span>';
-        if (footerEl) footerEl.textContent = '—';
-      }
-    }
-
-    // Slight delay so it never blocks critical page render
-    setTimeout(fetchAndRender, 800);
-  })();
+  /* Visitor Counter is initialized independently below (Section 8) */
 
   /* ==========================================================
    * 9. PRELOADER PERCENTAGE COUNTER
@@ -1041,4 +961,255 @@ document.addEventListener('DOMContentLoaded', () => {
   }());
 
 });
+
+/* ==========================================================
+ * 8. VISITOR COUNTER (Independent of GSAP/Lenis)
+ * ==========================================================
+ * Primary: Abacus (abacus.jasoncameron.dev) via CORS fetch + JSONP fallback.
+ * Backup:  CountAPI (countapi.mileshilliard.com) via CORS fetch.
+ * Increments on every live visit across all browsers & social in-app WebViews
+ * (WhatsApp, Instagram, LinkedIn, Facebook, X, etc.).
+ * ========================================================== */
+(function initVisitorCounter() {
+  const NAMESPACE = 'msaipranith';
+  const KEY       = 'portfolio-visitor-count';
+  const CACHE_KEY = 'portfolio_visitor_count_cache';
+
+  function run() {
+    const bannerEl = document.getElementById('banner-visitor-count');
+    const footerEl = document.getElementById('footer-visitor-count');
+    if (!bannerEl && !footerEl) return;
+
+    const host = window.location.hostname;
+    const isLocalhost = Boolean(
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === '[::1]' ||
+      window.location.protocol === 'file:'
+    );
+
+    function formatCount(n) {
+      if (n >= 1000) {
+        const k = n / 1000;
+        return k >= 10 ? `${Math.floor(k)}K` : `${k.toFixed(1)}K`;
+      }
+      return n.toString();
+    }
+
+    function extractCount(data) {
+      if (!data || typeof data !== 'object') return null;
+      const raw = data.value !== undefined ? data.value : data.count;
+      const num = typeof raw === 'number' ? raw : Number(raw);
+      return Number.isFinite(num) && num >= 0 ? Math.floor(num) : null;
+    }
+
+    function readCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (raw === null) return null;
+        const num = Number(raw);
+        return Number.isFinite(num) && num >= 0 ? Math.floor(num) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function writeCache(count) {
+      try {
+        localStorage.setItem(CACHE_KEY, String(count));
+      } catch (_) {
+        // Ignore storage errors in restricted WebViews / private mode
+      }
+    }
+
+    function animateCount(el, targetValue) {
+      if (!el) return;
+      const span = document.createElement('span');
+      span.className = 'visitor-number-revealed';
+      el.textContent = '';
+      el.appendChild(span);
+
+      const reducedMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reducedMotion || targetValue === 0) {
+        span.textContent = formatCount(targetValue);
+        return;
+      }
+
+      const duration  = 1800;
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed  = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased    = 1 - Math.pow(1 - progress, 3);
+        const current  = Math.round(targetValue * eased);
+
+        span.textContent = formatCount(current);
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          span.textContent = formatCount(targetValue);
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function renderCount(count) {
+      writeCache(count);
+      animateCount(bannerEl, count);
+      if (footerEl) {
+        footerEl.textContent = formatCount(count);
+      }
+    }
+
+    function renderFallback() {
+      const cached = readCache();
+      if (cached !== null) {
+        renderCount(cached);
+        return;
+      }
+      if (bannerEl) bannerEl.innerHTML = '<span style="opacity:0.4">—</span>';
+      if (footerEl) footerEl.textContent = '—';
+    }
+
+    async function fetchJsonWithTimeout(url, timeoutMs = 6000) {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      try {
+        const res = await fetch(url, {
+          method: 'GET',
+          mode: 'cors',
+          cache: 'no-store',
+          signal: controller ? controller.signal : undefined
+        });
+        if (!res.ok) {
+          const err = new Error(`HTTP ${res.status}`);
+          err.status = res.status;
+          throw err;
+        }
+        return await res.json();
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
+    function fetchJsonp(url, timeoutMs = 6000) {
+      return new Promise((resolve, reject) => {
+        const cbName = `__visitorCountCb_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+        const script = document.createElement('script');
+        let settled = false;
+
+        const cleanup = () => {
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+        };
+
+        const timer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          reject(new Error('JSONP timeout'));
+        }, timeoutMs);
+
+        window[cbName] = (data) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          reject(new Error('JSONP load error'));
+        };
+
+        const sep = url.includes('?') ? '&' : '?';
+        script.src = `${url}${sep}callback=${encodeURIComponent(cbName)}`;
+        script.async = true;
+        (document.head || document.body || document.documentElement).appendChild(script);
+      });
+    }
+
+    async function queryAbacus(action) {
+      const url = `https://abacus.jasoncameron.dev/${action}/${NAMESPACE}/${KEY}`;
+      try {
+        const data = await fetchJsonWithTimeout(url);
+        const count = extractCount(data);
+        if (count !== null) return count;
+        throw new Error('Invalid Abacus JSON');
+      } catch (err) {
+        if (err && err.status === 404) throw err;
+        // Fallback to JSONP if fetch/CORS is blocked in a strict WebView
+        const data = await fetchJsonp(url);
+        const count = extractCount(data);
+        if (count !== null) return count;
+        throw new Error('Invalid Abacus JSONP');
+      }
+    }
+
+    async function queryMilesHilliard(action) {
+      const url = `https://countapi.mileshilliard.com/api/v1/${action}/${NAMESPACE}-${KEY}`;
+      const data = await fetchJsonWithTimeout(url);
+      const count = extractCount(data);
+      if (count !== null) return count;
+      throw new Error('Invalid CountAPI JSON');
+    }
+
+    async function fetchAndRender() {
+      const providers = isLocalhost
+        ? [
+            async () => {
+              try {
+                return await queryAbacus('get');
+              } catch (err) {
+                if (err && err.status === 404) return await queryAbacus('hit');
+                throw err;
+              }
+            },
+            async () => {
+              try {
+                return await queryMilesHilliard('get');
+              } catch (err) {
+                if (err && err.status === 404) return await queryMilesHilliard('hit');
+                throw err;
+              }
+            }
+          ]
+        : [
+            () => queryAbacus('hit'),
+            () => queryMilesHilliard('hit')
+          ];
+
+      for (const getCount of providers) {
+        try {
+          const count = await getCount();
+          renderCount(count);
+          return;
+        } catch (err) {
+          console.warn('[VisitorCounter] Provider failed:', err && err.message ? err.message : err);
+        }
+      }
+
+      renderFallback();
+    }
+
+    // Fire immediately so quick visits from social apps are still counted
+    fetchAndRender();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
+
 

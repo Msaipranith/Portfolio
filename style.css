@@ -381,6 +381,86 @@ html.theme-light .preloader-item {
   transform: translate(-50%, 0);
 }
 
+/* Career Statistics Bar */
+.career-stats-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid hsl(var(--border) / 0.7);
+}
+
+@media (min-width: 768px) {
+  .career-stats-bar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .career-stats-bar {
+    gap: 1.25rem;
+  }
+}
+
+.career-stat-card {
+  padding: 1rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid hsl(var(--border));
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+  min-width: 0;
+}
+
+.career-stat-card:hover {
+  border-color: hsl(var(--primary) / 0.55);
+  background: hsl(var(--primary) / 0.04);
+  transform: translateY(-2px);
+}
+
+.career-stat-value {
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.45rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.career-stat-label {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: hsl(var(--muted-foreground));
+  font-weight: 500;
+}
+
+/* About Me — Active Learning Callout */
+.about-learning-box {
+  padding: 1.15rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid hsl(var(--border));
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.about-learning-pill {
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--primary) / 0.3);
+  background: hsl(var(--primary) / 0.06);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.about-learning-pill:hover {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.12);
+}
+
 .pulse-indicator {
   width: 8px;
   height: 8px;
@@ -1190,15 +1270,33 @@ html.theme-light #scroll-to-top:hover {
   box-shadow: 0 0 20px rgba(22, 153, 90, 0.35);
 }
 
-/* ── Light mode: hero expertise pills ── */
-html.theme-light .hero-skill-pill {
+/* ── Light mode: hero expertise pills & career stats ── */
+html.theme-light .hero-skill-pill,
+html.theme-light .career-stat-card {
   background: rgba(255, 255, 255, 0.85);
   border-color: hsl(214 22% 84%);
 }
 
-html.theme-light .hero-skill-pill:hover {
+html.theme-light .hero-skill-pill:hover,
+html.theme-light .career-stat-card:hover {
   background: rgba(255, 255, 255, 0.98);
   border-color: hsl(var(--primary));
+}
+
+html.theme-light .career-stat-card {
+  box-shadow: 0 4px 16px rgba(30, 50, 90, 0.05);
+}
+
+/* ── Light mode: about learning box ── */
+html.theme-light .about-learning-box {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: hsl(214 22% 84%);
+  box-shadow: 0 4px 16px rgba(30, 50, 90, 0.05);
+}
+
+html.theme-light .about-learning-pill {
+  background: rgba(22, 153, 90, 0.08);
+  border-color: rgba(22, 153, 90, 0.28);
 }
 
 /* ── Light mode: experience items ── */

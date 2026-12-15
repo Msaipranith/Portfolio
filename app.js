@@ -272,8 +272,16 @@ document.addEventListener('DOMContentLoaded', () => {
    * 7. SCROLL TRIGGER REVEAL ARRAYS
    * ========================================================== */
   
-  // Custom entrance reveals for banner headers
+  // Custom entrance reveals for banner headers & career stats
+  let bannerRevealed = false;
+  let animateCareerStats = null;
+
   function triggerBannerReveal() {
+    bannerRevealed = true;
+    if (typeof animateCareerStats === 'function') {
+      animateCareerStats();
+    }
+
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion || typeof gsap === 'undefined') return;
 
@@ -629,51 +637,127 @@ document.addEventListener('DOMContentLoaded', () => {
   }());
 
   /* ==========================================================
-   * 12. STATS COUNT-UP ANIMATION
-   * IntersectionObserver fires once per stat element at 50%
-   * visibility. Uses data-target / data-suffix / data-divisor.
-   * 8000 with divisor=1000 → displays as "8K+".
+   * 12. CAREER STATISTICS — DERIVED & DYNAMICALLY ANIMATED
+   * Derives Years of Experience (from earliest role date in
+   * #my-experience), Enterprise Projects, Organizations Worked
+   * With, and Professional Certifications directly from the DOM.
    * ========================================================== */
-  (function initStatsCountUp() {
+  (function initCareerStatistics() {
+    const MONTHS = {
+      jan: 0, january: 0, feb: 1, february: 1, mar: 2, march: 2,
+      apr: 3, april: 3, may: 4, jun: 5, june: 5, jul: 6, july: 6,
+      aug: 7, august: 7, sep: 8, september: 8, oct: 9, october: 9,
+      nov: 10, november: 10, dec: 11, december: 11
+    };
+
+    // 1. Years of experience from earliest career start date
+    let earliestStart = null;
+    document.querySelectorAll('#my-experience .exp-date-badge').forEach(badge => {
+      const match = badge.textContent.trim().match(/^([A-Za-z]+)\s+(\d{4})/);
+      if (!match) return;
+      const monthIdx = MONTHS[match[1].toLowerCase()];
+      const year = parseInt(match[2], 10);
+      if (monthIdx === undefined || !Number.isFinite(year)) return;
+      const date = new Date(year, monthIdx, 1);
+      if (!earliestStart || date < earliestStart) {
+        earliestStart = date;
+      }
+    });
+    if (!earliestStart) earliestStart = new Date(2022, 2, 1); // Mar 2022 fallback
+
+    const now = new Date();
+    const totalMonths =
+      (now.getFullYear() - earliestStart.getFullYear()) * 12 +
+      (now.getMonth() - earliestStart.getMonth());
+    const yearsExp = Math.max(1, Math.floor(totalMonths / 12));
+
+    // 2. Enterprise projects (items in #selected-projects before Personal Projects divider)
+    let enterpriseProjects = 0;
+    const projectList = document.querySelector('#selected-projects .flex.flex-col');
+    if (projectList) {
+      for (const child of projectList.children) {
+        if (!child.classList.contains('project-item') && /personal projects/i.test(child.textContent)) {
+          break;
+        }
+        if (child.classList.contains('project-item')) {
+          enterpriseProjects++;
+        }
+      }
+    }
+
+    // 3. Unique organizations worked with from #my-experience
+    const orgs = new Set();
+    document.querySelectorAll('#my-experience .experience-item > p:first-child').forEach(el => {
+      const name = el.textContent.trim();
+      if (name) orgs.add(name);
+    });
+
+    // 4. Professional certifications from #certifications
+    const certCount = document.querySelectorAll('#certifications .cert-card').length;
+
+    const derivedTargets = {
+      'stat-experience': yearsExp,
+      'stat-enterprise-projects': enterpriseProjects || 4,
+      'stat-organizations': orgs.size || 2,
+      'stat-certifications': certCount || 2
+    };
+
+    Object.entries(derivedTargets).forEach(([id, value]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.setAttribute('data-target', String(value));
+      const suffix = el.getAttribute('data-suffix') || '';
+      el.textContent = `${value}${suffix}`;
+    });
+
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const statEls = document.querySelectorAll('.stat-number');
     if (!statEls.length) return;
 
     function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
 
-    function animate(el) {
+    function animateStat(el) {
+      if (el.dataset.animated === 'true') return;
+      el.dataset.animated = 'true';
+
       const target  = parseInt(el.getAttribute('data-target'), 10) || 0;
       const suffix  = el.getAttribute('data-suffix')  || '';
       const divisor = parseFloat(el.getAttribute('data-divisor')) || 1;
+      const finalText = (divisor > 1 ? Math.round(target / divisor) : target) + suffix;
 
       if (reducedMotion) {
-        el.textContent = (divisor > 1 ? Math.round(target / divisor) : target) + suffix;
+        el.textContent = finalText;
         return;
       }
 
-      const duration  = 1800;
+      const duration  = 1100;
       const startTime = performance.now();
 
-      (function step(now) {
-        const progress = Math.min((now - startTime) / duration, 1);
+      (function step(nowTime) {
+        const progress = Math.min((nowTime - startTime) / duration, 1);
         const value    = Math.round(target * easeOut(progress));
-        const display  = (divisor > 1 ? Math.round(value / divisor) : value) + suffix;
-        el.textContent = display;
+        el.textContent = (divisor > 1 ? Math.round(value / divisor) : value) + suffix;
         if (progress < 1) requestAnimationFrame(step);
-        else el.textContent = (divisor > 1 ? Math.round(target / divisor) : target) + suffix;
+        else el.textContent = finalText;
       }(performance.now()));
     }
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animate(entry.target);
-          observer.unobserve(entry.target); // only once
-        }
-      });
-    }, { threshold: 0.5 });
+    animateCareerStats = () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateStat(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
 
-    statEls.forEach(el => observer.observe(el));
+      statEls.forEach(el => observer.observe(el));
+    };
+
+    if (bannerRevealed) {
+      animateCareerStats();
+    }
   }());
 
   /* ==========================================================
@@ -1094,9 +1178,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderCount(count) {
       writeCache(count);
-      animateCount(bannerEl, count);
-      if (footerEl) {
-        footerEl.textContent = formatCount(count);
+      if (bannerEl) animateCount(bannerEl, count);
+      if (!footerEl) return;
+
+      if (typeof IntersectionObserver !== 'undefined') {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              animateCount(footerEl, count);
+              observer.unobserve(footerEl);
+            }
+          });
+        }, { threshold: 0.25 });
+        observer.observe(footerEl);
+      } else {
+        animateCount(footerEl, count);
       }
     }
 

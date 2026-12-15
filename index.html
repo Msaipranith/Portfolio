@@ -406,8 +406,8 @@
               stroke-width="1.5"></path>
           </svg>
 
-          <div class="container relative z-[1] w-full flex justify-between items-center max-md:flex-col max-md:items-start max-md:pt-8">
-            <div class="w-full max-w-[600px] md:pr-44 lg:pr-12">
+          <div class="container relative z-[1] w-full flex flex-col justify-center max-md:pt-8">
+            <div class="w-full max-w-[640px]">
               <!-- Sonar pulse open-to-work badge -->
               <div class="inline-flex items-center gap-2.5 mb-4 slide-up-and-fade">
                 <span class="otw-badge" aria-hidden="true">
@@ -527,87 +527,104 @@
               </div>
             </div>
 
-            <!-- Banner Stats -->
-            <div
-              class="md:absolute bottom-[10%] right-[4%] flex md:flex-col max-md:flex-wrap max-md:justify-center max-md:w-full gap-6 md:gap-8 text-center md:text-right max-md:mt-10">
-              <div class="slide-up-and-fade">
-                <h5 class="text-3xl sm:text-4xl font-anton text-primary mb-1.5 stat-number" data-target="4"
-                  data-suffix="+">4+</h5>
-                <p class="text-muted-foreground text-sm">Years of Experience</p>
+            <!-- Career Statistics -->
+            <div class="career-stats-bar slide-up-and-fade" aria-label="Career Statistics">
+              <div class="career-stat-card">
+                <h5 class="career-stat-value font-anton text-primary stat-number" id="stat-experience"
+                  data-target="4" data-suffix="+">4+</h5>
+                <p class="career-stat-label">Years of Experience</p>
               </div>
-              <div class="slide-up-and-fade">
-                <h5 class="text-3xl sm:text-4xl font-anton text-primary mb-1.5 stat-number" data-target="6"
-                  data-suffix="+">6+</h5>
-                <p class="text-muted-foreground text-sm">Completed Projects</p>
+              <div class="career-stat-card">
+                <h5 class="career-stat-value font-anton text-primary stat-number" id="stat-enterprise-projects"
+                  data-target="4">4</h5>
+                <p class="career-stat-label">Enterprise Projects</p>
               </div>
-              <!-- Visitor Counter Stat -->
-              <div class="slide-up-and-fade visitor-stat-block">
-                <h5 class="text-3xl sm:text-4xl font-anton text-primary mb-1.5" id="banner-visitor-count">
-                  <span class="visitor-count-dots">···</span>
-                </h5>
-                <p class="text-muted-foreground text-sm flex items-center justify-center md:justify-end gap-1.5">
-                  <span class="visitor-live-dot" aria-hidden="true"></span>
-                  Total Visitors
-                </p>
+              <div class="career-stat-card">
+                <h5 class="career-stat-value font-anton text-primary stat-number" id="stat-organizations"
+                  data-target="2">2</h5>
+                <p class="career-stat-label">Organizations Worked With</p>
+              </div>
+              <div class="career-stat-card">
+                <h5 class="career-stat-value font-anton text-primary stat-number" id="stat-certifications"
+                  data-target="2">2</h5>
+                <p class="career-stat-label">Professional Certifications</p>
               </div>
             </div>
           </div>
         </section>
 
         <!-- Section: About Me -->
-        <section class="pb-section section" id="about-me" aria-label="About Mugala Sai Pranith">
+        <section class="pt-16 md:pt-24 pb-section section" id="about-me" aria-label="About Mugala Sai Pranith">
           <div class="container">
-            <h2 class="text-4xl md:text-6xl font-thin mb-20 text-foreground leading-tight slide-up-and-fade">
-              I believe in robust architecture and optimized database design, ensuring that every microservice I build
-              is high-performing, secure, and scalable.
-            </h2>
+            <div class="flex items-center gap-4 mb-10 slide-reveal">
+              <svg viewBox="0 0 25 29" width="25" height="29" class="animate-spin duration-7000" aria-hidden="true">
+                <use href="#section-flower"></use>
+              </svg>
+              <h2 class="text-xl uppercase leading-none text-foreground">About Me</h2>
+            </div>
 
-            <p class="pb-3 border-b border-border text-muted-foreground slide-up-and-fade">Engineer. Architect. Problem
-              Solver.</p>
+            <p class="text-2xl sm:text-3xl md:text-4xl font-light text-foreground leading-snug max-w-4xl mb-10 md:mb-14 pb-8 border-b border-border slide-reveal">
+              Software engineer focused on reliable backend architecture, clean API design, and database performance.
+            </p>
 
-            <div class="grid md:grid-cols-12 mt-9 gap-8">
-              <div class="md:col-span-5 slide-up-and-fade">
-                <p class="text-5xl font-anton text-foreground tracking-wide uppercase leading-none mb-6">I'M PRANITH.
+            <div class="grid md:grid-cols-12 gap-8 md:gap-12 items-start slide-reveal">
+              <!-- Left Column: Identity & Core Engineering Focus -->
+              <div class="md:col-span-5">
+                <h3 class="text-4xl sm:text-5xl font-anton text-foreground tracking-wide uppercase leading-none">
+                  I'm Pranith.
+                </h3>
+                <p class="text-xs sm:text-sm font-mono uppercase tracking-widest text-primary mt-3">
+                  Java Backend Engineer &middot; 4+ Years
                 </p>
-                <div class="space-y-4 border-l border-primary/30 pl-4 mt-6">
-                  <div class="flex items-center gap-3">
-                    <span class="size-2 rounded-full bg-primary shadow-[0_0_8px_rgba(0,240,76,0.6)]"></span>
-                    <span class="text-sm uppercase tracking-widest font-mono text-foreground/90">Spring Boot
-                      Architect</span>
-                  </div>
-                  <div class="flex items-center gap-3">
-                    <span class="size-2 rounded-full bg-primary shadow-[0_0_8px_rgba(0,240,76,0.6)]"></span>
-                    <span class="text-sm uppercase tracking-widest font-mono text-foreground/90">Database
-                      Optimizer</span>
-                  </div>
-                  <div class="flex items-center gap-3">
-                    <span class="size-2 rounded-full bg-primary shadow-[0_0_8px_rgba(0,240,76,0.6)]"></span>
-                    <span class="text-sm uppercase tracking-widest font-mono text-foreground/90">Event-Driven
-                      Specialist</span>
-                  </div>
-                </div>
+
+                <ul class="space-y-3.5 border-l border-primary/30 pl-4 mt-6" aria-label="Engineering Focus Areas">
+                  <li class="flex items-center gap-3">
+                    <span class="size-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                    <span class="text-sm uppercase tracking-wider font-mono text-foreground/90">Microservices &amp; REST APIs</span>
+                  </li>
+                  <li class="flex items-center gap-3">
+                    <span class="size-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                    <span class="text-sm uppercase tracking-wider font-mono text-foreground/90">Event-Driven Architecture</span>
+                  </li>
+                  <li class="flex items-center gap-3">
+                    <span class="size-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                    <span class="text-sm uppercase tracking-wider font-mono text-foreground/90">Database &amp; Cloud Optimization</span>
+                  </li>
+                  <li class="flex items-center gap-3">
+                    <span class="size-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                    <span class="text-sm uppercase tracking-wider font-mono text-foreground/90">Scalable Enterprise Systems</span>
+                  </li>
+                </ul>
               </div>
-              <div class="md:col-span-7 slide-up-and-fade">
-                <div class="text-lg text-muted-foreground max-w-2xl space-y-6">
-                  <p class="slide-up-and-fade leading-relaxed">
-                    I am a <strong class="text-foreground font-semibold">highly skilled Java Backend Engineer &amp;
-                      Systems
-                      Architect</strong> dedicated to engineering low-latency, high-concurrency systems that power
-                    modern enterprise networks. With deep technical competence in designing distributed <strong
-                      class="text-foreground font-medium">Spring Boot microservices</strong>, robust RESTful API
-                    platforms,
-                    and reactive, event-driven architectures, I specialize in transforming intricate business
-                    requirements into secure, decoupled, and exceptionally resilient server environments.
+
+              <!-- Right Column: Concise Summary & Learning Areas -->
+              <div class="md:col-span-7 space-y-6 max-w-2xl">
+                <div class="text-base sm:text-lg text-muted-foreground leading-relaxed space-y-4">
+                  <p>
+                    With over <strong class="text-foreground font-medium">4+ years of Java backend development experience</strong>, I build scalable, secure enterprise applications using <strong class="text-foreground font-medium">Java, Spring Boot, Microservices, and REST APIs</strong>. My work spans event-driven architecture (<strong class="text-foreground font-medium">Apache Kafka, Azure Service Bus</strong>), database optimization (<strong class="text-foreground font-medium">PostgreSQL, AlloyDB, MySQL</strong>), and cloud-backed services.
                   </p>
-                  <p class="slide-up-and-fade leading-relaxed">
-                    My engineering philosophy centers around ultra-fast database performance optimization (<strong
-                      class="text-foreground font-medium">PostgreSQL, AlloyDB, MySQL</strong>), robust containerized
-                    orchestrations, and seamless continuous integration pipelines. By coupling clean architecture
-                    guidelines and SOLID design principles with rigorous test-driven development (<strong
-                      class="text-foreground font-medium">JUnit, Mockito</strong>) to ensure zero-regression stability,
-                    I
-                    deploy enterprise-grade backends engineered to scale effortlessly under extreme traffic loads.
+                  <p>
+                    I focus on practical problem solving—translating complex business workflows into modular, maintainable backend systems through legacy database migrations, asynchronous integrations, and thorough automated testing.
                   </p>
+                </div>
+
+                <!-- Growing AI & Python Learning Areas -->
+                <div class="about-learning-box">
+                  <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+                    <span class="text-xs font-mono uppercase tracking-widest text-primary font-medium">
+                      Currently Exploring &amp; Learning
+                    </span>
+                    <span class="text-xs text-muted-foreground">Continuous Growth</span>
+                  </div>
+                  <p class="text-sm text-muted-foreground leading-relaxed mb-3.5">
+                    Expanding my backend foundation into AI-driven engineering and intelligent workflows:
+                  </p>
+                  <ul class="flex flex-wrap gap-2" aria-label="Areas of Active Learning">
+                    <li class="about-learning-pill">Python</li>
+                    <li class="about-learning-pill">Generative AI</li>
+                    <li class="about-learning-pill">RAG</li>
+                    <li class="about-learning-pill">Agentic AI</li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -1498,14 +1515,14 @@
                       <div class="visitor-badge-inner">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
                           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                          class="visitor-badge-icon">
+                          class="visitor-badge-icon" aria-hidden="true">
                           <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                           <circle cx="12" cy="12" r="3"></circle>
                         </svg>
-                        <span class="visitor-badge-label">Visitors</span>
-                        <span class="visitor-badge-divider"></span>
-                        <span class="visitor-badge-count" id="footer-visitor-count">—</span>
-                        <span class="visitor-badge-live"></span>
+                        <span class="visitor-badge-label">Total Visitors</span>
+                        <span class="visitor-badge-divider" aria-hidden="true"></span>
+                        <span class="visitor-badge-count" id="footer-visitor-count">···</span>
+                        <span class="visitor-badge-live" aria-hidden="true"></span>
                       </div>
                     </div>
 

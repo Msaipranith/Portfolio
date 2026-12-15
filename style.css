@@ -1,4 +1,4 @@
-﻿@font-face {
+@font-face {
   font-family: 'Anton';
   font-style: normal;
   font-weight: 400;
@@ -67,8 +67,8 @@
   --muted-foreground: 0 0% 72%;
 
   /* Standardized card surfaces (dampens canvas dust behind text & forms) */
-  --surface-card: rgba(11, 13, 16, 0.84);
-  --surface-card-hover: rgba(16, 20, 24, 0.94);
+  --surface-card: rgba(11, 13, 16, 0.9);
+  --surface-card-hover: rgba(16, 20, 24, 0.96);
   --surface-inset: rgba(255, 255, 255, 0.03);
   --shadow-card-hover: 0 12px 28px rgba(0, 0, 0, 0.42), 0 0 0 1px hsl(var(--primary) / 0.14);
 
@@ -822,12 +822,25 @@ html.tab-hidden .pulse-indicator {
   background: hsl(var(--primary) / 0.12);
 }
 
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
+}
+
 .pulse-indicator {
   width: 8px;
   height: 8px;
   background-color: hsl(var(--primary));
   border-radius: 50%;
-  animation: pulse 1.8s infinite;
+  animation: pulse 1.8s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 .slide-up {
@@ -2238,13 +2251,13 @@ html.theme-light .footer-headline-accent {
   100% {
     opacity: 1;
     transform: scale(1);
-    box-shadow: 0 0 6px hsl(var(--primary));
+    transform: scale(1); /* GPU transform+opacity animation */
   }
 
   50% {
     opacity: 0.5;
-    transform: scale(1.4);
-    box-shadow: 0 0 14px hsl(var(--primary));
+    transform: scale(1.35);
+
   }
 }
 
@@ -2325,8 +2338,8 @@ html.theme-light .footer-headline-accent {
   background: rgba(0, 240, 76, 0.06);
   border: 1px solid rgba(0, 240, 76, 0.22);
   border-radius: 999px;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+
+
   box-shadow: 0 0 18px rgba(0, 240, 76, 0.08), inset 0 0 10px rgba(0, 240, 76, 0.04);
   transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
@@ -2392,8 +2405,8 @@ html.theme-light #space-canvas {
 #theme-toggle {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid hsl(var(--border));
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+
+
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
   transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, transform 0.2s ease;
 }
@@ -2409,8 +2422,8 @@ html.theme-light #theme-toggle {
   background: rgba(255, 255, 255, 0.85);
   border: 1px solid hsl(214 22% 80%);
   box-shadow: 0 4px 16px rgba(30, 50, 90, 0.1);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+
+
 }
 
 html.theme-light #theme-toggle:hover {
@@ -2825,8 +2838,8 @@ html.theme-light .cert-badge-icon {
   justify-content: center;
   transition: border-color 0.3s ease, background 0.3s ease, transform 0.2s ease;
   z-index: 100000;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+
+
 }
 
 .modal-close-btn:hover {
@@ -4700,8 +4713,19 @@ html.theme-light .ask-input {
 .contact-info-card,
 .contact-form-card {
   background-color: var(--surface-card);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Defer off-screen style & layout calculations for below-the-fold sections */
+#my-stack,
+#my-experience,
+#certifications,
+#education,
+#selected-projects,
+footer#contact {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+
+
 }
 
 .career-stat-card:hover,

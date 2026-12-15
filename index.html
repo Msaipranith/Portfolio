@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" prefix="og: https://ogp.me/ns#">
 
 <head>
@@ -77,12 +77,12 @@
     }
   </script>
 
-  <!-- Preconnects & Non-Blocking Critical Resources -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Preloads & Non-Blocking Critical Resources -->
+  <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="style.min.css" as="style" />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preload" href="style.css" as="style" />
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="shortcut icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -90,21 +90,17 @@
   <!-- Early Theme Initialization to prevent Flash of Unstyled Theme -->
   <script>
     (function () {
-      const savedTheme = localStorage.getItem('theme');
-      if (savedTheme === 'light' || (!savedTheme && window.matchMedia('(prefers-color-scheme: light)').matches)) {
-        document.documentElement.classList.add('theme-light');
-      }
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+          document.documentElement.classList.add('theme-light');
+        }
+      } catch (_) {}
     })();
   </script>
 
-  <!-- Async Google Fonts (prevents render-blocking with swap fallback) -->
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet" />
-  </noscript>
-
-  <!-- Locally Compiled Production Stylesheet -->
-  <link rel="stylesheet" href="style.css" />
+  <!-- Locally Compiled Production Stylesheet (includes self-hosted fonts & fallbacks) -->
+  <link rel="stylesheet" href="style.min.css" />
 </head>
 
 <body class="__variable_ec6dc7 __variable_fb12db antialiased">
@@ -183,9 +179,9 @@
         <div class="max-lg:order-2">
           <p class="text-muted-foreground mb-5 md:mb-8 text-xs uppercase tracking-widest font-medium">SOCIAL</p>
           <ul class="space-y-3">
-            <li><a href="https://github.com/Msaipranith" target="_blank" rel="noreferrer"
+            <li><a href="https://github.com/Msaipranith" target="_blank" rel="noopener noreferrer"
                 class="text-lg capitalize hover:underline hover:text-foreground">github</a></li>
-            <li><a href="https://www.linkedin.com/in/pranith0418/" target="_blank" rel="noreferrer"
+            <li><a href="https://www.linkedin.com/in/pranith0418/" target="_blank" rel="noopener noreferrer"
                 class="text-lg capitalize hover:underline hover:text-foreground">linkedin</a></li>
           </ul>
         </div>
@@ -194,13 +190,13 @@
           <p class="text-muted-foreground mb-5 md:mb-8 text-xs uppercase tracking-widest font-medium">MENU</p>
           <ul class="space-y-3">
             <li>
-              <button class="group text-xl flex items-center gap-3 text-foreground font-medium menu-btn"
+              <button type="button" class="group text-xl flex items-center gap-3 text-foreground font-medium menu-btn"
                 data-target="#banner">
                 <span
-                  class="size-3.5 rounded-full flex items-center justify-center bg-yellow-500 text-black transform scale-100 group-hover:scale-[200%] transition-all">
+                  class="size-3.5 rounded-full flex items-center justify-center bg-yellow-500 text-black transform scale-100 group-hover:scale-[200%] transition-all" aria-hidden="true">
                   <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="scale-0 group-hover:scale-100 transition-all">
+                    class="scale-0 group-hover:scale-100 transition-all" aria-hidden="true">
                     <path d="M13 5H19V11"></path>
                     <path d="M19 5L5 19"></path>
                   </svg>
@@ -209,13 +205,13 @@
               </button>
             </li>
             <li>
-              <button class="group text-xl flex items-center gap-3 text-foreground font-medium menu-btn"
+              <button type="button" class="group text-xl flex items-center gap-3 text-foreground font-medium menu-btn"
                 data-target="#about-me">
                 <span
-                  class="size-3.5 rounded-full flex items-center justify-center bg-blue-500 text-white transform scale-100 group-hover:scale-[200%] transition-all">
+                  class="size-3.5 rounded-full flex items-center justify-center bg-blue-500 text-white transform scale-100 group-hover:scale-[200%] transition-all" aria-hidden="true">
                   <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="scale-0 group-hover:scale-100 transition-all">
+                    class="scale-0 group-hover:scale-100 transition-all" aria-hidden="true">
                     <path d="M13 5H19V11"></path>
                     <path d="M19 5L5 19"></path>
                   </svg>
@@ -224,13 +220,13 @@
               </button>
             </li>
             <li>
-              <button class="group text-xl flex items-center gap-3 text-foreground font-medium menu-btn"
+              <button type="button" class="group text-xl flex items-center gap-3 text-foreground font-medium menu-btn"
                 data-target="#my-experience">
                 <span
-                  class="size-3.5 rounded-full flex items-center justify-center bg-teal-500 text-black transform scale-100 group-hover:scale-[200%] transition-all">
+                  class="size-3.5 rounded-full flex items-center justify-center bg-teal-500 text-black transform scale-100 group-hover:scale-[200%] transition-all" aria-hidden="true">
                   <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="scale-0 group-hover:scale-100 transition-all">
+                    class="scale-0 group-hover:scale-100 transition-all" aria-hidden="true">
                     <path d="M13 5H19V11"></path>
                     <path d="M19 5L5 19"></path>
                   </svg>
@@ -239,13 +235,13 @@
               </button>
             </li>
             <li>
-              <button class="group text-xl flex items-center gap-3 text-foreground font-medium menu-btn"
+              <button type="button" class="group text-xl flex items-center gap-3 text-foreground font-medium menu-btn"
                 data-target="#certifications">
                 <span
-                  class="size-3.5 rounded-full flex items-center justify-center bg-purple-500 text-white transform scale-100 group-hover:scale-[200%] transition-all">
+                  class="size-3.5 rounded-full flex items-center justify-center bg-purple-500 text-white transform scale-100 group-hover:scale-[200%] transition-all" aria-hidden="true">
                   <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="scale-0 group-hover:scale-100 transition-all">
+                    class="scale-0 group-hover:scale-100 transition-all" aria-hidden="true">
                     <path d="M13 5H19V11"></path>
                     <path d="M19 5L5 19"></path>
                   </svg>
@@ -254,13 +250,13 @@
               </button>
             </li>
             <li>
-              <button class="group text-xl flex items-center gap-3 text-foreground font-medium menu-btn"
+              <button type="button" class="group text-xl flex items-center gap-3 text-foreground font-medium menu-btn"
                 data-target="#education">
                 <span
-                  class="size-3.5 rounded-full flex items-center justify-center bg-orange-500 text-white transform scale-100 group-hover:scale-[200%] transition-all">
+                  class="size-3.5 rounded-full flex items-center justify-center bg-orange-500 text-white transform scale-100 group-hover:scale-[200%] transition-all" aria-hidden="true">
                   <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="scale-0 group-hover:scale-100 transition-all">
+                    class="scale-0 group-hover:scale-100 transition-all" aria-hidden="true">
                     <path d="M13 5H19V11"></path>
                     <path d="M19 5L5 19"></path>
                   </svg>
@@ -269,13 +265,13 @@
               </button>
             </li>
             <li>
-              <button class="group text-xl flex items-center gap-3 text-foreground font-medium menu-btn"
+              <button type="button" class="group text-xl flex items-center gap-3 text-foreground font-medium menu-btn"
                 data-target="#selected-projects">
                 <span
-                  class="size-3.5 rounded-full flex items-center justify-center bg-indigo-500 text-white transform scale-100 group-hover:scale-[200%] transition-all">
+                  class="size-3.5 rounded-full flex items-center justify-center bg-indigo-500 text-white transform scale-100 group-hover:scale-[200%] transition-all" aria-hidden="true">
                   <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="scale-0 group-hover:scale-100 transition-all">
+                    class="scale-0 group-hover:scale-100 transition-all" aria-hidden="true">
                     <path d="M13 5H19V11"></path>
                     <path d="M19 5L5 19"></path>
                   </svg>
@@ -300,7 +296,7 @@
     <!-- Vertical sidebar email ribbon -->
     <div class="max-xl:hidden fixed bottom-32 left-0 block">
       <a href="mailto:saipranithsunny@gmail.com"
-        class="px-3 text-muted-foreground tracking-[1px] transition-all !bg-bottom hover:text-foreground hover:text-white"
+        class="px-3 text-muted-foreground tracking-[1px] transition-colors hover:text-primary"
         style="text-orientation:mixed;writing-mode:vertical-rl">
         saipranithsunny@gmail.com
       </a>
@@ -347,11 +343,11 @@
                 <span class="marquee-item">ALLOYDB</span><span class="marquee-dot">•</span>
                 <span class="marquee-item">MYSQL</span><span class="marquee-dot">•</span>
                 <span class="marquee-item">DOCKER</span><span class="marquee-dot">•</span>
-                <span class="marquee-item">KUBERNETES</span><span class="marquee-dot">•</span>
+                <span class="marquee-item">AZURE SERVICE BUS</span><span class="marquee-dot">•</span>
                 <span class="marquee-item">REST APIs</span><span class="marquee-dot">•</span>
                 <span class="marquee-item">SPRING SECURITY</span><span class="marquee-dot">•</span>
                 <span class="marquee-item">HIBERNATE</span><span class="marquee-dot">•</span>
-                <span class="marquee-item">AWS</span><span class="marquee-dot">•</span>
+                <span class="marquee-item">GOOGLE CLOUD</span><span class="marquee-dot">•</span>
                 <span class="marquee-item">JUNIT &amp; MOCKITO</span><span class="marquee-dot">•</span>
               </div>
               <!-- Duplicate for seamless loop -->
@@ -364,11 +360,11 @@
                 <span class="marquee-item">ALLOYDB</span><span class="marquee-dot">•</span>
                 <span class="marquee-item">MYSQL</span><span class="marquee-dot">•</span>
                 <span class="marquee-item">DOCKER</span><span class="marquee-dot">•</span>
-                <span class="marquee-item">KUBERNETES</span><span class="marquee-dot">•</span>
+                <span class="marquee-item">AZURE SERVICE BUS</span><span class="marquee-dot">•</span>
                 <span class="marquee-item">REST APIs</span><span class="marquee-dot">•</span>
                 <span class="marquee-item">SPRING SECURITY</span><span class="marquee-dot">•</span>
                 <span class="marquee-item">HIBERNATE</span><span class="marquee-dot">•</span>
-                <span class="marquee-item">AWS</span><span class="marquee-dot">•</span>
+                <span class="marquee-item">GOOGLE CLOUD</span><span class="marquee-dot">•</span>
                 <span class="marquee-item">JUNIT &amp; MOCKITO</span><span class="marquee-dot">•</span>
               </div>
             </div>
@@ -459,7 +455,7 @@
                 <!-- Secondary CTA: Download Resume -->
                 <a class="group h-12 px-5 sm:px-6 inline-flex justify-center items-center gap-2 text-sm sm:text-base uppercase font-anton tracking-widest outline-none relative overflow-hidden border border-border hover:border-primary text-foreground hover:text-black banner-button rounded-sm transition-colors duration-300"
                   href="assets/resume.pdf" download="Mugala_Sai_Pranith_Resume.pdf" data-resume-download
-                  aria-label="Download Resume (PDF)">
+                  aria-label="Download Resume">
                   <span
                     class="absolute top-[200%] left-0 right-0 h-full bg-primary rounded-[50%] group-hover:top-0 transition-all duration-500 scale-150 z-0"></span>
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"

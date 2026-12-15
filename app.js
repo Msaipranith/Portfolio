@@ -22,11 +22,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================
-   * 2. SMOOTH LENIS INITIALIZATIONS (DESKTOP POINTER ONLY)
+   * 2. SMOOTH LENIS INITIALIZATIONS (DESKTOP ONLY, LAZY / IDLE)
+   * Defers Lenis instantiation out of initial critical render
+   * path to avoid startup forced reflows & speed up FCP/LCP.
    * ========================================================== */
-  const hasLenis = typeof Lenis !== 'undefined' && !prefersReducedMotion;
-  const lenis = hasLenis
-    ? new Lenis({
+  const canUseLenis = !isTouchCursor && !prefersReducedMotion && typeof Lenis !== 'undefined';
+  let lenisInstance = null;
+  let lenisTickerAttached = false;
+  let lenisPaused = false;
+
+  function ensureLenis() {
+    if (!canUseLenis) return null;
+    if (!lenisInstance) {
+      lenisInstance = new Lenis({
         duration: 0.9,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         direction: 'vertical',
@@ -36,25 +44,64 @@ document.addEventListener('DOMContentLoaded', () => {
         smoothTouch: false,
         touchMultiplier: 2,
         infinite: false,
-      })
-    : {
-        stop() {},
-        start() {},
-        scrollTo(target) {
-          if (typeof target === 'number') {
-            window.scrollTo({ top: target, behavior: 'auto' });
-          } else if (target && typeof target.scrollIntoView === 'function') {
-            target.scrollIntoView({ behavior: 'auto' });
-          }
+      });
+      if (lenisPaused) {
+        lenisInstance.stop();
+      }
+    }
+    if (!lenisTickerAttached && typeof gsap !== 'undefined') {
+      lenisTickerAttached = true;
+      gsap.ticker.add((time) => {
+        if (!document.hidden && lenisInstance && !lenisPaused) {
+          lenisInstance.raf(time * 1000);
         }
-      };
+      });
+    }
+    return lenisInstance;
+  }
+
+  const lenis = {
+    stop() {
+      lenisPaused = true;
+      if (lenisInstance) lenisInstance.stop();
+    },
+    start() {
+      lenisPaused = false;
+      if (lenisInstance) lenisInstance.start();
+    },
+    scrollTo(target, options) {
+      const instance = ensureLenis();
+      if (instance) {
+        instance.scrollTo(target, options);
+        return;
+      }
+      const behavior = prefersReducedMotion ? 'auto' : 'smooth';
+      if (typeof target === 'number') {
+        window.scrollTo({ top: target, behavior });
+      } else if (target && typeof target.scrollIntoView === 'function') {
+        target.scrollIntoView({ behavior });
+      }
+    }
+  };
   window.__portfolioLenis = lenis;
 
-  if (hasLenis && typeof gsap !== 'undefined') {
-    gsap.ticker.add((time) => {
-      if (!document.hidden) lenis.raf(time * 1000);
-    });
-    gsap.ticker.lagSmoothing(0);
+  if (canUseLenis) {
+    const initLenisEarly = () => {
+      ensureLenis();
+      window.removeEventListener('wheel', initLenisEarly);
+      window.removeEventListener('pointerdown', initLenisEarly);
+      window.removeEventListener('keydown', initLenisEarly);
+    };
+    window.addEventListener('wheel', initLenisEarly, { once: true, passive: true });
+    window.addEventListener('pointerdown', initLenisEarly, { once: true, passive: true });
+    window.addEventListener('keydown', initLenisEarly, { once: true, passive: true });
+    window.addEventListener('load', () => {
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(() => ensureLenis(), { timeout: 1800 });
+      } else {
+        setTimeout(() => ensureLenis(), 900);
+      }
+    }, { once: true });
   }
 
   /* ==========================================================
@@ -196,23 +243,28 @@ document.addEventListener('DOMContentLoaded', () => {
    * ========================================================== */
   const scrollThumb = document.getElementById('scroll-thumb');
   if (scrollThumb) {
-    let maxScroll = Math.max(0, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+    let maxScroll = 0;
+    let metricsDirty = true;
     let scrollTicking = false;
 
     const refreshMaxScroll = () => {
+      metricsDirty = false;
       maxScroll = Math.max(0, document.documentElement.scrollHeight - document.documentElement.clientHeight);
     };
-    window.__refreshScrollMetrics = refreshMaxScroll;
+    window.__refreshScrollMetrics = () => {
+      metricsDirty = true;
+    };
 
     const updateThumb = () => {
       scrollTicking = false;
+      if (metricsDirty) refreshMaxScroll();
       const winScroll = window.scrollY || document.documentElement.scrollTop || 0;
       const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, winScroll / maxScroll)) : 0;
       scrollThumb.style.transform = `scaleY(${ratio.toFixed(4)})`;
     };
 
     window.addEventListener('resize', () => {
-      refreshMaxScroll();
+      metricsDirty = true;
       if (!scrollTicking) {
         scrollTicking = true;
         requestAnimationFrame(updateThumb);
@@ -622,18 +674,31 @@ document.addEventListener('DOMContentLoaded', () => {
       if (prefersReducedMotion) return;
       if (document.hidden) {
         isPaused = true;
-        if (animationFrameId) cancelAnimationFrame(animationFrameId);
+        if (animationFrameId) {
+          cancelAnimationFrame(animationFrameId);
+          animationFrameId = null;
+        }
       } else {
         isPaused = false;
-        animationFrameId = requestAnimationFrame(loop);
+        if (!animationFrameId) {
+          animationFrameId = requestAnimationFrame(loop);
+        }
       }
     });
 
     initStars();
-    if (prefersReducedMotion) {
-      drawStaticFrame();
-    } else {
-      animationFrameId = requestAnimationFrame(loop);
+    drawStaticFrame();
+    if (!prefersReducedMotion) {
+      const startCanvasLoop = () => {
+        if (!isPaused && !document.hidden && !animationFrameId) {
+          animationFrameId = requestAnimationFrame(loop);
+        }
+      };
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(startCanvasLoop, { timeout: 350 });
+      } else {
+        setTimeout(startCanvasLoop, 200);
+      }
     }
   }
 
@@ -682,29 +747,41 @@ document.addEventListener('DOMContentLoaded', () => {
     const moveX = gsap.quickTo(btn, 'x', { duration: 0.5, ease: 'power3.out' });
     const moveY = gsap.quickTo(btn, 'y', { duration: 0.5, ease: 'power3.out' });
     let isInsideRadius = false;
-    let cachedRect = btn.getBoundingClientRect();
+    let cachedRect = null;
+    let rectDirty = true;
 
-    const updateRect = () => {
-      cachedRect = btn.getBoundingClientRect();
+    const markRectDirty = () => {
+      rectDirty = true;
     };
-    window.addEventListener('load', updateRect, { once: true });
-    window.addEventListener('resize', updateRect, { passive: true });
-    window.addEventListener('scroll', updateRect, { passive: true });
-    btn.addEventListener('mouseenter', updateRect, { passive: true });
+    const ensureRect = () => {
+      if (rectDirty || !cachedRect) {
+        cachedRect = btn.getBoundingClientRect();
+        rectDirty = false;
+      }
+      return cachedRect;
+    };
+
+    window.addEventListener('load', markRectDirty, { once: true });
+    window.addEventListener('resize', markRectDirty, { passive: true });
+    window.addEventListener('scroll', markRectDirty, { passive: true });
+    btn.addEventListener('mouseenter', ensureRect, { passive: true });
 
     window.addEventListener('mousemove', (e) => {
-      const cx   = cachedRect.left + cachedRect.width  / 2;
-      const cy   = cachedRect.top  + cachedRect.height / 2;
+      const rect = ensureRect();
+      const cx   = rect.left + rect.width  / 2;
+      const cy   = rect.top  + rect.height / 2;
       const dx   = e.clientX - cx;
       const dy   = e.clientY - cy;
       const dist = Math.sqrt(dx * dx + dy * dy);
 
       if (dist < RADIUS) {
-        isInsideRadius = true;
+        if (!isInsideRadius) {
+          isInsideRadius = true;
+          gsap.to(btn, { scale: 1.04, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
+        }
         const f = (1 - dist / RADIUS) * STRENGTH;
         moveX(dx * f);
         moveY(dy * f);
-        gsap.to(btn, { scale: 1.04, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
       } else if (isInsideRadius) {
         isInsideRadius = false;
         moveX(0);
@@ -932,6 +1009,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'banner':            '#banner',
       'about-me':          '#about-me',
       'my-experience':     '#my-experience',
+      'certifications':    '#certifications',
+      'education':         '#education',
       'selected-projects': '#selected-projects',
     };
 

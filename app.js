@@ -272,15 +272,15 @@ document.addEventListener('DOMContentLoaded', () => {
    * 7. SCROLL TRIGGER REVEAL ARRAYS
    * ========================================================== */
   
-  // Custom entrance reveals for hero section
+  // Custom entrance reveals for banner headers
   function triggerBannerReveal() {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion || typeof gsap === 'undefined') return;
 
-    gsap.from('#banner .hero-stagger', {
+    gsap.from('#banner .slide-up-and-fade', {
       opacity: 0,
-      y: 16,
-      duration: 0.7,
+      y: 18,
+      duration: 0.75,
       stagger: 0.08,
       ease: 'power3.out',
       clearProps: 'transform,opacity'
@@ -525,49 +525,57 @@ document.addEventListener('DOMContentLoaded', () => {
   }());
 
   /* ==========================================================
-   * 10. HERO ROLE ROTATOR
-   * Cycles through accurate backend engineering titles with a
-   * subtle fade/slide transition, respecting prefers-reduced-motion.
+   * 10. TEXT SCRAMBLE — Banner Title
+   * Characters resolve from random chars → final text with a
+   * staggered per-character reveal (earlier chars resolve first).
+   * Triggered after preloader completes via a timeout.
    * ========================================================== */
-  (function initHeroRoleRotator() {
-    const rotatorEl = document.getElementById('hero-role-rotator');
-    if (!rotatorEl) return;
-
-    const roles = [
-      'Java Backend Engineer',
-      'Spring Boot Developer',
-      'Microservices Developer',
-      'Backend Systems Engineer'
-    ];
-
+  (function initTextScramble() {
+    const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@!%';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) {
-      rotatorEl.textContent = roles[0];
-      return;
+
+    function scramble(el, finalText, duration, delay) {
+      if (!el || reducedMotion) return;
+      setTimeout(() => {
+        const totalFrames = Math.round((duration / 1000) * 60);
+        let frame = 0;
+
+        function tick() {
+          let out = '';
+          for (let i = 0; i < finalText.length; i++) {
+            const resolveAt = Math.floor((i / finalText.length) * totalFrames * 0.72);
+            if (finalText[i] === ' ') { out += ' '; continue; }
+            out += frame >= resolveAt
+              ? finalText[i]
+              : CHARS[Math.floor(Math.random() * CHARS.length)];
+          }
+          el.textContent = out;
+          frame++;
+          if (frame < totalFrames) requestAnimationFrame(tick);
+          else el.textContent = finalText;
+        }
+        requestAnimationFrame(tick);
+      }, delay);
     }
 
-    let index = 0;
-    setInterval(() => {
-      rotatorEl.classList.add('is-switching');
-      setTimeout(() => {
-        index = (index + 1) % roles.length;
-        rotatorEl.textContent = roles[index];
-        rotatorEl.classList.remove('is-switching');
-      }, 260);
-    }, 3200);
+    // Trigger after preloader is done (preloader timeline ≈ 2.65s)
+    const preloaderDoneAt = 2750; // ms
+    scramble(document.getElementById('scramble-line-1'), 'JAVA BACKEND', 1300, preloaderDoneAt);
+    scramble(document.getElementById('scramble-line-2'), 'ENGINEER',     1000, preloaderDoneAt + 400);
   }());
 
   /* ==========================================================
-   * 11. HERO SMOOTH NAVIGATION — "Explore My Work"
-   * Smoothly scrolls to #selected-projects via Lenis or native fallback.
+   * 11. MAGNETIC CTA BUTTON & SMOOTH HERO NAVIGATION
+   * Desktop / hover-capable devices get magnetic cursor lerp;
+   * clicking Explore My Work smoothly scrolls to #selected-projects.
    * ========================================================== */
-  (function initHeroNavigation() {
-    const exploreBtn = document.getElementById('hero-explore-btn');
-    if (!exploreBtn) return;
+  (function initMagneticBtn() {
+    const btn = document.getElementById('magnetic-btn');
+    if (!btn) return;
 
-    exploreBtn.addEventListener('click', (e) => {
-      const targetId = exploreBtn.getAttribute('href');
-      const targetEl = targetId ? document.querySelector(targetId) : null;
+    btn.addEventListener('click', (e) => {
+      const targetId = btn.getAttribute('href');
+      const targetEl = targetId && targetId.startsWith('#') ? document.querySelector(targetId) : null;
       if (!targetEl) return;
 
       e.preventDefault();
@@ -585,6 +593,37 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       } else {
         targetEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    // Magnetic effect on hover-capable devices only
+    const isTouch      = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (isTouch || reducedMotion || typeof gsap === 'undefined') return;
+
+    const RADIUS   = 120; // px proximity zone
+    const STRENGTH = 0.38; // max displacement factor
+
+    const moveX = gsap.quickTo(btn, 'x', { duration: 0.5, ease: 'power3.out' });
+    const moveY = gsap.quickTo(btn, 'y', { duration: 0.5, ease: 'power3.out' });
+
+    window.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const cx   = rect.left + rect.width  / 2;
+      const cy   = rect.top  + rect.height / 2;
+      const dx   = e.clientX - cx;
+      const dy   = e.clientY - cy;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+
+      if (dist < RADIUS) {
+        const f = (1 - dist / RADIUS) * STRENGTH;
+        moveX(dx * f);
+        moveY(dy * f);
+        gsap.to(btn, { scale: 1.04, duration: 0.3, ease: 'power2.out' });
+      } else {
+        moveX(0);
+        moveY(0);
+        gsap.to(btn, { scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.45)' });
       }
     });
   }());

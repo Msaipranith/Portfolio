@@ -1399,37 +1399,205 @@
                 </div>
               </section>
 
-              <!-- Section: Professional Projects -->
+              <!-- Section: Projects Showcase -->
               <section class="pb-section section" id="selected-projects" aria-label="Projects Showcase">
                 <div class="container">
-                  <div class="flex items-center gap-4 mb-10 slide-reveal">
-                    <!-- Rotating Flower SVG using global reusable template -->
-                    <svg viewBox="0 0 25 29" width="25" height="29" class="animate-spin duration-7000">
-                      <use href="#section-flower"></use>
-                    </svg>
-                    <h2 class="text-xl uppercase leading-none text-foreground">Projects Showcase</h2>
+                  <div class="flex flex-wrap items-center justify-between gap-4 mb-10 slide-reveal">
+                    <div class="flex items-center gap-4">
+                      <svg viewBox="0 0 25 29" width="25" height="29" class="animate-spin duration-7000" aria-hidden="true">
+                        <use href="#section-flower"></use>
+                      </svg>
+                      <h2 class="text-xl uppercase leading-none text-foreground">Enterprise Projects</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-muted-foreground font-mono">
+                      Engineering case studies &amp; personal builds
+                    </p>
                   </div>
 
-                  <!-- Project Follow Cursor Hover Container -->
-                  <div class="group/projects relative slide-reveal">
+                  <!-- Enterprise Engineering Case Studies Grid -->
+                  <div class="enterprise-projects-grid slide-reveal" aria-label="Enterprise Case Studies">
+                    <!-- Case Study 1: PepsiCo — GRIR Platform -->
+                    <article class="enterprise-case-card slide-up">
+                      <div class="case-card-top">
+                        <p class="case-card-eyebrow">Enterprise Project &middot; Finance Automation</p>
+                        <h3 class="case-card-title">PepsiCo — GRIR Platform</h3>
+                        <p class="case-card-overview">Event-driven enterprise reconciliation platform.</p>
+                      </div>
 
-                    <!-- Floating Thumbnail Follow cursor element (fixed so it stays in viewport) -->
+                      <div class="case-card-sections">
+                        <div class="case-card-block">
+                          <h4 class="case-block-heading">Business Problem</h4>
+                          <p class="case-block-text">Automating fragmented goods receipt and invoice reconciliation workflows across enterprise systems.</p>
+                        </div>
+
+                        <div class="case-card-block">
+                          <h4 class="case-block-heading">Technical Contributions</h4>
+                          <p class="case-block-text">Spring Boot microservices, asynchronous Azure Service Bus flows, Celonis ingestion, and validation APIs.</p>
+                        </div>
+
+                        <div class="case-card-block">
+                          <h4 class="case-block-heading">Technology Stack</h4>
+                          <ul class="case-tech-chips" aria-label="Technologies">
+                            <li>Java</li>
+                            <li>Spring Boot</li>
+                            <li>Azure Service Bus</li>
+                            <li>SQL Server</li>
+                            <li>REST APIs</li>
+                          </ul>
+                        </div>
+
+                        <div class="case-card-block">
+                          <h4 class="case-block-heading">Business Impact</h4>
+                          <p class="case-block-text">Improved reconciliation automation, discrepancy synchronization, and operational traceability.</p>
+                        </div>
+                      </div>
+
+                      <button type="button" class="case-study-btn" data-case-study="grir">
+                        <span>Explore Case Study</span>
+                        <span aria-hidden="true">↗</span>
+                      </button>
+                    </article>
+
+                    <!-- Case Study 2: Zebra — WFM Migration -->
+                    <article class="enterprise-case-card slide-up">
+                      <div class="case-card-top">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <p class="case-card-eyebrow">Enterprise Project &middot; Database Migration</p>
+                          <span class="exp-impact-badge">40% Faster Reports</span>
+                        </div>
+                        <h3 class="case-card-title">Zebra — WFM Migration</h3>
+                        <p class="case-card-overview">Legacy DB2 to Google Cloud AlloyDB modernization.</p>
+                      </div>
+
+                      <div class="case-card-sections">
+                        <div class="case-card-block">
+                          <h4 class="case-block-heading">Business Problem</h4>
+                          <p class="case-block-text">Legacy IBM DB2 queries constrained scalability and slowed workforce reporting performance.</p>
+                        </div>
+
+                        <div class="case-card-block">
+                          <h4 class="case-block-heading">Technical Contributions</h4>
+                          <p class="case-block-text">MyBatis XML and JDBC migration, AlloyDB SQL query tuning, and integration test verification.</p>
+                        </div>
+
+                        <div class="case-card-block">
+                          <h4 class="case-block-heading">Technology Stack</h4>
+                          <ul class="case-tech-chips" aria-label="Technologies">
+                            <li>Java 8</li>
+                            <li>AlloyDB</li>
+                            <li>IBM DB2</li>
+                            <li>MyBatis</li>
+                            <li>JDBC</li>
+                          </ul>
+                        </div>
+
+                        <div class="case-card-block">
+                          <h4 class="case-block-heading">Business Impact</h4>
+                          <p class="case-block-text">40% faster report generation with minimal downtime and verified data consistency.</p>
+                        </div>
+                      </div>
+
+                      <button type="button" class="case-study-btn" data-case-study="wfm">
+                        <span>Explore Case Study</span>
+                        <span aria-hidden="true">↗</span>
+                      </button>
+                    </article>
+
+                    <!-- Case Study 3: TCL — Optimus ERP -->
+                    <article class="enterprise-case-card slide-up">
+                      <div class="case-card-top">
+                        <p class="case-card-eyebrow">Enterprise Project &middot; Resource Planning</p>
+                        <h3 class="case-card-title">TCL — Optimus ERP</h3>
+                        <p class="case-card-overview">High-concurrency multi-module ERP backend services.</p>
+                      </div>
+
+                      <div class="case-card-sections">
+                        <div class="case-card-block">
+                          <h4 class="case-block-heading">Business Problem</h4>
+                          <p class="case-block-text">Interconnected ERP modules required reliable cross-service APIs and efficient data retrieval.</p>
+                        </div>
+
+                        <div class="case-card-block">
+                          <h4 class="case-block-heading">Technical Contributions</h4>
+                          <p class="case-block-text">RESTful API design, PostgreSQL and MySQL schema optimization, and JUnit test coverage.</p>
+                        </div>
+
+                        <div class="case-card-block">
+                          <h4 class="case-block-heading">Technology Stack</h4>
+                          <ul class="case-tech-chips" aria-label="Technologies">
+                            <li>Java 8</li>
+                            <li>Spring Boot</li>
+                            <li>PostgreSQL</li>
+                            <li>MySQL</li>
+                            <li>REST APIs</li>
+                          </ul>
+                        </div>
+
+                        <div class="case-card-block">
+                          <h4 class="case-block-heading">Business Impact</h4>
+                          <p class="case-block-text">Consistent data flow across Orders, Inventory, Billing, Invoice, and Reporting modules.</p>
+                        </div>
+                      </div>
+
+                      <button type="button" class="case-study-btn" data-case-study="optimus">
+                        <span>Explore Case Study</span>
+                        <span aria-hidden="true">↗</span>
+                      </button>
+                    </article>
+
+                    <!-- Case Study 4: Ruckkus — Hiring Module -->
+                    <article class="enterprise-case-card slide-up">
+                      <div class="case-card-top">
+                        <p class="case-card-eyebrow">Enterprise Project &middot; Recruitment Management</p>
+                        <h3 class="case-card-title">Ruckkus — Hiring Module</h3>
+                        <p class="case-card-overview">Secure applicant tracking and role-based backend.</p>
+                      </div>
+
+                      <div class="case-card-sections">
+                        <div class="case-card-block">
+                          <h4 class="case-block-heading">Business Problem</h4>
+                          <p class="case-block-text">Hiring workflows required authenticated, role-restricted candidate and recruiter operations.</p>
+                        </div>
+
+                        <div class="case-card-block">
+                          <h4 class="case-block-heading">Technical Contributions</h4>
+                          <p class="case-block-text">REST APIs, Spring Security access control, data modeling, and JUnit/Mockito test suites.</p>
+                        </div>
+
+                        <div class="case-card-block">
+                          <h4 class="case-block-heading">Technology Stack</h4>
+                          <ul class="case-tech-chips" aria-label="Technologies">
+                            <li>Java 8</li>
+                            <li>Spring Boot</li>
+                            <li>Spring Security</li>
+                            <li>JUnit &amp; Mockito</li>
+                            <li>Swagger</li>
+                          </ul>
+                        </div>
+
+                        <div class="case-card-block">
+                          <h4 class="case-block-heading">Business Impact</h4>
+                          <p class="case-block-text">Delivered secure, well-tested APIs supporting seamless frontend-to-backend hiring flows.</p>
+                        </div>
+                      </div>
+
+                      <button type="button" class="case-study-btn" data-case-study="ruckkus">
+                        <span>Explore Case Study</span>
+                        <span aria-hidden="true">↗</span>
+                      </button>
+                    </article>
+                  </div>
+
+                  <!-- ── PERSONAL PROJECTS (Preserved) ── -->
+                  <div class="group/projects relative slide-reveal mt-16">
+                    <div class="pt-4 pb-6">
+                      <p class="text-xs uppercase tracking-widest text-primary font-medium">Personal Projects</p>
+                    </div>
+
+                    <!-- Floating Thumbnail Follow cursor element for personal projects -->
                     <div
                       class="max-md:hidden fixed z-[999] pointer-events-none overflow-hidden opacity-0 rounded-lg shadow-2xl"
                       style="width: 320px; height: 220px;" id="project-hover-container">
-                      <img alt="WFM Migration" loading="lazy" width="400" height="500"
-                        class="absolute inset-0 transition-all duration-500 w-full h-full object-cover project-img opacity-0"
-                        src="assets/WFM.png" />
-                      <img alt="GRIR Platform" loading="lazy" width="400" height="500"
-                        class="absolute inset-0 transition-all duration-500 w-full h-full object-cover project-img opacity-0"
-                        src="assets/GRIR.jpg" />
-                      <img alt="Optimus ERP" loading="lazy" width="400" height="500"
-                        class="absolute inset-0 transition-all duration-500 w-full h-full object-cover project-img opacity-0"
-                        src="assets/tcl-optimus.webp" />
-                      <img alt="Ruckkus Hiring" loading="lazy" width="400" height="500"
-                        class="absolute inset-0 transition-all duration-500 w-full h-full object-cover project-img opacity-0"
-                        src="assets/Ruckkus-hiring.png" />
-                      <!-- Personal project preview thumbnails -->
                       <img alt="Reservation Management System" loading="lazy" width="400" height="500"
                         class="absolute inset-0 transition-all duration-500 w-full h-full object-cover project-img opacity-0"
                         src="assets/banner.jpg" />
@@ -1439,177 +1607,12 @@
                     </div>
 
                     <div class="flex flex-col max-md:gap-10">
-                      <!-- Project item 1 -->
+                      <!-- Personal Project 1 — Reservation Management System -->
                       <div
-                        class="project-item group leading-none py-5 md:border-b first:!pt-0 last:pb-0 last:border-none md:group-hover/projects:opacity-30 md:hover:!opacity-100 transition-all cursor-default"
+                        class="project-item group leading-none py-5 md:border-b first:!pt-0 last:pb-0 last:border-none md:group-hover/projects:opacity-30 md:hover:!opacity-100 transition-all"
                         data-index="0">
                         <div class="flex gap-2 md:gap-5">
                           <div class="font-anton text-muted-foreground text-xl">_ 01 .</div>
-                          <div>
-                            <h4
-                              class="text-4xl xs:text-6xl flex gap-4 font-anton transition-all duration-700 bg-gradient-to-r from-primary to-foreground from-[50%] to-[50%] bg-[length:200%] bg-right bg-clip-text text-transparent group-hover:bg-left">
-                              WFM Migration
-                              <span class="text-foreground opacity-0 group-hover:opacity-100 transition-all">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24"
-                                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round">
-                                  <path id="box" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                  <path id="arrow-line" d="M10 14 21 3"></path>
-                                  <path id="arrow-curb" d="M15 3h6v6"></path>
-                                </svg>
-                              </span>
-                            </h4>
-                            <div class="mt-2 flex flex-wrap gap-3 text-muted-foreground text-xs font-medium">
-                              <div class="gap-3 flex items-center">
-                                <span>AlloyDB &amp; DB2</span>
-                                <span class="inline-block size-2 rounded-full bg-background-light"></span>
-                              </div>
-                              <div class="gap-3 flex items-center">
-                                <span>MyBatis &amp; JDBC</span>
-                                <span class="inline-block size-2 rounded-full bg-background-light"></span>
-                              </div>
-                              <div class="gap-3 flex items-center">
-                                <span>Java 8</span>
-                              </div>
-                            </div>
-                            <p class="mt-2 text-xs text-muted-foreground max-w-xl leading-relaxed">
-                              Migrated legacy DB2 queries to AlloyDB with optimized MyBatis mapping, improving report generation performance by 40%.
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Project item 2 -->
-                      <div
-                        class="project-item group leading-none py-5 md:border-b first:!pt-0 last:pb-0 last:border-none md:group-hover/projects:opacity-30 md:hover:!opacity-100 transition-all cursor-default"
-                        data-index="1">
-                        <div class="flex gap-2 md:gap-5">
-                          <div class="font-anton text-muted-foreground text-xl">_ 02 .</div>
-                          <div>
-                            <h4
-                              class="text-4xl xs:text-6xl flex gap-4 font-anton transition-all duration-700 bg-gradient-to-r from-primary to-foreground from-[50%] to-[50%] bg-[length:200%] bg-right bg-clip-text text-transparent group-hover:bg-left">
-                              GRIR Platform
-                              <span class="text-foreground opacity-0 group-hover:opacity-100 transition-all">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24"
-                                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round">
-                                  <path id="box" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                  <path id="arrow-line" d="M10 14 21 3"></path>
-                                  <path id="arrow-curb" d="M15 3h6v6"></path>
-                                </svg>
-                              </span>
-                            </h4>
-                            <div class="mt-2 flex flex-wrap gap-3 text-muted-foreground text-xs font-medium">
-                              <div class="gap-3 flex items-center">
-                                <span>Spring Boot</span>
-                                <span class="inline-block size-2 rounded-full bg-background-light"></span>
-                              </div>
-                              <div class="gap-3 flex items-center">
-                                <span>Azure Service Bus</span>
-                                <span class="inline-block size-2 rounded-full bg-background-light"></span>
-                              </div>
-                              <div class="gap-3 flex items-center">
-                                <span>REST APIs &amp; Celonis</span>
-                              </div>
-                            </div>
-                            <p class="mt-2 text-xs text-muted-foreground max-w-xl leading-relaxed">
-                              Designed and integrated high-throughput REST APIs with Azure Service Bus and Celonis to automate goods receipt invoice reconciliation workflows.
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Project item 3 -->
-                      <div
-                        class="project-item group leading-none py-5 md:border-b first:!pt-0 last:pb-0 last:border-none md:group-hover/projects:opacity-30 md:hover:!opacity-100 transition-all cursor-default"
-                        data-index="2">
-                        <div class="flex gap-2 md:gap-5">
-                          <div class="font-anton text-muted-foreground text-xl">_ 03 .</div>
-                          <div>
-                            <h4
-                              class="text-4xl xs:text-6xl flex gap-4 font-anton transition-all duration-700 bg-gradient-to-r from-primary to-foreground from-[50%] to-[50%] bg-[length:200%] bg-right bg-clip-text text-transparent group-hover:bg-left">
-                              Optimus ERP
-                              <span class="text-foreground opacity-0 group-hover:opacity-100 transition-all">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24"
-                                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round">
-                                  <path id="box" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                  <path id="arrow-line" d="M10 14 21 3"></path>
-                                  <path id="arrow-curb" d="M15 3h6v6"></path>
-                                </svg>
-                              </span>
-                            </h4>
-                            <div class="mt-2 flex flex-wrap gap-3 text-muted-foreground text-xs font-medium">
-                              <div class="gap-3 flex items-center">
-                                <span>RESTful APIs</span>
-                                <span class="inline-block size-2 rounded-full bg-background-light"></span>
-                              </div>
-                              <div class="gap-3 flex items-center">
-                                <span>PostgreSQL &amp; MySQL</span>
-                                <span class="inline-block size-2 rounded-full bg-background-light"></span>
-                              </div>
-                              <div class="gap-3 flex items-center">
-                                <span>Spring Boot</span>
-                              </div>
-                            </div>
-                            <p class="mt-2 text-xs text-muted-foreground max-w-xl leading-relaxed">
-                              Engineered robust PostgreSQL and MySQL schemas with Spring Boot to power high-concurrency enterprise resource planning modules.
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Project item 4 -->
-                      <div
-                        class="project-item group leading-none py-5 md:border-b first:!pt-0 last:pb-0 last:border-none md:group-hover/projects:opacity-30 md:hover:!opacity-100 transition-all cursor-default"
-                        data-index="3">
-                        <div class="flex gap-2 md:gap-5">
-                          <div class="font-anton text-muted-foreground text-xl">_ 04 .</div>
-                          <div>
-                            <h4
-                              class="text-4xl xs:text-6xl flex gap-4 font-anton transition-all duration-700 bg-gradient-to-r from-primary to-foreground from-[50%] to-[50%] bg-[length:200%] bg-right bg-clip-text text-transparent group-hover:bg-left">
-                              Ruckkus Hiring
-                              <span class="text-foreground opacity-0 group-hover:opacity-100 transition-all">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24"
-                                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round">
-                                  <path id="box" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                  <path id="arrow-line" d="M10 14 21 3"></path>
-                                  <path id="arrow-curb" d="M15 3h6v6"></path>
-                                </svg>
-                              </span>
-                            </h4>
-                            <div class="mt-2 flex flex-wrap gap-3 text-muted-foreground text-xs font-medium">
-                              <div class="gap-3 flex items-center">
-                                <span>Spring Boot</span>
-                                <span class="inline-block size-2 rounded-full bg-background-light"></span>
-                              </div>
-                              <div class="gap-3 flex items-center">
-                                <span>Spring Security</span>
-                                <span class="inline-block size-2 rounded-full bg-background-light"></span>
-                              </div>
-                              <div class="gap-3 flex items-center">
-                                <span>JUnit &amp; Swagger</span>
-                              </div>
-                            </div>
-                            <p class="mt-2 text-xs text-muted-foreground max-w-xl leading-relaxed">
-                              Built secure applicant tracking workflows using Spring Boot, Spring Security, and comprehensive JUnit/Mockito integration tests.
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- ── PERSONAL PROJECTS ── -->
-                      <div class="pt-8 pb-2">
-                        <p class="text-xs uppercase tracking-widest text-primary font-medium">Personal Projects</p>
-                      </div>
-
-                      <!-- Project item 5 — Reservation Management System -->
-                      <div
-                        class="project-item group leading-none py-5 md:border-b first:!pt-0 last:pb-0 last:border-none md:group-hover/projects:opacity-30 md:hover:!opacity-100 transition-all"
-                        data-index="4">
-                        <div class="flex gap-2 md:gap-5">
-                          <div class="font-anton text-muted-foreground text-xl">_ 05 .</div>
                           <div class="flex-1">
                             <h4
                               class="text-4xl xs:text-6xl flex gap-4 font-anton transition-all duration-700 bg-gradient-to-r from-primary to-foreground from-[50%] to-[50%] bg-[length:200%] bg-right bg-clip-text text-transparent group-hover:bg-left">
@@ -1653,12 +1656,12 @@
                         </div>
                       </div>
 
-                      <!-- Project item 6 — Task Management -->
+                      <!-- Personal Project 2 — Task Management -->
                       <div
                         class="project-item group leading-none py-5 md:border-b first:!pt-0 last:pb-0 last:border-none md:group-hover/projects:opacity-30 md:hover:!opacity-100 transition-all"
-                        data-index="5">
+                        data-index="1">
                         <div class="flex gap-2 md:gap-5">
-                          <div class="font-anton text-muted-foreground text-xl">_ 06 .</div>
+                          <div class="font-anton text-muted-foreground text-xl">_ 02 .</div>
                           <div class="flex-1">
                             <h4
                               class="text-4xl xs:text-6xl flex gap-4 font-anton transition-all duration-700 bg-gradient-to-r from-primary to-foreground from-[50%] to-[50%] bg-[length:200%] bg-right bg-clip-text text-transparent group-hover:bg-left">
@@ -1700,10 +1703,27 @@
                           </div>
                         </div>
                       </div>
-
                     </div>
                   </div>
+                </div>
               </section>
+
+              <!-- Enterprise Case Study Detail Modal -->
+              <div id="case-study-modal" class="modal-overlay" role="dialog" aria-modal="true"
+                aria-labelledby="case-modal-title" aria-hidden="true">
+                <button type="button" class="modal-close-btn" id="case-modal-close" aria-label="Close case study modal">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+                <div class="modal-content-wrap case-study-modal-dialog" data-lenis-prevent>
+                  <div id="case-modal-body">
+                    <!-- Dynamic case study content loaded by JS -->
+                  </div>
+                </div>
+              </div>
 
               <!-- Section: Footer Redesign / CTA -->
               <footer id="contact" class="footer-cta">

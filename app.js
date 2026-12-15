@@ -67,6 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
     touchMultiplier: 2,
     infinite: false,
   });
+  window.__portfolioLenis = lenis;
 
   // Sync scroll triggers with Lenis
   lenis.on('scroll', ScrollTrigger.update);
@@ -671,19 +672,8 @@ document.addEventListener('DOMContentLoaded', () => {
       (now.getMonth() - earliestStart.getMonth());
     const yearsExp = Math.max(1, Math.floor(totalMonths / 12));
 
-    // 2. Enterprise projects (items in #selected-projects before Personal Projects divider)
-    let enterpriseProjects = 0;
-    const projectList = document.querySelector('#selected-projects .flex.flex-col');
-    if (projectList) {
-      for (const child of projectList.children) {
-        if (!child.classList.contains('project-item') && /personal projects/i.test(child.textContent)) {
-          break;
-        }
-        if (child.classList.contains('project-item')) {
-          enterpriseProjects++;
-        }
-      }
-    }
+    // 2. Enterprise projects from #selected-projects case study cards
+    const enterpriseProjects = document.querySelectorAll('#selected-projects .enterprise-case-card').length;
 
     // 3. Unique organizations worked with from #my-experience
     const orgs = new Set();
@@ -1100,6 +1090,232 @@ document.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => ScrollTrigger.refresh(), 340);
         }
       });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup);
+  } else {
+    setup();
+  }
+})();
+
+/* ==========================================================
+ * 21. ENTERPRISE CASE STUDY MODAL (Independent of GSAP)
+ * ========================================================== */
+(function initCaseStudyModal() {
+  const caseStudies = {
+    grir: {
+      eyebrow: 'Enterprise Project · Finance Automation',
+      title: 'PepsiCo — GRIR Platform',
+      impactBadge: '',
+      image: 'assets/GRIR.jpg',
+      imageAlt: 'GRIR Reconciliation Platform visual',
+      overview:
+        'An event-driven financial reconciliation platform built on Spring Boot microservices to automate Goods Receipt and Invoice Receipt (GRIR) matching across enterprise ERP and procurement systems.',
+      problem:
+        'High-volume financial reconciliation across multiple source systems created manual exception handling, delayed status visibility, and fragmented tracking between goods receipts and invoices.',
+      contributions: [
+        'Designed and implemented Spring Boot REST APIs and business validation frameworks for GR creation, reversals, partial receipts, and service-entry workflows.',
+        'Built asynchronous event routing and status-tracking flows over Azure Service Bus to decouple reconciliation steps.',
+        'Developed scheduled ingestion services synchronizing discrepancy records from Celonis into SQL Server for automated exception workflows.',
+        'Implemented orchestrator services handling payload transformation, source-system routing, and JUnit/Mockito integration verification.'
+      ],
+      challenges:
+        'Coordinating asynchronous reconciliation states across heterogeneous ERP and procurement boundaries required idempotent message handling, deterministic validation rules, and clean observability across distributed workflows.',
+      stack: ['Java', 'Spring Boot', 'Microservices', 'REST APIs', 'Azure Service Bus', 'Celonis', 'SQL Server', 'JUnit & Mockito'],
+      impact:
+        'Automated end-to-end GRIR reconciliation and exception synchronization, improving operational traceability and reducing manual intervention.'
+    },
+    wfm: {
+      eyebrow: 'Enterprise Project · Database Migration',
+      title: 'Zebra — WFM Migration',
+      impactBadge: '40% Faster Report Generation',
+      image: 'assets/WFM.png',
+      imageAlt: 'Workforce Management Migration visual',
+      overview:
+        'Database modernization initiative migrating a production Workforce Management backend from legacy IBM DB2 to Google Cloud AlloyDB while preserving API compatibility and minimal downtime.',
+      problem:
+        'Legacy DB2 database dependencies limited horizontal scalability and caused slow execution on complex workforce reporting queries.',
+      contributions: [
+        'Audited and refactored MyBatis XML mappings and JDBC queries to address SQL dialect, function, and type-casting differences for AlloyDB.',
+        'Tuned complex reporting SQL queries and joins specifically for AlloyDB execution plans.',
+        'Partnered with database administrators and application engineers to verify schema and data parity across environments.',
+        'Built JUnit integration tests, validated endpoints with Postman and Swagger, and added post-migration query logging and monitoring.'
+      ],
+      challenges:
+        'Translating deeply embedded DB2-specific SQL syntax and MyBatis parameter mappings without breaking existing business logic or introducing subtle data-type regressions during migration.',
+      stack: ['Java 8', 'AlloyDB', 'IBM DB2', 'MyBatis', 'JDBC', 'SQL', 'JUnit', 'Postman & Swagger'],
+      impact:
+        'Delivered a smooth DB2-to-AlloyDB transition with minimal downtime and improved report generation performance by 40%.'
+    },
+    optimus: {
+      eyebrow: 'Enterprise Project · Resource Planning',
+      title: 'TCL — Optimus ERP',
+      impactBadge: '',
+      image: 'assets/tcl-optimus.webp',
+      imageAlt: 'Optimus ERP Platform visual',
+      overview:
+        'Backend API and relational data layer powering interconnected enterprise resource planning modules including Orders, Network, Inventory, Billing, Invoice, and Reports.',
+      problem:
+        'Enterprise operations across six tightly coupled ERP domains needed consistent REST contracts and responsive SQL queries under concurrent multi-module usage.',
+      contributions: [
+        'Designed and implemented RESTful APIs enabling reliable communication across Orders, Network, Inventory, Billing, Invoice, and Reports modules.',
+        'Worked with database engineers to design, modify, and optimize PostgreSQL and MySQL schemas and complex SQL queries.',
+        'Collaborated closely with frontend developers on API integration, defect resolution, and Java 8 performance improvements.',
+        'Maintained structured logging and JUnit test suites to validate API behavior and simplify production troubleshooting.'
+      ],
+      challenges:
+        'Balancing normalized schema integrity with fast query performance across interconnected ERP modules while keeping API contracts stable for parallel frontend development.',
+      stack: ['Java 8', 'Spring Boot', 'RESTful APIs', 'PostgreSQL', 'MySQL', 'SQL', 'JUnit'],
+      impact:
+        'Delivered reliable, maintainable backend services supporting consistent data retrieval and cross-module ERP operations.'
+    },
+    ruckkus: {
+      eyebrow: 'Enterprise Project · Recruitment Management',
+      title: 'Ruckkus — Hiring Module',
+      impactBadge: '',
+      image: 'assets/Ruckkus-hiring.png',
+      imageAlt: 'Ruckkus Hiring Module visual',
+      overview:
+        'Backend application module powering candidate registration, authentication, and applicant tracking workflows for enterprise recruitment operations.',
+      problem:
+        'Recruitment workflows required structured backend APIs with strict authentication and role-based access control across candidate and hiring actions.',
+      contributions: [
+        'Developed REST APIs, domain data models, and core business logic for the Hiring Module.',
+        'Implemented user registration, login, and role-based access control using Spring Security.',
+        'Applied Java 8 stream and code optimizations alongside structured application logging.',
+        'Wrote JUnit and Mockito test suites and verified frontend-backend API integration via Postman and Swagger.'
+      ],
+      challenges:
+        'Enforcing clean authentication and authorization boundaries across hiring workflows while keeping API responses predictable and easy to integrate on the frontend.',
+      stack: ['Java 8', 'Spring Boot', 'Spring Security', 'REST APIs', 'JUnit & Mockito', 'Postman & Swagger'],
+      impact:
+        'Provided secure, thoroughly tested backend hiring workflows with clean API documentation and seamless frontend integration.'
+    }
+  };
+
+  function setup() {
+    const modal = document.getElementById('case-study-modal');
+    const modalBody = document.getElementById('case-modal-body');
+    const modalClose = document.getElementById('case-modal-close');
+    const triggers = document.querySelectorAll('[data-case-study]');
+    if (!modal || !modalBody || !modalClose || !triggers.length) return;
+
+    let lastFocused = null;
+
+    function buildMarkup(data) {
+      const badgeHtml = data.impactBadge
+        ? `<span class="exp-impact-badge">${data.impactBadge}</span>`
+        : '';
+      const contribHtml = data.contributions.map(item => `<li>${item}</li>`).join('');
+      const stackHtml = data.stack.map(tech => `<li>${tech}</li>`).join('');
+
+      return `
+        <img src="${data.image}" alt="${data.imageAlt}" class="case-modal-hero-img" loading="lazy" />
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <p class="case-card-eyebrow mb-0">${data.eyebrow}</p>
+          ${badgeHtml}
+        </div>
+        <h3 id="case-modal-title" class="text-2xl sm:text-3xl font-anton uppercase tracking-wide text-foreground mb-2">
+          ${data.title}
+        </h3>
+        <div class="case-modal-grid">
+          <section class="case-modal-section">
+            <h4>Project Overview</h4>
+            <p>${data.overview}</p>
+          </section>
+          <section class="case-modal-section">
+            <h4>Business Problem</h4>
+            <p>${data.problem}</p>
+          </section>
+          <section class="case-modal-section">
+            <h4>Technical Contributions</h4>
+            <ul class="case-modal-list">${contribHtml}</ul>
+          </section>
+          <section class="case-modal-section">
+            <h4>Engineering Challenges</h4>
+            <p>${data.challenges}</p>
+          </section>
+          <section class="case-modal-section">
+            <h4>Technology Stack</h4>
+            <ul class="case-tech-chips">${stackHtml}</ul>
+          </section>
+          <section class="case-modal-section">
+            <h4>Business Impact</h4>
+            <p>${data.impact}</p>
+          </section>
+        </div>
+      `;
+    }
+
+    function openCaseModal(key, triggerEl) {
+      const data = caseStudies[key];
+      if (!data) return;
+
+      lastFocused = triggerEl || document.activeElement;
+      modalBody.innerHTML = buildMarkup(data);
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+
+      const dialog = modal.querySelector('.case-study-modal-dialog');
+      if (dialog) dialog.scrollTop = 0;
+
+      if (window.__portfolioLenis && typeof window.__portfolioLenis.stop === 'function') {
+        window.__portfolioLenis.stop();
+      }
+
+      requestAnimationFrame(() => {
+        setTimeout(() => modalClose.focus(), 50);
+      });
+    }
+
+    function closeCaseModal() {
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+
+      if (window.__portfolioLenis && typeof window.__portfolioLenis.start === 'function') {
+        window.__portfolioLenis.start();
+      }
+
+      if (lastFocused && typeof lastFocused.focus === 'function') {
+        lastFocused.focus();
+      }
+
+      setTimeout(() => { modalBody.innerHTML = ''; }, 350);
+    }
+
+    triggers.forEach(btn => {
+      btn.addEventListener('click', () => {
+        openCaseModal(btn.getAttribute('data-case-study'), btn);
+      });
+    });
+
+    modalClose.addEventListener('click', closeCaseModal);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeCaseModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!modal.classList.contains('active')) return;
+      if (e.key === 'Escape') {
+        closeCaseModal();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusable = modal.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          last.focus();
+          e.preventDefault();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          first.focus();
+          e.preventDefault();
+        }
+      }
     });
   }
 

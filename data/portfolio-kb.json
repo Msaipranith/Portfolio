@@ -1,0 +1,262 @@
+{
+  "meta": {
+    "assistantName": "Ask Pranith",
+    "mode": "rule-based",
+    "owner": "Mugala Sai Pranith",
+    "title": "Java Backend Engineer",
+    "location": "Hyderabad, India (IST)",
+    "version": "1.0.0"
+  },
+  "suggestedQuestions": [
+    "Experience & current role",
+    "Core technical skills",
+    "Enterprise projects",
+    "Personal projects",
+    "Certifications",
+    "Education",
+    "How to contact or view resume?"
+  ],
+  "fallback": {
+    "text": "I'm a rule-based portfolio assistant focused on Mugala Sai Pranith's verified background. Try asking about his experience, skills, projects, certifications, education, resume, or contact details — or reach out directly below.",
+    "actions": ["resume", "projects", "whatsapp"]
+  },
+  "intents": [
+    {
+      "id": "greeting",
+      "phrases": ["hi", "hello", "hey", "good morning", "good afternoon", "good evening"],
+      "keywords": ["hi", "hello", "hey", "greetings"],
+      "answer": "Hello! I'm Ask Pranith, a rule-based portfolio assistant. You can ask me about Mugala Sai Pranith's 4+ years of Java backend experience, Spring Boot & Microservices stack, enterprise case studies, certifications, education, or resume.",
+      "actions": ["resume", "projects", "whatsapp"]
+    },
+    {
+      "id": "about_assistant",
+      "phrases": ["who are you", "are you ai", "how do you work", "rule based", "chatbot"],
+      "keywords": ["assistant", "bot", "chatbot", "ai", "rag", "llm", "rule", "who"],
+      "answer": "I am Ask Pranith, a lightweight rule-based portfolio assistant powered by structured portfolio JSON data. No external APIs or paid services are used here — every answer comes directly from Mugala Sai Pranith's verified portfolio.",
+      "actions": ["projects", "whatsapp"]
+    },
+    {
+      "id": "overview",
+      "phrases": ["about pranith", "tell me about", "introduce", "who is pranith", "summary", "profile"],
+      "keywords": ["about", "summary", "profile", "bio", "overview", "engineer", "pranith"],
+      "answer": "Mugala Sai Pranith is a Java Backend Engineer based in Hyderabad, India with 4+ years of experience building scalable, secure enterprise applications using Java, Spring Boot, Microservices, REST APIs, event-driven systems (Apache Kafka, Azure Service Bus), and SQL/cloud databases. He is also currently exploring Python, FastAPI, Generative AI, RAG, MCP, and Agentic AI.",
+      "actions": ["resume", "projects"]
+    },
+    {
+      "id": "experience",
+      "phrases": [
+        "work experience",
+        "current role",
+        "current company",
+        "tiger analytics",
+        "capgemini",
+        "years of experience",
+        "career history"
+      ],
+      "keywords": [
+        "experience",
+        "career",
+        "work",
+        "company",
+        "companies",
+        "employer",
+        "tiger",
+        "analytics",
+        "capgemini",
+        "years",
+        "role",
+        "job"
+      ],
+      "answer": "Pranith has 4+ years of backend engineering experience across two organizations:\n\n• Tiger Analytics — Java Backend Developer (Feb 2025 – Present, Current): Worked on PepsiCo GRIR Platform (Aug 2025 – Present) and Zebra WFM DB2-to-AlloyDB Migration (Feb 2025 – Aug 2025).\n• Capgemini — Java Backend Developer (Mar 2022 – Jan 2025, 2 yrs 11 mos): Built backend services for TCL Optimus ERP and the Ruckkus Hiring Module.",
+      "actions": ["projects", "resume"]
+    },
+    {
+      "id": "skills",
+      "phrases": [
+        "tech stack",
+        "technical skills",
+        "programming languages",
+        "currently learning",
+        "spring boot",
+        "microservices"
+      ],
+      "keywords": [
+        "skills",
+        "stack",
+        "technologies",
+        "java",
+        "spring",
+        "boot",
+        "kafka",
+        "microservices",
+        "postgresql",
+        "alloydb",
+        "mysql",
+        "db2",
+        "sql",
+        "docker",
+        "azure",
+        "gcp",
+        "jenkins",
+        "junit",
+        "mockito",
+        "security",
+        "jwt",
+        "python",
+        "learning",
+        "hibernate",
+        "jpa",
+        "rest"
+      ],
+      "answer": "Pranith's technical stack is organized around Java backend systems:\n\n• Backend: Java 8/17/21, Spring Boot, Spring MVC, JPA / Hibernate, REST APIs\n• Distributed Systems: Microservices, Apache Kafka, Azure Service Bus, Event-Driven Architecture\n• Databases: PostgreSQL, AlloyDB, SQL Server, MySQL, IBM DB2\n• Cloud, DevOps & QA: Azure, GCP, Docker, Jenkins, CI/CD, Spring Security, JWT, JUnit, Mockito, SonarQube, JaCoCo\n• Currently Learning: Python, FastAPI, Generative AI, RAG, MCP, Agentic AI.",
+      "actions": ["projects", "resume"]
+    },
+    {
+      "id": "projects_overview",
+      "phrases": ["all projects", "his projects", "your projects", "projects worked on", "what has he built"],
+      "keywords": ["projects", "project", "built", "work"],
+      "answer": "Pranith has delivered both enterprise systems and personal builds:\n\n• Enterprise Case Studies: PepsiCo — GRIR Platform, Zebra — WFM Migration (40% faster reports), TCL — Optimus ERP, and Ruckkus — Hiring Module.\n• Personal Builds: Reservation Management System (Featured) and Task Management System built with Spring Boot.\n\nAsk about any specific project or click 'Explore Projects' below.",
+      "actions": ["projects", "resume"]
+    },
+    {
+      "id": "enterprise_projects",
+      "phrases": [
+        "enterprise projects",
+        "case studies",
+        "pepsico",
+        "grir",
+        "zebra",
+        "wfm",
+        "alloydb",
+        "optimus",
+        "ruckkus"
+      ],
+      "keywords": [
+        "enterprise",
+        "case",
+        "study",
+        "pepsico",
+        "grir",
+        "zebra",
+        "wfm",
+        "migration",
+        "optimus",
+        "tcl",
+        "ruckkus",
+        "hiring",
+        "celonis"
+      ],
+      "answer": "Pranith has delivered 4 major enterprise backend initiatives:\n\n1. PepsiCo — GRIR Platform: Event-driven Spring Boot microservices, Azure Service Bus routing, and Celonis-to-SQL Server discrepancy sync.\n2. Zebra — WFM Migration: Migrated DB2 to Google Cloud AlloyDB (MyBatis & JDBC refactoring) and improved report generation speed by 40%.\n3. TCL — Optimus ERP: Multi-module REST APIs and PostgreSQL/MySQL optimization across Orders, Inventory, Billing, Invoice, and Reports.\n4. Ruckkus — Hiring Module: Role-based Spring Security APIs and JUnit/Mockito test suites.",
+      "actions": ["projects", "resume"]
+    },
+    {
+      "id": "personal_projects",
+      "phrases": [
+        "personal projects",
+        "open source",
+        "github projects",
+        "reservation management",
+        "task management"
+      ],
+      "keywords": [
+        "personal",
+        "reservation",
+        "task",
+        "github",
+        "repo",
+        "repository",
+        "builds",
+        "projects",
+        "project"
+      ],
+      "answer": "Pranith's personal backend projects on GitHub include:\n\n• Reservation Management System (Featured): Full-stack booking workflow app built with Java, Spring Boot, REST APIs, and H2/MySQL.\n• Task Management System: Authenticated task tracking backend using Java, Spring Boot, Spring Security, REST APIs, and MySQL.\n\nClick 'Explore Projects' below to view both repositories and enterprise case studies.",
+      "actions": ["projects"]
+    },
+    {
+      "id": "certifications",
+      "phrases": [
+        "google cloud certified",
+        "cloud digital leader",
+        "capgemini ocean",
+        "certifications"
+      ],
+      "keywords": [
+        "certification",
+        "certifications",
+        "certified",
+        "certificate",
+        "credential",
+        "google",
+        "cloud",
+        "ocean",
+        "badge"
+      ],
+      "answer": "Pranith holds 2 verified certifications listed on the portfolio:\n\n1. Google Cloud Certified — Cloud Digital Leader (Series 64125 · Issued 13 Feb 2024 · Expires 13 Feb 2027)\n2. Capgemini — Java – Core Java (OCEAN Program · Practitioner · Grade A5 · Issued Dec 2023).",
+      "actions": ["resume"]
+    },
+    {
+      "id": "education",
+      "phrases": [
+        "b.tech",
+        "btech",
+        "degree",
+        "college",
+        "cgpa",
+        "academic background",
+        "graduation"
+      ],
+      "keywords": [
+        "education",
+        "degree",
+        "btech",
+        "engineering",
+        "college",
+        "school",
+        "university",
+        "cgpa",
+        "eee",
+        "intermediate",
+        "ssc",
+        "study"
+      ],
+      "answer": "Pranith completed his Bachelor of Technology (B.Tech) in Electrical and Electronics Engineering (EEE) from Sree Chaitanya Institute Of Technological Sciences in June 2021 with 8.2 / 10.0 CGPA.\n\nEarlier academic credentials: Intermediate (MPC) at Sree Chaitanya Junior College (9.0 / 10.0 CGPA) and SSC at Sree Chaitanya High School (8.2 / 10.0 CGPA).",
+      "actions": ["resume"]
+    },
+    {
+      "id": "resume",
+      "phrases": ["download resume", "view resume", "get resume", "latest cv"],
+      "keywords": ["resume", "cv", "pdf", "download"],
+      "answer": "You can preview Mugala Sai Pranith's resume directly inside the portfolio PDF viewer or download it as Mugala_Sai_Pranith_Resume.pdf. Use the 'View Resume' button below to open it right away.",
+      "actions": ["resume"]
+    },
+    {
+      "id": "contact",
+      "phrases": [
+        "how to contact",
+        "contact details",
+        "phone number",
+        "email address",
+        "hire pranith",
+        "where are you located"
+      ],
+      "keywords": [
+        "contact",
+        "email",
+        "mail",
+        "whatsapp",
+        "phone",
+        "number",
+        "linkedin",
+        "location",
+        "hyderabad",
+        "hire",
+        "reach",
+        "connect",
+        "relocate",
+        "remote"
+      ],
+      "answer": "You can reach Mugala Sai Pranith (Hyderabad, India · IST) through any of these channels:\n\n• Email: saipranithsunny@gmail.com\n• WhatsApp: +91 9052576945\n• LinkedIn: linkedin.com/in/pranith0418/\n• GitHub: github.com/Msaipranith",
+      "actions": ["whatsapp", "resume"]
+    }
+  ]
+}

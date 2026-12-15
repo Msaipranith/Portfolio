@@ -2225,6 +2225,104 @@
     </div>
   </div>
 
+  <!-- Portfolio Assistant Widget ("Ask Pranith") -->
+  <div id="ask-pranith-root" class="ask-root">
+    <!-- Chat Dialog Panel -->
+    <section id="ask-pranith-panel" class="ask-panel" role="dialog" aria-modal="false"
+      aria-labelledby="ask-pranith-title" aria-hidden="true">
+      <header class="ask-header">
+        <div class="ask-header-identity">
+          <span class="ask-avatar" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <h2 id="ask-pranith-title" class="ask-title">Ask Pranith</h2>
+            <p class="ask-subtitle">
+              <span class="ask-status-dot" aria-hidden="true"></span>
+              <span>Rule-Based Portfolio Assistant</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="ask-header-actions">
+          <button type="button" id="ask-pranith-clear" class="ask-hdr-btn" aria-label="Clear chat history"
+            title="Clear chat">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path>
+              <path d="M14 11v6"></path>
+            </svg>
+          </button>
+          <button type="button" id="ask-pranith-close" class="ask-hdr-btn ask-hdr-btn--close"
+            aria-label="Close Ask Pranith assistant" title="Close">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="ask-pranith-messages" class="ask-messages" data-lenis-prevent role="log" aria-live="polite"
+        aria-relevant="additions"></div>
+
+      <div class="ask-suggestions-wrap" data-lenis-prevent>
+        <div id="ask-pranith-suggestions" class="ask-suggestions" aria-label="Suggested questions"></div>
+      </div>
+
+      <div class="ask-quick-actions" aria-label="Quick actions">
+        <button type="button" class="ask-quick-btn" data-ask-quick="resume">
+          <span>View Resume</span>
+        </button>
+        <button type="button" class="ask-quick-btn" data-ask-quick="projects">
+          <span>Projects</span>
+        </button>
+        <a href="https://wa.me/919052576945?text=Hello%20Pranith%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect."
+          target="_blank" rel="noopener noreferrer" class="ask-quick-btn ask-quick-btn--wa">
+          <span>WhatsApp &#8599;</span>
+        </a>
+      </div>
+
+      <form id="ask-pranith-form" class="ask-composer" autocomplete="off">
+        <label for="ask-pranith-input" class="sr-only">Ask a question about Pranith</label>
+        <input type="text" id="ask-pranith-input" class="ask-input"
+          placeholder="Ask about skills, projects, experience..." maxlength="240" />
+        <button type="submit" class="ask-send-btn" aria-label="Send message">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- Floating Launcher Button -->
+    <button type="button" id="ask-pranith-launcher" class="ask-launcher" aria-label="Open Ask Pranith assistant"
+      aria-expanded="false" aria-controls="ask-pranith-panel">
+      <span class="ask-launcher-icon ask-launcher-icon--open" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+      </span>
+      <span class="ask-launcher-icon ask-launcher-icon--close" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </span>
+      <span class="ask-launcher-label">Ask Pranith</span>
+    </button>
+  </div>
+
   <!-- GSAP & Lenis Smooth Scroll CDNs -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
@@ -2232,6 +2330,7 @@
 
   <!-- Script Entry -->
   <script src="app.js"></script>
+  <script src="ask-pranith.js" defer></script>
 </body>
 
 </html>

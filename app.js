@@ -687,8 +687,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 3. Unique organizations worked with from #my-experience
     const orgs = new Set();
-    document.querySelectorAll('#my-experience .experience-item > p:first-child').forEach(el => {
-      const name = el.textContent.trim();
+    document.querySelectorAll('#my-experience [data-organization]').forEach(el => {
+      const name = (el.getAttribute('data-organization') || '').trim();
       if (name) orgs.add(name);
     });
 
@@ -1079,6 +1079,36 @@ document.addEventListener('DOMContentLoaded', () => {
   }());
 
 });
+
+/* ==========================================================
+ * 20. EXPERIENCE EXPANDABLE PROJECT CARDS (Independent of GSAP)
+ * ========================================================== */
+(function initExperienceAccordion() {
+  function setup() {
+    const toggles = document.querySelectorAll('#my-experience .exp-project-toggle');
+    if (!toggles.length) return;
+
+    toggles.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.exp-project-card');
+        if (!card) return;
+
+        const isOpen = card.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+        if (typeof ScrollTrigger !== 'undefined') {
+          setTimeout(() => ScrollTrigger.refresh(), 340);
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup);
+  } else {
+    setup();
+  }
+})();
 
 /* ==========================================================
  * 8. VISITOR COUNTER (Independent of GSAP/Lenis)

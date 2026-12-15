@@ -4,93 +4,74 @@
  * ------------------------------------------------------------- */
 
 document.addEventListener('DOMContentLoaded', () => {
-  
-  // Register GSAP ScrollTrigger Plugin
-  gsap.registerPlugin(ScrollTrigger);
-
   const prefersReducedMotion = Boolean(
     window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
 
   /* ==========================================================
-   * 1. INERTIAL PRELOADER SEQUENCES
+   * 1. IMMEDIATE HERO REVEAL (ZERO PRELOADER BLOCKING)
+   * Hero content renders at t=0 for optimal FCP / LCP.
    * ========================================================== */
-  const preloaderEl = document.getElementById('preloader');
-  if (prefersReducedMotion) {
-    if (preloaderEl) preloaderEl.style.display = 'none';
-    requestAnimationFrame(() => {
-      if (typeof triggerBannerReveal === 'function') triggerBannerReveal();
-    });
-  } else {
-    const preloaderTimeline = gsap.timeline({
-      onComplete: () => {
-        if (preloaderEl) {
-          preloaderEl.style.display = 'none';
-        }
-        triggerBannerReveal();
-      }
-    });
-
-    preloaderTimeline.to('.preloader-name .char', {
-      y: '0%',
-      duration: 0.36,
-      stagger: 0.024,
-      ease: 'power3.out'
-    });
-
-    preloaderTimeline.to({}, { duration: 0.12 });
-
-    preloaderTimeline.to('.preloader-name .char', {
-      y: '-115%',
-      duration: 0.28,
-      stagger: 0.015,
-      ease: 'power3.in'
-    });
-
-    preloaderTimeline.to('.preloader-item', {
-      scaleY: 0,
-      duration: 0.42,
-      stagger: {
-        amount: 0.18,
-        from: 'random'
-      },
-      ease: 'power4.inOut'
-    }, '-=0.08');
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
   }
 
   /* ==========================================================
-   * 2. SMOOTH LENIS INITIALIZATIONS
+   * 2. SMOOTH LENIS INITIALIZATIONS (DESKTOP POINTER ONLY)
    * ========================================================== */
-  const lenis = new Lenis({
-    duration: prefersReducedMotion ? 0 : 0.95,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    direction: 'vertical',
-    gestureDirection: 'vertical',
-    smooth: !prefersReducedMotion,
-    mouseMultiplier: 1,
-    smoothTouch: false,
-    touchMultiplier: 2,
-    infinite: false,
-  });
+  const hasLenis = typeof Lenis !== 'undefined' && !prefersReducedMotion;
+  const lenis = hasLenis
+    ? new Lenis({
+        duration: 0.9,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        direction: 'vertical',
+        gestureDirection: 'vertical',
+        smooth: true,
+        mouseMultiplier: 1,
+        smoothTouch: false,
+        touchMultiplier: 2,
+        infinite: false,
+      })
+    : {
+        stop() {},
+        start() {},
+        scrollTo(target) {
+          if (typeof target === 'number') {
+            window.scrollTo({ top: target, behavior: 'auto' });
+          } else if (target && typeof target.scrollIntoView === 'function') {
+            target.scrollIntoView({ behavior: 'auto' });
+          }
+        }
+      };
   window.__portfolioLenis = lenis;
 
-  lenis.on('scroll', ScrollTrigger.update);
-
-  gsap.ticker.add((time) => {
-    lenis.raf(time * 1000);
-  });
-
-  gsap.ticker.lagSmoothing(0);
+  if (hasLenis && typeof ScrollTrigger !== 'undefined' && typeof gsap !== 'undefined') {
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => {
+      if (!document.hidden) lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+  }
 
   /* ==========================================================
    * 3. FLUID DUAL CUSTOM CURSOR TRACKERS (desktop hover only)
+   * Created dynamically on desktop so mobile parses zero extra nodes.
    * ========================================================== */
-  const cursorDot = document.getElementById('custom-cursor-dot');
-  const cursorRing = document.getElementById('custom-cursor-ring');
   const isTouchCursor = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  let cursorDot = null;
+  let cursorRing = null;
 
-  if (cursorDot && cursorRing && !isTouchCursor && !prefersReducedMotion) {
+  if (!isTouchCursor && !prefersReducedMotion && typeof gsap !== 'undefined') {
+    cursorDot = document.createElement('div');
+    cursorDot.id = 'custom-cursor-dot';
+    cursorDot.setAttribute('aria-hidden', 'true');
+    cursorRing = document.createElement('div');
+    cursorRing.id = 'custom-cursor-ring';
+    cursorRing.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cursorDot);
+    document.body.appendChild(cursorRing);
+
     gsap.set([cursorDot, cursorRing], { xPercent: -50, yPercent: -50 });
     const ringX = gsap.quickTo(cursorRing, 'x', { duration: 0.15, ease: 'power2.out' });
     const ringY = gsap.quickTo(cursorRing, 'y', { duration: 0.15, ease: 'power2.out' });
@@ -375,106 +356,91 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    cards.forEach(loadCardStats);
+    const scheduleStats = window.requestIdleCallback
+      ? (fn) => window.requestIdleCallback(fn, { timeout: 1200 })
+      : (fn) => setTimeout(fn, 150);
+
+    scheduleStats(() => {
+      cards.forEach(loadCardStats);
+    });
   }());
 
   /* ==========================================================
-   * 7. SCROLL TRIGGER REVEAL ARRAYS
+   * 7. LIGHTWEIGHT SCROLL REVEALS & VIEWPORT ANIMATION CONTROLLER
    * ========================================================== */
-  
-  // Custom entrance reveals for banner headers & career stats
-  let bannerRevealed = false;
   let animateCareerStats = null;
 
   function triggerBannerReveal() {
-    bannerRevealed = true;
     if (typeof animateCareerStats === 'function') {
       animateCareerStats();
     }
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion || typeof gsap === 'undefined') return;
-
-    gsap.from('#banner .slide-up-and-fade', {
-      opacity: 0,
-      y: 18,
-      duration: 0.75,
-      stagger: 0.08,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity'
-    });
   }
 
-  // Bind trigger reveals on active segments
-  const revealElements = document.querySelectorAll('.slide-reveal');
+  requestAnimationFrame(triggerBannerReveal);
 
-  if (prefersReducedMotion) {
+  // Single IntersectionObserver reveals below-the-fold sections cleanly without mobile CPU overhead
+  const revealElements = document.querySelectorAll('.slide-reveal');
+  if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
     revealElements.forEach((elem) => {
       elem.classList.add('revealed');
-      elem.querySelectorAll('.slide-up').forEach(child => {
-        child.style.opacity = '1';
-        child.style.transform = 'none';
-      });
-      elem.querySelectorAll('.experience-item').forEach(item => {
-        item.classList.add('revealed');
-      });
+      elem.querySelectorAll('.experience-item').forEach(item => item.classList.add('revealed'));
     });
   } else {
-    revealElements.forEach((elem) => {
-      gsap.to(elem, {
-        scrollTrigger: {
-          trigger: elem,
-          start: 'top 90%',
-          toggleActions: 'play none none none'
-        },
-        opacity: 1,
-        y: 0,
-        duration: 0.65,
-        ease: 'power3.out',
-        onStart: () => {
-          const children = elem.querySelectorAll('.slide-up');
-          if (children.length > 0) {
-            gsap.to(children, {
-              opacity: 1,
-              y: 0,
-              duration: 0.55,
-              stagger: 0.04,
-              ease: 'power2.out',
-              overwrite: 'auto'
-            });
-          }
-
-          const expItems = elem.querySelectorAll('.experience-item');
-          if (expItems.length > 0) {
-            expItems.forEach((item, idx) => {
-              setTimeout(() => {
-                item.classList.add('revealed');
-              }, idx * 90);
-            });
-          }
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const elem = entry.target;
+        elem.classList.add('revealed');
+        const expItems = elem.querySelectorAll('.experience-item');
+        if (expItems.length > 0) {
+          expItems.forEach((item, idx) => {
+            setTimeout(() => item.classList.add('revealed'), idx * 80);
+          });
         }
+        obs.unobserve(elem);
       });
-    });
+    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+
+    revealElements.forEach(elem => revealObserver.observe(elem));
   }
 
-  // High-Performance Space Canvas Parallax Starfield
+  // Pause infinite decorative CSS animations when offscreen or when browser tab is inactive
+  document.addEventListener('visibilitychange', () => {
+    document.documentElement.classList.toggle('tab-hidden', document.hidden);
+  });
+
+  if (typeof IntersectionObserver !== 'undefined') {
+    const loopTargets = document.querySelectorAll('.marquee-section, .animate-spin, .otw-badge, .exp-status-dot, .visitor-badge-live');
+    if (loopTargets.length) {
+      const loopObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          entry.target.classList.toggle('anim-paused', !entry.isIntersecting);
+        });
+      }, { rootMargin: '40px 0px' });
+      loopTargets.forEach(el => loopObserver.observe(el));
+    }
+  }
+
+  // High-Performance Space Canvas Parallax Starfield (mobile-throttled)
   const canvas = document.getElementById('space-canvas');
   if (canvas) {
     const ctx = canvas.getContext('2d');
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = 1;
     let width = window.innerWidth;
     let height = window.innerHeight;
+    let isMobileViewport = width < 768;
 
     function getStarCount() {
-      if (width < 768) return 55;
-      if (width >= 1600) return 150;
-      return 115;
+      if (width < 768) return 30;
+      if (width >= 1600) return 140;
+      return 100;
     }
 
     function sizeCanvas() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
+      isMobileViewport = width < 768;
+      dpr = isMobileViewport ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -591,7 +557,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
 
-        if (this.glow && gCtx) {
+        if (!isMobileViewport && this.glow && gCtx) {
           const glowRadius = this.size * 2.1;
           ctx.save();
           ctx.globalAlpha = this.alpha;
@@ -623,20 +589,25 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Hardware accelerated 60fps loop with tab visibility pausing
+    // Hardware accelerated loop with mobile frame pacing & tab visibility pausing
     let animationFrameId = null;
     let isPaused = false;
+    let lastFrameTime = 0;
 
-    function loop() {
-      if (isPaused || prefersReducedMotion) return;
+    function loop(now) {
+      if (isPaused || prefersReducedMotion || document.hidden) return;
+      animationFrameId = requestAnimationFrame(loop);
+
+      if (isMobileViewport && now - lastFrameTime < 33) {
+        return; // ~30fps cap on mobile reduces battery & CPU use
+      }
+      lastFrameTime = now || performance.now();
+
       ctx.clearRect(0, 0, width, height);
-
       for (let i = 0; i < stars.length; i++) {
         stars[i].update();
         stars[i].draw();
       }
-
-      animationFrameId = requestAnimationFrame(loop);
     }
 
     document.addEventListener('visibilitychange', () => {
@@ -646,7 +617,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (animationFrameId) cancelAnimationFrame(animationFrameId);
       } else {
         isPaused = false;
-        loop();
+        animationFrameId = requestAnimationFrame(loop);
       }
     });
 
@@ -654,75 +625,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (prefersReducedMotion) {
       drawStaticFrame();
     } else {
-      loop();
+      animationFrameId = requestAnimationFrame(loop);
     }
   }
 
   /* Visitor Counter is initialized independently below (Section 8) */
-
-  /* ==========================================================
-   * 9. PRELOADER PERCENTAGE COUNTER
-   * Synced to GSAP timeline total duration (≈2.65s) so the
-   * counter reaches 100% exactly when columns disappear.
-   * ========================================================== */
-  (function initPreloaderPercent() {
-    const percentEl    = document.getElementById('preloader-percent');
-    if (!percentEl) return;
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) { percentEl.textContent = '100%'; return; }
-
-    const TOTAL_DURATION = 1050; // ms — synced with refined GSAP timeline
-    const start = performance.now();
-
-    function tick(now) {
-      const elapsed  = now - start;
-      const progress = Math.min(elapsed / TOTAL_DURATION, 1);
-      percentEl.textContent = Math.floor(progress * 100) + '%';
-      if (progress < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }());
-
-  /* ==========================================================
-   * 10. TEXT SCRAMBLE — Banner Title
-   * Characters resolve from random chars → final text with a
-   * staggered per-character reveal (earlier chars resolve first).
-   * Triggered after preloader completes via a timeout.
-   * ========================================================== */
-  (function initTextScramble() {
-    const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@!%';
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function scramble(el, finalText, duration, delay) {
-      if (!el || reducedMotion) return;
-      setTimeout(() => {
-        const totalFrames = Math.round((duration / 1000) * 60);
-        let frame = 0;
-
-        function tick() {
-          let out = '';
-          for (let i = 0; i < finalText.length; i++) {
-            const resolveAt = Math.floor((i / finalText.length) * totalFrames * 0.72);
-            if (finalText[i] === ' ') { out += ' '; continue; }
-            out += frame >= resolveAt
-              ? finalText[i]
-              : CHARS[Math.floor(Math.random() * CHARS.length)];
-          }
-          el.textContent = out;
-          frame++;
-          if (frame < totalFrames) requestAnimationFrame(tick);
-          else el.textContent = finalText;
-        }
-        requestAnimationFrame(tick);
-      }, delay);
-    }
-
-    // Trigger after preloader is done (preloader timeline ≈ 1.05s)
-    const preloaderDoneAt = 1120; // ms
-    scramble(document.getElementById('scramble-line-1'), 'JAVA BACKEND', 1100, preloaderDoneAt);
-    scramble(document.getElementById('scramble-line-2'), 'ENGINEER',     900, preloaderDoneAt + 320);
-  }());
 
   /* ==========================================================
    * 11. MAGNETIC CTA BUTTON & SMOOTH HERO NAVIGATION
@@ -899,27 +806,28 @@ document.addEventListener('DOMContentLoaded', () => {
       statEls.forEach(el => observer.observe(el));
     };
 
-    if (bannerRevealed) {
+    if (typeof animateCareerStats === 'function') {
       animateCareerStats();
     }
   }());
 
   /* ==========================================================
-   * 13. CURSOR TRAIL PARTICLES (desktop only)
-   * 3 fading dots trail the cursor using a position history
-   * array. Each dot tracks a progressively older position,
-   * creating a natural comet tail. GPU-accelerated via GSAP set.
+   * 13. CURSOR TRAIL PARTICLES (desktop hover only)
+   * Created dynamically on desktop; stops rAF loop when idle.
    * ========================================================== */
   (function initCursorTrail() {
-    const isTouch      = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    const isTouch      = window.matchMedia('(hover: none), (pointer: coarse)').matches;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isTouch || reducedMotion) return;
+    if (isTouch || reducedMotion || typeof gsap === 'undefined') return;
 
-    const trails = [
-      document.getElementById('cursor-trail-1'),
-      document.getElementById('cursor-trail-2'),
-      document.getElementById('cursor-trail-3'),
-    ].filter(Boolean);
+    const trails = [1, 2, 3].map((idx) => {
+      const el = document.createElement('div');
+      el.className = 'cursor-trail';
+      el.id = `cursor-trail-${idx}`;
+      el.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(el);
+      return el;
+    });
 
     if (!trails.length) return;
 
@@ -1829,7 +1737,7 @@ document.addEventListener('DOMContentLoaded', () => {
       modal.classList.toggle('is-fullscreen', active);
       if (fsBtn) {
         fsBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        fsBtn.setAttribute('aria-label', active ? 'Exit fullscreen preview' : 'Enter fullscreen preview');
+        fsBtn.setAttribute('aria-label', active ? 'Exit Fullscreen preview' : 'Fullscreen preview');
       }
       if (fsEnterIcon) fsEnterIcon.classList.toggle('hidden', active);
       if (fsExitIcon) fsExitIcon.classList.toggle('hidden', !active);

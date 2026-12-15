@@ -939,7 +939,7 @@ document.addEventListener('DOMContentLoaded', () => {
    * "mailto:" links often fail on Windows if no mail app is configured.
    * Intercept them, copy to clipboard, and show "Copied!".
    * ========================================================== */
-  const mailtoLinks = document.querySelectorAll('a[href^="mailto:"]');
+  const mailtoLinks = document.querySelectorAll('a[href^="mailto:"]:not([data-mailto-direct])');
   mailtoLinks.forEach(link => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
@@ -2094,6 +2094,252 @@ document.addEventListener('DOMContentLoaded', () => {
     setup();
   }
 })();
+
+/* ==========================================================
+ * 24. CONTACT SECTION — EMAIL COPY & WHATSAPP CLICK-TO-CHAT
+ * Validates Name, Email, Subject, and Message, formats a
+ * clean inquiry, and opens wa.me with encodeURIComponent across
+ * desktop WhatsApp Web and mobile WhatsApp.
+ * ========================================================== */
+(function initContactSection() {
+  const EMAIL_ADDRESS = 'saipranithsunny@gmail.com';
+  const DEFAULT_WHATSAPP_NUMBER = '919052576945';
+  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function fallbackCopyText(text) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (_) {
+      ok = false;
+    }
+    document.body.removeChild(textarea);
+    return ok;
+  }
+
+  function setupCopyButton() {
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyIcon = document.getElementById('copy-email-icon');
+    const checkIcon = document.getElementById('copy-check-icon');
+    const label = document.getElementById('copy-email-label');
+    const statusSr = document.getElementById('copy-email-status');
+    if (!copyBtn || !label) return;
+
+    let resetTimer = null;
+
+    copyBtn.addEventListener('click', async () => {
+      const targetEmail = copyBtn.getAttribute('data-copy-email') || EMAIL_ADDRESS;
+      let copied = false;
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(targetEmail);
+          copied = true;
+        } catch (_) {
+          copied = fallbackCopyText(targetEmail);
+        }
+      } else {
+        copied = fallbackCopyText(targetEmail);
+      }
+
+      if (!copied) {
+        if (statusSr) statusSr.textContent = `Copy failed. Email address is ${targetEmail}`;
+        return;
+      }
+
+      copyBtn.classList.add('is-copied');
+      if (copyIcon) copyIcon.classList.add('hidden');
+      if (checkIcon) checkIcon.classList.remove('hidden');
+      label.textContent = 'Copied!';
+      if (statusSr) statusSr.textContent = 'Email address copied to clipboard.';
+
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        copyBtn.classList.remove('is-copied');
+        if (copyIcon) copyIcon.classList.remove('hidden');
+        if (checkIcon) checkIcon.classList.add('hidden');
+        label.textContent = 'Copy';
+      }, 2400);
+    });
+  }
+
+  function setupContactForm() {
+    const form = document.getElementById('contact-form');
+    const nameInput = document.getElementById('contact-name');
+    const emailInput = document.getElementById('contact-email');
+    const subjectInput = document.getElementById('contact-subject');
+    const messageInput = document.getElementById('contact-message');
+    const statusBox = document.getElementById('contact-form-status');
+
+    if (!form || !nameInput || !emailInput || !subjectInput || !messageInput || !statusBox) return;
+
+    const rawPhone = (form.getAttribute('data-whatsapp-number') || DEFAULT_WHATSAPP_NUMBER).replace(/\D/g, '');
+    const fields = [
+      {
+        input: nameInput,
+        errorEl: document.getElementById('contact-name-error'),
+        validate: (v) => {
+          const clean = v.trim();
+          if (clean.length < 2) return 'Please enter your name (at least 2 characters).';
+          if (clean.length > 100) return 'Name must be 100 characters or fewer.';
+          return '';
+        }
+      },
+      {
+        input: emailInput,
+        errorEl: document.getElementById('contact-email-error'),
+        validate: (v) => {
+          const clean = v.trim();
+          if (!EMAIL_REGEX.test(clean)) return 'Please enter a valid email address.';
+          if (clean.length > 150) return 'Email must be 150 characters or fewer.';
+          return '';
+        }
+      },
+      {
+        input: subjectInput,
+        errorEl: document.getElementById('contact-subject-error'),
+        validate: (v) => {
+          const clean = v.trim();
+          if (clean.length < 3) return 'Please enter a subject (at least 3 characters).';
+          if (clean.length > 160) return 'Subject must be 160 characters or fewer.';
+          return '';
+        }
+      },
+      {
+        input: messageInput,
+        errorEl: document.getElementById('contact-message-error'),
+        validate: (v) => {
+          const clean = v.trim();
+          if (clean.length < 10) return 'Please enter a message (at least 10 characters).';
+          if (clean.length > 2000) return 'Message must be 2000 characters or fewer.';
+          return '';
+        }
+      }
+    ];
+
+    function setFieldError(field, msg) {
+      if (!field.errorEl) return;
+      if (msg) {
+        field.input.setAttribute('aria-invalid', 'true');
+        field.errorEl.textContent = msg;
+        field.errorEl.hidden = false;
+      } else {
+        field.input.removeAttribute('aria-invalid');
+        field.errorEl.textContent = '';
+        field.errorEl.hidden = true;
+      }
+    }
+
+    function clearStatus() {
+      statusBox.hidden = true;
+      statusBox.className = 'contact-status-box';
+      statusBox.textContent = '';
+    }
+
+    function showWhatsAppNotice(waUrl) {
+      statusBox.className = 'contact-status-box contact-status-box--success';
+      statusBox.textContent = '';
+
+      const msgP = document.createElement('p');
+      msgP.style.margin = '0';
+      msgP.textContent =
+        'WhatsApp has been opened with your pre-filled message. Please press Send inside WhatsApp to complete your submission.';
+      statusBox.appendChild(msgP);
+
+      const reopenLink = document.createElement('a');
+      reopenLink.href = waUrl;
+      reopenLink.target = '_blank';
+      reopenLink.rel = 'noopener noreferrer';
+      reopenLink.className = 'contact-status-fallback';
+      reopenLink.textContent = 'Open WhatsApp chat again ↗';
+      statusBox.appendChild(reopenLink);
+
+      statusBox.hidden = false;
+    }
+
+    fields.forEach(field => {
+      field.input.addEventListener('blur', () => {
+        if (field.input.value.trim() !== '' || field.input.getAttribute('aria-invalid') === 'true') {
+          setFieldError(field, field.validate(field.input.value));
+        }
+      });
+      field.input.addEventListener('input', () => {
+        if (field.input.getAttribute('aria-invalid') === 'true') {
+          setFieldError(field, field.validate(field.input.value));
+        }
+        clearStatus();
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearStatus();
+
+      let firstInvalid = null;
+      fields.forEach(field => {
+        const err = field.validate(field.input.value);
+        setFieldError(field, err);
+        if (err && !firstInvalid) firstInvalid = field.input;
+      });
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      const nameVal = nameInput.value.trim();
+      const emailVal = emailInput.value.trim();
+      const subjectVal = subjectInput.value.trim();
+      const messageVal = messageInput.value.trim();
+
+      const formattedMessage = [
+        '*📩 NEW PORTFOLIO INQUIRY*',
+        '------------------------',
+        '',
+        'Hello Pranith,',
+        '',
+        `*Name:* ${nameVal}`,
+        `*Email:* ${emailVal}`,
+        `*Subject:* ${subjectVal}`,
+        '',
+        '------------------------',
+        '*Message:*',
+        messageVal,
+        '',
+        '------------------------',
+        "_Sent via Mugala Sai Pranith's Professional Portfolio_"
+      ].join('\n');
+
+      const waUrl = `https://wa.me/${rawPhone}?text=${encodeURIComponent(formattedMessage)}`;
+
+      showWhatsAppNotice(waUrl);
+
+      const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (!opened) {
+        window.location.href = waUrl;
+      }
+    });
+  }
+
+  function setup() {
+    setupCopyButton();
+    setupContactForm();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup);
+  } else {
+    setup();
+  }
+})();
+
 
 
 

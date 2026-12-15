@@ -601,7 +601,7 @@
               <div class="md:col-span-7 space-y-6 max-w-2xl">
                 <div class="text-base sm:text-lg text-muted-foreground leading-relaxed space-y-4">
                   <p>
-                    With over <strong class="text-foreground font-medium">4+ years of Java backend development experience</strong>, I build scalable, secure enterprise applications using <strong class="text-foreground font-medium">Java, Spring Boot, Microservices, and REST APIs</strong>. My work spans event-driven architecture (<strong class="text-foreground font-medium">Apache Kafka, Azure Service Bus</strong>), database optimization (<strong class="text-foreground font-medium">PostgreSQL, AlloyDB, MySQL</strong>), and cloud-backed services.
+                    With <strong class="text-foreground font-medium">4+ years of Java backend development experience</strong>, I build scalable, secure enterprise applications using <strong class="text-foreground font-medium">Java, Spring Boot, Microservices, and REST APIs</strong>. My work spans event-driven architecture (<strong class="text-foreground font-medium">Apache Kafka, Azure Service Bus</strong>), database optimization (<strong class="text-foreground font-medium">PostgreSQL, AlloyDB, MySQL</strong>), and cloud-backed services.
                   </p>
                   <p>
                     I focus on practical problem solving—translating complex business workflows into modular, maintainable backend systems through legacy database migrations, asynchronous integrations, and thorough automated testing.
@@ -632,320 +632,394 @@
         </section>
 
 
-        <!-- Section: My Stack -->
-        <section class="section" id="my-stack" aria-label="Technical Skills Stack">
+        <!-- Section: Technical Skills -->
+        <section class="section" id="my-stack" aria-label="Technical Skills">
           <div class="container">
-            <div class="flex items-center gap-4 mb-10 slide-reveal">
-              <!-- Rotating Flower SVG using global reusable template -->
-              <svg viewBox="0 0 25 29" width="25" height="29" class="animate-spin duration-7000">
-                <use href="#section-flower"></use>
-              </svg>
-              <h2 class="text-xl uppercase leading-none text-foreground">My Stack</h2>
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-10 slide-reveal">
+              <div class="flex items-center gap-4">
+                <svg viewBox="0 0 25 29" width="25" height="29" class="animate-spin duration-7000" aria-hidden="true">
+                  <use href="#section-flower"></use>
+                </svg>
+                <h2 class="text-xl uppercase leading-none text-foreground">Technical Skills</h2>
+              </div>
+              <p class="text-xs sm:text-sm text-muted-foreground font-mono">
+                Core production expertise &amp; active learning areas
+              </p>
             </div>
 
-            <div class="space-y-20">
-              <!-- Stack Category: Backend -->
-              <div class="grid sm:grid-cols-12 gap-6 items-start slide-reveal">
-                <div class="sm:col-span-5">
-                  <p class="slide-up text-5xl font-anton leading-none text-muted-foreground uppercase">backend</p>
+            <div class="skills-grid slide-reveal">
+              <!-- 1. Backend Engineering (Core Expertise) -->
+              <article class="skill-category-card skill-category-card--primary slide-up">
+                <div class="skill-card-head">
+                  <div class="skill-card-title-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      class="skill-cat-icon" aria-hidden="true">
+                      <polyline points="16 18 22 12 16 6"></polyline>
+                      <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    <h3 class="skill-cat-title">Backend Engineering</h3>
+                  </div>
+                  <span class="skill-card-badge skill-card-badge--core">Core Expertise</span>
                 </div>
-                <div class="sm:col-span-7 flex gap-x-11 gap-y-9 flex-wrap">
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="Java" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" />
-                    </div>
-                    <span class="text-2xl capitalize text-foreground">Java</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="Spring Boot" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" />
-                    </div>
-                    <span class="text-2xl capitalize text-foreground">Spring Boot</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="Spring MVC" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" />
-                    </div>
-                    <span class="text-2xl capitalize text-foreground">Spring MVC</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="Spring Data JPA" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" />
-                    </div>
-                    <span class="text-2xl capitalize text-foreground">Spring Data JPA</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="max-h-10 text-primary">
-                        <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                        <path d="M2 17l10 5 10-5"></path>
-                        <path d="M2 12l10 5 10-5"></path>
-                      </svg>
-                    </div>
-                    <span class="text-2xl capitalize text-foreground">Spring AOP</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="max-h-10 text-primary">
-                        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-                        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-                        <path d="M10 6.5h4"></path>
-                        <path d="M10 17.5h4"></path>
-                        <path d="M6.5 10v4"></path>
-                        <path d="M17.5 10v4"></path>
-                      </svg>
-                    </div>
-                    <span class="text-2xl capitalize text-foreground">Microservices</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="max-h-10 text-primary">
-                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                      </svg>
-                    </div>
-                    <span class="text-2xl capitalize text-foreground">REST APIs</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="Kafka" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg" />
-                    </div>
-                    <span class="text-2xl capitalize text-foreground">Apache Kafka</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="Azure" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" />
-                    </div>
-                    <span class="text-2xl capitalize text-foreground">Azure Service Bus</span>
-                  </div>
-                </div>
-              </div>
+                <ul class="skill-chip-list">
+                  <li class="skill-chip">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="" width="16" height="16" loading="lazy" aria-hidden="true" />
+                    <span>Java 8/17/21</span>
+                  </li>
+                  <li class="skill-chip">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="" width="16" height="16" loading="lazy" aria-hidden="true" />
+                    <span>Spring Boot</span>
+                  </li>
+                  <li class="skill-chip">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="" width="16" height="16" loading="lazy" aria-hidden="true" />
+                    <span>Spring MVC</span>
+                  </li>
+                  <li class="skill-chip">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+                      <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                      <path d="M2 17l10 5 10-5"></path>
+                      <path d="M2 12l10 5 10-5"></path>
+                    </svg>
+                    <span>JPA / Hibernate</span>
+                  </li>
+                  <li class="skill-chip">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                    <span>REST APIs</span>
+                  </li>
+                </ul>
+              </article>
 
-              <!-- Stack Category: Databases -->
-              <div class="grid sm:grid-cols-12 gap-6 items-start slide-reveal">
-                <div class="sm:col-span-5">
-                  <p class="slide-up text-5xl font-anton leading-none text-muted-foreground uppercase">databases</p>
-                </div>
-                <div class="sm:col-span-7 flex gap-x-11 gap-y-9 flex-wrap">
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="PostgreSQL" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" />
-                    </div>
-                    <span class="text-2xl capitalize text-foreground">PostgreSQL</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="MySQL" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" /></div>
-                    <span class="text-2xl capitalize text-foreground">MySQL Server</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="AlloyDB" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://raw.githubusercontent.com/devicons/devicon/master/icons/googlecloud/googlecloud-original.svg" />
-                    </div>
-                    <span class="text-2xl capitalize text-foreground">AlloyDB</span>
+              <!-- 2. Distributed Systems -->
+              <article class="skill-category-card slide-up">
+                <div class="skill-card-head">
+                  <div class="skill-card-title-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      class="skill-cat-icon" aria-hidden="true">
+                      <circle cx="12" cy="5" r="2"></circle>
+                      <circle cx="5" cy="19" r="2"></circle>
+                      <circle cx="19" cy="19" r="2"></circle>
+                      <path d="M12 7v4"></path>
+                      <path d="M6.7 17.5 11 12"></path>
+                      <path d="M17.3 17.5 13 12"></path>
+                    </svg>
+                    <h3 class="skill-cat-title">Distributed Systems</h3>
                   </div>
                 </div>
-              </div>
+                <ul class="skill-chip-list">
+                  <li class="skill-chip">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+                      <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                      <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                      <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                      <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    </svg>
+                    <span>Microservices</span>
+                  </li>
+                  <li class="skill-chip">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg" alt="" width="16" height="16" loading="lazy" class="skill-icon-invert" aria-hidden="true" />
+                    <span>Apache Kafka</span>
+                  </li>
+                  <li class="skill-chip">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="" width="16" height="16" loading="lazy" aria-hidden="true" />
+                    <span>Azure Service Bus</span>
+                  </li>
+                  <li class="skill-chip">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                    <span>Event-Driven Architecture</span>
+                  </li>
+                </ul>
+              </article>
 
-              <!-- Stack Category: Tools -->
-              <div class="grid sm:grid-cols-12 gap-6 items-start slide-reveal">
-                <div class="sm:col-span-5">
-                  <p class="slide-up text-5xl font-anton leading-none text-muted-foreground uppercase">Tools</p>
-                </div>
-                <div class="sm:col-span-7 flex gap-x-11 gap-y-9 flex-wrap">
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="IntelliJ IDEA" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/intellij/intellij-original.svg" /></div>
-                    <span class="text-2xl capitalize text-foreground">IntelliJ IDEA</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="STS" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" /></div>
-                    <span class="text-2xl capitalize text-foreground">Spring Tool Suite (STS)</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="Eclipse" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/eclipse/eclipse-original.svg" /></div>
-                    <span class="text-2xl capitalize text-foreground">Eclipse</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="VS Code" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" /></div>
-                    <span class="text-2xl capitalize text-foreground">VS Code</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="GitHub Desktop" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" /></div>
-                    <span class="text-2xl capitalize text-foreground">GitHub Desktop</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="Postman" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" /></div>
-                    <span class="text-2xl capitalize text-foreground">Postman</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="Swagger" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/swagger/swagger-original.svg" /></div>
-                    <span class="text-2xl capitalize text-foreground">Swagger/OpenAPI</span>
+              <!-- 3. Databases -->
+              <article class="skill-category-card slide-up">
+                <div class="skill-card-head">
+                  <div class="skill-card-title-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      class="skill-cat-icon" aria-hidden="true">
+                      <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                      <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                      <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+                    </svg>
+                    <h3 class="skill-cat-title">Databases</h3>
                   </div>
                 </div>
-              </div>
+                <ul class="skill-chip-list">
+                  <li class="skill-chip">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="" width="16" height="16" loading="lazy" aria-hidden="true" />
+                    <span>PostgreSQL</span>
+                  </li>
+                  <li class="skill-chip">
+                    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/googlecloud/googlecloud-original.svg" alt="" width="16" height="16" loading="lazy" aria-hidden="true" />
+                    <span>AlloyDB</span>
+                  </li>
+                  <li class="skill-chip">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+                      <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+                      <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
+                    </svg>
+                    <span>SQL Server</span>
+                  </li>
+                  <li class="skill-chip">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" width="16" height="16" loading="lazy" aria-hidden="true" />
+                    <span>MySQL</span>
+                  </li>
+                  <li class="skill-chip">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="6" rx="1"></rect>
+                      <rect x="3" y="14" width="18" height="6" rx="1"></rect>
+                    </svg>
+                    <span>DB2</span>
+                  </li>
+                </ul>
+              </article>
 
-              <!-- Stack Category: Testing Frameworks -->
-              <div class="grid sm:grid-cols-12 gap-6 items-start slide-reveal">
-                <div class="sm:col-span-5">
-                  <p class="slide-up text-5xl font-anton leading-none text-muted-foreground uppercase">Testing
-                    Frameworks</p>
-                </div>
-                <div class="sm:col-span-7 flex gap-x-11 gap-y-9 flex-wrap">
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="JUnit" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" /></div>
-                    <span class="text-2xl capitalize text-foreground">JUnit</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="max-h-10 text-primary">
-                        <path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1"></path>
-                        <rect x="6" y="2" width="16" height="12" rx="2"></rect>
-                      </svg>
-                    </div>
-                    <span class="text-2xl capitalize text-foreground">Mockito</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="max-h-10 text-primary">
-                        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
-                        <path d="m9 12 2 2 4-4"></path>
-                      </svg>
-                    </div>
-                    <span class="text-2xl capitalize text-foreground">Integration Testing</span>
+              <!-- 4. Cloud & DevOps -->
+              <article class="skill-category-card slide-up">
+                <div class="skill-card-head">
+                  <div class="skill-card-title-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      class="skill-cat-icon" aria-hidden="true">
+                      <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                    </svg>
+                    <h3 class="skill-cat-title">Cloud &amp; DevOps</h3>
                   </div>
                 </div>
-              </div>
+                <ul class="skill-chip-list">
+                  <li class="skill-chip">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="" width="16" height="16" loading="lazy" aria-hidden="true" />
+                    <span>Azure</span>
+                  </li>
+                  <li class="skill-chip">
+                    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/googlecloud/googlecloud-original.svg" alt="" width="16" height="16" loading="lazy" aria-hidden="true" />
+                    <span>GCP</span>
+                  </li>
+                  <li class="skill-chip">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="" width="16" height="16" loading="lazy" aria-hidden="true" />
+                    <span>Docker</span>
+                  </li>
+                  <li class="skill-chip">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg" alt="" width="16" height="16" loading="lazy" aria-hidden="true" />
+                    <span>Jenkins</span>
+                  </li>
+                  <li class="skill-chip">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+                      <circle cx="12" cy="12" r="3"></circle>
+                      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <span>CI/CD</span>
+                  </li>
+                </ul>
+              </article>
 
-              <!-- Stack Category: Build Tools -->
-              <div class="grid sm:grid-cols-12 gap-6 items-start slide-reveal">
-                <div class="sm:col-span-5">
-                  <p class="slide-up text-5xl font-anton leading-none text-muted-foreground uppercase">Build Tools</p>
-                </div>
-                <div class="sm:col-span-7 flex gap-x-11 gap-y-9 flex-wrap">
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="Maven" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maven/maven-original.svg" /></div>
-                    <span class="text-2xl capitalize text-foreground">Maven</span>
+              <!-- 5. Security & Testing -->
+              <article class="skill-category-card slide-up">
+                <div class="skill-card-head">
+                  <div class="skill-card-title-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      class="skill-cat-icon" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    <h3 class="skill-cat-title">Security &amp; Testing</h3>
                   </div>
                 </div>
-              </div>
+                <ul class="skill-chip-list">
+                  <li class="skill-chip">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="" width="16" height="16" loading="lazy" aria-hidden="true" />
+                    <span>Spring Security</span>
+                  </li>
+                  <li class="skill-chip">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span>JWT</span>
+                  </li>
+                  <li class="skill-chip">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="" width="16" height="16" loading="lazy" aria-hidden="true" />
+                    <span>JUnit</span>
+                  </li>
+                  <li class="skill-chip">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <span>Mockito</span>
+                  </li>
+                  <li class="skill-chip">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                      <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                    <span>SonarQube</span>
+                  </li>
+                  <li class="skill-chip">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+                      <path d="M3 3v18h18"></path>
+                      <path d="m19 9-5 5-4-4-3 3"></path>
+                    </svg>
+                    <span>JaCoCo</span>
+                  </li>
+                </ul>
+              </article>
 
-              <!-- Stack Category: Version Control & SCM -->
-              <div class="grid sm:grid-cols-12 gap-6 items-start slide-reveal">
-                <div class="sm:col-span-5">
-                  <p class="slide-up text-5xl font-anton leading-none text-muted-foreground uppercase">Version Control &
-                    SCM</p>
-                </div>
-                <div class="sm:col-span-7 flex gap-x-11 gap-y-9 flex-wrap">
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="Git" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" /></div>
-                    <span class="text-2xl capitalize text-foreground">Git</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="GitHub" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" /></div>
-                    <span class="text-2xl capitalize text-foreground">GitHub</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="Bitbucket" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bitbucket/bitbucket-original.svg" />
-                    </div>
-                    <span class="text-2xl capitalize text-foreground">Bitbucket</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="Azure Repos" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" /></div>
-                    <span class="text-2xl capitalize text-foreground">Azure Repos</span>
+              <!-- 6. Engineering Practices -->
+              <article class="skill-category-card slide-up">
+                <div class="skill-card-head">
+                  <div class="skill-card-title-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      class="skill-cat-icon" aria-hidden="true">
+                      <path d="M12 2 2 7l10 5 10-5-10-5z"></path>
+                      <path d="m2 17 10 5 10-5"></path>
+                      <path d="m2 12 10 5 10-5"></path>
+                    </svg>
+                    <h3 class="skill-cat-title">Engineering Practices</h3>
                   </div>
                 </div>
-              </div>
+                <ul class="skill-chip-list">
+                  <li class="skill-chip">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+                      <rect x="3" y="3" width="7" height="7"></rect>
+                      <rect x="14" y="3" width="7" height="7"></rect>
+                      <rect x="14" y="14" width="7" height="7"></rect>
+                      <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Design Patterns</span>
+                  </li>
+                  <li class="skill-chip">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>SOLID</span>
+                  </li>
+                  <li class="skill-chip">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+                      <circle cx="18" cy="5" r="3"></circle>
+                      <circle cx="6" cy="12" r="3"></circle>
+                      <circle cx="18" cy="19" r="3"></circle>
+                      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                    <span>System Design</span>
+                  </li>
+                  <li class="skill-chip">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+                      <path d="M12 20V10"></path>
+                      <path d="M18 20V4"></path>
+                      <path d="M6 20v-4"></path>
+                    </svg>
+                    <span>Database Optimization</span>
+                  </li>
+                </ul>
+              </article>
 
-              <!-- Stack Category: Frontend -->
-              <div class="grid sm:grid-cols-12 gap-6 items-start slide-reveal">
-                <div class="sm:col-span-5">
-                  <p class="slide-up text-5xl font-anton leading-none text-muted-foreground uppercase">frontend</p>
-                </div>
-                <div class="sm:col-span-7 flex gap-x-11 gap-y-9 flex-wrap">
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="HTML5" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" /></div>
-                    <span class="text-2xl capitalize text-foreground">HTML5</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="CSS3" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" /></div>
-                    <span class="text-2xl capitalize text-foreground">CSS3</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="Bootstrap" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" />
-                    </div>
-                    <span class="text-2xl capitalize text-foreground">Bootstrap</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="JavaScript" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" />
-                    </div>
-                    <span class="text-2xl capitalize text-foreground">JavaScript</span>
-                  </div>
-                  <div class="slide-up flex gap-3.5 items-center leading-none">
-                    <div class="min-w-9"><img alt="React" loading="lazy" width="40" height="40"
-                        class="max-h-10 object-contain"
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" /></div>
-                    <span class="text-2xl capitalize text-foreground">React</span>
+              <!-- 7. Development Tools -->
+              <article class="skill-category-card slide-up">
+                <div class="skill-card-head">
+                  <div class="skill-card-title-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      class="skill-cat-icon" aria-hidden="true">
+                      <polyline points="4 17 10 11 4 5"></polyline>
+                      <line x1="12" y1="19" x2="20" y2="19"></line>
+                    </svg>
+                    <h3 class="skill-cat-title">Development Tools</h3>
                   </div>
                 </div>
-              </div>
-            </div> <!-- Close space-y-20 of my-stack -->
-          </div> <!-- Close container of my-stack -->
-        </section> <!-- Close my-stack section -->
+                <ul class="skill-chip-list">
+                  <li class="skill-chip">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="" width="16" height="16" loading="lazy" aria-hidden="true" />
+                    <span>Git</span>
+                  </li>
+                  <li class="skill-chip">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maven/maven-original.svg" alt="" width="16" height="16" loading="lazy" aria-hidden="true" />
+                    <span>Maven</span>
+                  </li>
+                  <li class="skill-chip">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/intellij/intellij-original.svg" alt="" width="16" height="16" loading="lazy" aria-hidden="true" />
+                    <span>IntelliJ IDEA</span>
+                  </li>
+                  <li class="skill-chip">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="" width="16" height="16" loading="lazy" aria-hidden="true" />
+                    <span>Postman</span>
+                  </li>
+                  <li class="skill-chip">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/swagger/swagger-original.svg" alt="" width="16" height="16" loading="lazy" aria-hidden="true" />
+                    <span>Swagger</span>
+                  </li>
+                </ul>
+              </article>
+
+              <!-- 8. Currently Learning (Distinct from Production Expertise) -->
+              <article class="skill-category-card skill-category-card--learning slide-up">
+                <div class="skill-card-head">
+                  <div class="skill-card-title-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      class="skill-cat-icon" aria-hidden="true">
+                      <path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v3a3 3 0 0 0 3 3h1v4h8v-4h1a3 3 0 0 0 3-3v-3a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4Z"></path>
+                    </svg>
+                    <h3 class="skill-cat-title">Currently Learning</h3>
+                  </div>
+                  <span class="skill-card-badge skill-card-badge--learning">Exploring</span>
+                </div>
+                <ul class="skill-chip-list">
+                  <li class="skill-chip skill-chip--learning">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" width="16" height="16" loading="lazy" aria-hidden="true" />
+                    <span>Python</span>
+                  </li>
+                  <li class="skill-chip skill-chip--learning">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                    <span>FastAPI</span>
+                  </li>
+                  <li class="skill-chip skill-chip--learning">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+                      <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+                    </svg>
+                    <span>Generative AI</span>
+                  </li>
+                  <li class="skill-chip skill-chip--learning">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <span>RAG</span>
+                  </li>
+                  <li class="skill-chip skill-chip--learning">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+                      <path d="M12 22v-5"></path>
+                      <path d="M9 8V2"></path>
+                      <path d="M15 8V2"></path>
+                      <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path>
+                    </svg>
+                    <span>MCP</span>
+                  </li>
+                  <li class="skill-chip skill-chip--learning">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+                      <rect x="3" y="8" width="18" height="10" rx="2"></rect>
+                      <path d="M12 2v6"></path>
+                      <circle cx="9" cy="13" r="1"></circle>
+                      <circle cx="15" cy="13" r="1"></circle>
+                    </svg>
+                    <span>Agentic AI</span>
+                  </li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
 
         <!-- Section: My Experience -->
         <section class="py-section section" id="my-experience" aria-label="Professional Experience">

@@ -543,6 +543,7 @@
     function openPanel() {
       isOpen = true;
       root.classList.add('is-open');
+      document.documentElement.classList.add('ask-open');
       panel.removeAttribute('inert');
       panel.setAttribute('aria-hidden', 'false');
       launcher.setAttribute('aria-expanded', 'true');
@@ -559,6 +560,7 @@
     function closePanel() {
       isOpen = false;
       root.classList.remove('is-open');
+      document.documentElement.classList.remove('ask-open');
       panel.setAttribute('aria-hidden', 'true');
       panel.setAttribute('inert', '');
       launcher.setAttribute('aria-expanded', 'false');

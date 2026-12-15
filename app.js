@@ -10,16 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
   /* ==========================================================
-   * 1. DESKTOP GRAIN OVERLAY (NO MOBILE SVG NOISE OVERHEAD)
-   * Hero content renders at t=0 for optimal FCP / LCP.
+   * 1. POINTER CAPABILITY DETECTION
+   * Hero content renders immediately at t=0 for optimal FCP/LCP.
    * ========================================================== */
   const isTouchCursor = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
-  if (!isTouchCursor && !prefersReducedMotion) {
-    const grainEl = document.createElement('div');
-    grainEl.id = 'grain-overlay';
-    grainEl.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(grainEl);
-  }
 
   /* ==========================================================
    * 2. SMOOTH LENIS INITIALIZATIONS (DESKTOP ONLY, LAZY / IDLE)
@@ -491,9 +485,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let isMobileViewport = width < 768;
 
     function getStarCount() {
-      if (width < 768) return 30;
-      if (width >= 1600) return 140;
-      return 100;
+      if (width < 768) return 18;
+      if (width >= 1600) return 85;
+      return 60;
     }
 
     function sizeCanvas() {
@@ -504,19 +498,6 @@ document.addEventListener('DOMContentLoaded', () => {
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    // Pre-render one offscreen radial glow sprite (zero per-frame gradient allocations)
-    const glowSprite = document.createElement('canvas');
-    glowSprite.width = 64;
-    glowSprite.height = 64;
-    const gCtx = glowSprite.getContext('2d');
-    if (gCtx) {
-      const grad = gCtx.createRadialGradient(32, 32, 8, 32, 32, 32);
-      grad.addColorStop(0, 'rgba(255, 255, 255, 0.2)');
-      grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      gCtx.fillStyle = grad;
-      gCtx.fillRect(0, 0, 64, 64);
     }
 
     sizeCanvas();
@@ -597,13 +578,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (this.twinkle) {
           this.angle += this.twinkleSpeed;
-          this.alpha = this.baseAlpha + Math.sin(this.angle) * 0.08;
+          this.alpha = this.baseAlpha + Math.sin(this.angle) * 0.06;
 
-          const minAlpha = this.size >= 1.5 ? 0.22 : 0.08;
+          const minAlpha = 0.06;
           if (this.alpha < minAlpha) this.alpha = minAlpha;
-          if (this.alpha > 0.55) this.alpha = 0.55;
+          if (this.alpha > 0.38) this.alpha = 0.38;
         } else {
-          this.alpha = this.baseAlpha;
+          this.alpha = Math.min(this.baseAlpha, 0.28);
         }
 
         if (this.y > height + 10 || this.x < -10 || this.x > width + 10) {
@@ -616,20 +597,6 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
-
-        if (!isMobileViewport && this.glow && gCtx) {
-          const glowRadius = this.size * 2.1;
-          ctx.save();
-          ctx.globalAlpha = this.alpha;
-          ctx.drawImage(
-            glowSprite,
-            this.x - glowRadius,
-            this.y - glowRadius,
-            glowRadius * 2,
-            glowRadius * 2
-          );
-          ctx.restore();
-        }
       }
     }
 
@@ -905,75 +872,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }());
 
   /* ==========================================================
-   * 13. CURSOR TRAIL PARTICLES (desktop hover only)
-   * Created dynamically on desktop; stops rAF loop when idle.
-   * ========================================================== */
-  (function initCursorTrail() {
-    const isTouch      = window.matchMedia('(hover: none), (pointer: coarse)').matches;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isTouch || reducedMotion || typeof gsap === 'undefined') return;
-
-    const trails = [1, 2, 3].map((idx) => {
-      const el = document.createElement('div');
-      el.className = 'cursor-trail';
-      el.id = `cursor-trail-${idx}`;
-      el.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(el);
-      return el;
-    });
-
-    if (!trails.length) return;
-
-    const history  = [];
-    const DELAYS   = [4, 8, 12]; // history indices each trail tracks
-    let   visible  = false;
-    let   idleTimer;
-    let   rafId    = null;
-
-    function tick() {
-      rafId = null;
-      trails.forEach((trail, i) => {
-        const pos = history[DELAYS[i]];
-        if (!pos) return;
-        const alpha = visible ? (1 - i * 0.3) * 0.55 : 0;
-        const scale = 1 - i * 0.22;
-        gsap.set(trail, {
-          x:        pos.x,
-          y:        pos.y,
-          xPercent: -50,
-          yPercent: -50,
-          opacity:  alpha,
-          scale,
-        });
-      });
-
-      if (visible && !document.hidden) {
-        rafId = requestAnimationFrame(tick);
-      }
-    }
-
-    function ensureRunning() {
-      if (!rafId && !document.hidden) {
-        rafId = requestAnimationFrame(tick);
-      }
-    }
-
-    window.addEventListener('mousemove', (e) => {
-      history.unshift({ x: e.clientX, y: e.clientY });
-      if (history.length > 16) history.pop();
-
-      visible = true;
-      ensureRunning();
-      clearTimeout(idleTimer);
-      idleTimer = setTimeout(() => {
-        visible = false;
-        ensureRunning(); // run one fade-out frame, then stop loop
-      }, 150);
-    }, { passive: true });
-  }());
-
-  /* ==========================================================
-   * 14. SCROLL-TO-TOP BUTTON
+   * 13. SCROLL-TO-TOP BUTTON
    * Appears once user scrolls >400px. Uses Lenis scrollTo so
    * the animation is eased and matches the site's scroll style.
    * ========================================================== */
@@ -1009,9 +908,9 @@ document.addEventListener('DOMContentLoaded', () => {
       'banner':            '#banner',
       'about-me':          '#about-me',
       'my-experience':     '#my-experience',
+      'selected-projects': '#selected-projects',
       'certifications':    '#certifications',
       'education':         '#education',
-      'selected-projects': '#selected-projects',
     };
 
     function setActive(sectionId) {

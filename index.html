@@ -153,7 +153,7 @@
         <path d="M19.07 4.93l-1.41 1.41"></path>
       </svg>
     </button>
-    <button type="button" class="group size-12 absolute top-5 right-5 md:right-10 z-[2]" id="menu-toggle"
+    <button type="button" class="group size-12 absolute top-5 right-5 md:right-10 z-[2] rounded-full transition-colors duration-300" id="menu-toggle"
       aria-label="Toggle Menu" aria-expanded="false" aria-controls="menu-drawer">
       <span
         class="inline-block w-3/5 h-0.5 bg-foreground rounded-full absolute left-1/2 -translate-x-1/2 top-1/2 duration-300 -translate-y-[5px] line-top" aria-hidden="true"></span>
@@ -167,13 +167,13 @@
     class="overlay fixed inset-0 z-[2] bg-black/70 transition-all duration-150 opacity-0 invisible pointer-events-none"
     id="menu-overlay-bg" aria-hidden="true"></div>
   <nav
-    class="fixed top-0 right-0 h-[100dvh] w-[500px] max-w-[calc(100vw-2.5rem)] transform translate-x-full transition-transform duration-700 z-[3] overflow-y-auto overflow-x-hidden gap-y-10 sm:gap-y-14 flex flex-col lg:justify-center py-10"
+    class="fixed top-0 right-0 h-[100dvh] w-[500px] max-w-[calc(100vw-2.5rem)] transform translate-x-full transition-transform duration-500 z-[3] overflow-y-auto overflow-x-hidden gap-y-10 sm:gap-y-14 flex flex-col lg:justify-center py-10"
     id="menu-drawer" aria-label="Primary Navigation" aria-hidden="true" inert data-lenis-prevent>
     <div
-      class="fixed inset-0 scale-150 translate-x-1/2 rounded-[50%] bg-background-light duration-700 delay-150 z-[-1]">
+      class="fixed inset-0 scale-150 translate-x-1/2 rounded-[50%] bg-background-light duration-500 delay-150 z-[-1]">
     </div>
 
-    <div class="grow flex md:items-center w-full max-w-[300px] mx-8 sm:mx-auto">
+    <div class="grow flex md:items-center w-full max-w-[300px] px-6 sm:px-6 mx-auto">
       <div class="flex gap-10 lg:justify-between max-lg:flex-col w-full">
         <!-- Social Links -->
         <div class="max-lg:order-2">
@@ -193,10 +193,10 @@
               <button type="button" class="group text-xl flex items-center gap-3 text-foreground font-medium menu-btn"
                 data-target="#banner">
                 <span
-                  class="size-3.5 rounded-full flex items-center justify-center bg-yellow-500 text-black transform scale-100 group-hover:scale-[200%] transition-all" aria-hidden="true">
+                  class="size-3.5 rounded-full flex items-center justify-center bg-yellow-500 text-black transform scale-100 group-hover:scale-[200%] transition-transform" aria-hidden="true">
                   <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="scale-0 group-hover:scale-100 transition-all" aria-hidden="true">
+                    class="scale-0 group-hover:scale-100 transition-transform" aria-hidden="true">
                     <path d="M13 5H19V11"></path>
                     <path d="M19 5L5 19"></path>
                   </svg>
@@ -208,10 +208,10 @@
               <button type="button" class="group text-xl flex items-center gap-3 text-foreground font-medium menu-btn"
                 data-target="#about-me">
                 <span
-                  class="size-3.5 rounded-full flex items-center justify-center bg-blue-500 text-white transform scale-100 group-hover:scale-[200%] transition-all" aria-hidden="true">
+                  class="size-3.5 rounded-full flex items-center justify-center bg-blue-500 text-white transform scale-100 group-hover:scale-[200%] transition-transform" aria-hidden="true">
                   <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="scale-0 group-hover:scale-100 transition-all" aria-hidden="true">
+                    class="scale-0 group-hover:scale-100 transition-transform" aria-hidden="true">
                     <path d="M13 5H19V11"></path>
                     <path d="M19 5L5 19"></path>
                   </svg>
@@ -223,10 +223,10 @@
               <button type="button" class="group text-xl flex items-center gap-3 text-foreground font-medium menu-btn"
                 data-target="#my-experience">
                 <span
-                  class="size-3.5 rounded-full flex items-center justify-center bg-teal-500 text-black transform scale-100 group-hover:scale-[200%] transition-all" aria-hidden="true">
+                  class="size-3.5 rounded-full flex items-center justify-center bg-teal-500 text-black transform scale-100 group-hover:scale-[200%] transition-transform" aria-hidden="true">
                   <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="scale-0 group-hover:scale-100 transition-all" aria-hidden="true">
+                    class="scale-0 group-hover:scale-100 transition-transform" aria-hidden="true">
                     <path d="M13 5H19V11"></path>
                     <path d="M19 5L5 19"></path>
                   </svg>
@@ -236,12 +236,27 @@
             </li>
             <li>
               <button type="button" class="group text-xl flex items-center gap-3 text-foreground font-medium menu-btn"
-                data-target="#certifications">
+                data-target="#selected-projects">
                 <span
-                  class="size-3.5 rounded-full flex items-center justify-center bg-purple-500 text-white transform scale-100 group-hover:scale-[200%] transition-all" aria-hidden="true">
+                  class="size-3.5 rounded-full flex items-center justify-center bg-indigo-500 text-white transform scale-100 group-hover:scale-[200%] transition-transform" aria-hidden="true">
                   <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="scale-0 group-hover:scale-100 transition-all" aria-hidden="true">
+                    class="scale-0 group-hover:scale-100 transition-transform" aria-hidden="true">
+                    <path d="M13 5H19V11"></path>
+                    <path d="M19 5L5 19"></path>
+                  </svg>
+                </span>
+                Projects
+              </button>
+            </li>
+            <li>
+              <button type="button" class="group text-xl flex items-center gap-3 text-foreground font-medium menu-btn"
+                data-target="#certifications">
+                <span
+                  class="size-3.5 rounded-full flex items-center justify-center bg-purple-500 text-white transform scale-100 group-hover:scale-[200%] transition-transform" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="scale-0 group-hover:scale-100 transition-transform" aria-hidden="true">
                     <path d="M13 5H19V11"></path>
                     <path d="M19 5L5 19"></path>
                   </svg>
@@ -253,10 +268,10 @@
               <button type="button" class="group text-xl flex items-center gap-3 text-foreground font-medium menu-btn"
                 data-target="#education">
                 <span
-                  class="size-3.5 rounded-full flex items-center justify-center bg-orange-500 text-white transform scale-100 group-hover:scale-[200%] transition-all" aria-hidden="true">
+                  class="size-3.5 rounded-full flex items-center justify-center bg-orange-500 text-white transform scale-100 group-hover:scale-[200%] transition-transform" aria-hidden="true">
                   <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="scale-0 group-hover:scale-100 transition-all" aria-hidden="true">
+                    class="scale-0 group-hover:scale-100 transition-transform" aria-hidden="true">
                     <path d="M13 5H19V11"></path>
                     <path d="M19 5L5 19"></path>
                   </svg>
@@ -264,27 +279,12 @@
                 Education
               </button>
             </li>
-            <li>
-              <button type="button" class="group text-xl flex items-center gap-3 text-foreground font-medium menu-btn"
-                data-target="#selected-projects">
-                <span
-                  class="size-3.5 rounded-full flex items-center justify-center bg-indigo-500 text-white transform scale-100 group-hover:scale-[200%] transition-all" aria-hidden="true">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="scale-0 group-hover:scale-100 transition-all" aria-hidden="true">
-                    <path d="M13 5H19V11"></path>
-                    <path d="M19 5L5 19"></path>
-                  </svg>
-                </span>
-                Projects
-              </button>
-            </li>
           </ul>
         </div>
       </div>
     </div>
 
-    <div class="w-full max-w-[300px] mx-8 sm:mx-auto">
+    <div class="w-full max-w-[300px] px-6 sm:px-6 mx-auto">
       <p class="text-muted-foreground mb-4 text-xs uppercase tracking-widest font-medium">GET IN TOUCH</p>
       <a href="mailto:saipranithsunny@gmail.com"
         class="text-foreground hover:underline hover:text-primary">saipranithsunny@gmail.com</a>
@@ -373,15 +373,6 @@
 
         <!-- Section: Banner / Home -->
         <section class="relative overflow-hidden section min-h-[max(560px,calc(100svh-64px))] flex items-center py-12 md:py-16" id="banner" aria-label="Introduction Banner">
-          <!-- SVG background arrows -->
-          <svg id="banner-arrow-svg" width="376" height="111" viewBox="0 0 376 111" fill="none"
-            xmlns="http://www.w3.org/2000/svg" class="absolute bottom-20 left-1/2 -translate-x-1/2 z-0" aria-hidden="true">
-            <path class="svg-arrow svg-arrow-1" d="M1 1V39.9286L188 110V70.6822L1 1Z" stroke="#3D3D3D"
-              stroke-width="1.5"></path>
-            <path class="svg-arrow svg-arrow-2" d="M375 1V39.9286L188 110V70.6822L375 1Z" stroke="#3D3D3D"
-              stroke-width="1.5"></path>
-          </svg>
-
           <div class="container relative z-[1] w-full flex flex-col justify-center max-md:pt-8">
             <div class="w-full max-w-[640px]">
               <!-- Sonar pulse open-to-work badge -->
@@ -549,7 +540,7 @@
         <section class="pt-16 md:pt-24 pb-section section" id="about-me" aria-label="About Mugala Sai Pranith">
           <div class="container">
             <div class="flex items-center gap-4 mb-10 slide-reveal">
-              <svg viewBox="0 0 25 29" width="25" height="29" class="animate-spin duration-7000" aria-hidden="true">
+              <svg viewBox="0 0 25 29" width="22" height="25" aria-hidden="true">
                 <use href="#section-flower"></use>
               </svg>
               <h2 class="text-xl uppercase leading-none text-foreground">About Me</h2>
@@ -569,7 +560,7 @@
                   Java Backend Engineer &middot; 4+ Years
                 </p>
 
-                <ul class="space-y-3.5 border-l border-primary/30 pl-4 mt-6" aria-label="Engineering Focus Areas">
+                <ul class="space-y-3 border-l border-primary/30 pl-4 mt-6" aria-label="Engineering Focus Areas">
                   <li class="flex items-center gap-3">
                     <span class="size-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
                     <span class="text-sm uppercase tracking-wider font-mono text-foreground/90">Microservices &amp; REST APIs</span>
@@ -589,34 +580,15 @@
                 </ul>
               </div>
 
-              <!-- Right Column: Concise Summary & Learning Areas -->
+              <!-- Right Column: Concise Engineering Summary -->
               <div class="md:col-span-7 space-y-6 max-w-2xl">
                 <div class="text-base sm:text-lg text-muted-foreground leading-relaxed space-y-4">
                   <p>
                     With <strong class="text-foreground font-medium">4+ years of Java backend development experience</strong>, I build scalable, secure enterprise applications using <strong class="text-foreground font-medium">Java, Spring Boot, Microservices, and REST APIs</strong>. My work spans event-driven architecture (<strong class="text-foreground font-medium">Apache Kafka, Azure Service Bus</strong>), database optimization (<strong class="text-foreground font-medium">PostgreSQL, AlloyDB, MySQL</strong>), and cloud-backed services.
                   </p>
                   <p>
-                    I focus on practical problem solving—translating complex business workflows into modular, maintainable backend systems through legacy database migrations, asynchronous integrations, and thorough automated testing.
+                    I focus on practical engineering outcomes—translating complex enterprise workflows into modular, maintainable services through legacy database migrations, asynchronous integrations, and automated testing. Alongside core backend architecture, I am actively learning <strong class="text-foreground font-medium">Python, Generative AI, RAG, and Agentic AI</strong>.
                   </p>
-                </div>
-
-                <!-- Growing AI & Python Learning Areas -->
-                <div class="about-learning-box">
-                  <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
-                    <span class="text-xs font-mono uppercase tracking-widest text-primary font-medium">
-                      Currently Exploring &amp; Learning
-                    </span>
-                    <span class="text-xs text-muted-foreground">Continuous Growth</span>
-                  </div>
-                  <p class="text-sm text-muted-foreground leading-relaxed mb-3.5">
-                    Expanding my backend foundation into AI-driven engineering and intelligent workflows:
-                  </p>
-                  <ul class="flex flex-wrap gap-2" aria-label="Areas of Active Learning">
-                    <li class="about-learning-pill">Python</li>
-                    <li class="about-learning-pill">Generative AI</li>
-                    <li class="about-learning-pill">RAG</li>
-                    <li class="about-learning-pill">Agentic AI</li>
-                  </ul>
                 </div>
               </div>
             </div>
@@ -625,11 +597,11 @@
 
 
         <!-- Section: Technical Skills -->
-        <section class="section" id="my-stack" aria-label="Technical Skills">
+        <section class="pb-section section" id="my-stack" aria-label="Technical Skills">
           <div class="container">
             <div class="flex flex-wrap items-center justify-between gap-4 mb-10 slide-reveal">
               <div class="flex items-center gap-4">
-                <svg viewBox="0 0 25 29" width="25" height="29" class="animate-spin duration-7000" aria-hidden="true">
+                <svg viewBox="0 0 25 29" width="22" height="25" aria-hidden="true">
                   <use href="#section-flower"></use>
                 </svg>
                 <h2 class="text-xl uppercase leading-none text-foreground">Technical Skills</h2>
@@ -1014,11 +986,11 @@
         </section>
 
         <!-- Section: My Experience -->
-        <section class="py-section section" id="my-experience" aria-label="Professional Experience">
+        <section class="pb-section section" id="my-experience" aria-label="Professional Experience">
           <div class="container">
-            <div class="flex flex-wrap items-center justify-between gap-4 mb-12 slide-reveal">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-10 slide-reveal">
               <div class="flex items-center gap-4">
-                <svg viewBox="0 0 25 29" width="25" height="29" class="animate-spin duration-7000" aria-hidden="true">
+                <svg viewBox="0 0 25 29" width="22" height="25" aria-hidden="true">
                   <use href="#section-flower"></use>
                 </svg>
                 <h2 class="text-xl uppercase leading-none text-foreground">Professional Experience</h2>
@@ -1250,213 +1222,12 @@
           </div>
         </section>
 
-              <!-- Section: Certifications -->
-              <section class="pb-section section" id="certifications" aria-label="Certifications">
-                <div class="container">
-                  <div class="flex flex-wrap items-center justify-between gap-4 mb-10 slide-reveal">
-                    <div class="flex items-center gap-4">
-                      <svg viewBox="0 0 25 29" width="25" height="29" class="animate-spin duration-7000" aria-hidden="true">
-                        <use href="#section-flower"></use>
-                      </svg>
-                      <h2 class="text-xl uppercase leading-none text-foreground">Certifications</h2>
-                    </div>
-                    <p class="text-xs sm:text-sm text-muted-foreground font-mono">
-                      Verified credentials &amp; practitioner programs
-                    </p>
-                  </div>
-
-                  <div class="cert-grid slide-reveal">
-                    <!-- Cert 1: Google Cloud Certified — Cloud Digital Leader -->
-                    <article class="cert-card" data-cert="gcp-cdl">
-                      <div class="cert-card-header">
-                        <div class="cert-issuer-wrap">
-                          <div class="cert-badge-icon" aria-hidden="true">
-                            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/googlecloud/googlecloud-original.svg"
-                              alt="" width="24" height="24" loading="lazy" />
-                          </div>
-                          <div>
-                            <p class="cert-issuer">Google Cloud</p>
-                            <span class="cert-status-chip cert-status-chip--active">Active Credential</span>
-                          </div>
-                        </div>
-                        <span class="cert-series-tag">Series 64125</span>
-                      </div>
-
-                      <h3 class="cert-title">Google Cloud Certified &mdash; Cloud Digital Leader</h3>
-
-                      <dl class="cert-meta-grid">
-                        <div class="cert-meta-item">
-                          <dt>Issued</dt>
-                          <dd>13 Feb 2024</dd>
-                        </div>
-                        <div class="cert-meta-item">
-                          <dt>Expires</dt>
-                          <dd>13 Feb 2027</dd>
-                        </div>
-                        <div class="cert-meta-item cert-meta-item--full">
-                          <dt>Credential ID</dt>
-                          <dd class="font-mono text-xs break-all">f2fb68cde83d418b9ca13437e094b90f</dd>
-                        </div>
-                      </dl>
-
-                      <div class="cert-card-actions">
-                        <button type="button" class="cert-action-btn" data-cert-trigger="gcp-cdl">
-                          <span>View Certificate</span>
-                          <span aria-hidden="true">↗</span>
-                        </button>
-                      </div>
-                    </article>
-
-                    <!-- Cert 2: Capgemini OCEAN Core Java -->
-                    <article class="cert-card" data-cert="capgemini-java">
-                      <div class="cert-card-header">
-                        <div class="cert-issuer-wrap">
-                          <div class="cert-badge-icon" aria-hidden="true">
-                            <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
-                              <path d="M21 10.5A7 7 0 1 0 21 21.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-                              <circle cx="22" cy="16" r="2.2" fill="hsl(var(--primary))" />
-                            </svg>
-                          </div>
-                          <div>
-                            <p class="cert-issuer">Capgemini</p>
-                            <span class="cert-status-chip">Practitioner</span>
-                          </div>
-                        </div>
-                        <span class="cert-series-tag">OCEAN Program</span>
-                      </div>
-
-                      <h3 class="cert-title">Java &ndash; Core Java</h3>
-
-                      <dl class="cert-meta-grid">
-                        <div class="cert-meta-item">
-                          <dt>Issued</dt>
-                          <dd>Dec 2023</dd>
-                        </div>
-                        <div class="cert-meta-item">
-                          <dt>Proficiency</dt>
-                          <dd>Practitioner &middot; Grade A5</dd>
-                        </div>
-                        <div class="cert-meta-item cert-meta-item--full">
-                          <dt>Track</dt>
-                          <dd class="font-mono text-xs">Software Engineering &middot; Capability Baselining</dd>
-                        </div>
-                      </dl>
-
-                      <div class="cert-card-actions">
-                        <button type="button" class="cert-action-btn" data-cert-trigger="capgemini-java">
-                          <span>View Certificate</span>
-                          <span aria-hidden="true">↗</span>
-                        </button>
-                      </div>
-                    </article>
-                  </div>
-                </div>
-              </section>
-
-              <!-- Certifications Viewer Modal -->
-              <div id="cert-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Certificate Viewer" aria-hidden="true" inert>
-                <button type="button" class="modal-close-btn" id="modal-close" aria-label="Close modal">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </button>
-                <div class="modal-content-wrap">
-                  <div id="modal-body" class="flex flex-col items-center justify-center min-h-[320px]">
-                    <!-- Dynamic certificate layout is loaded here by JS -->
-                  </div>
-                </div>
-              </div>
-
-              <!-- Section: Education -->
-              <section class="pb-section section" id="education" aria-label="Education History">
-                <div class="container">
-                  <div class="flex flex-wrap items-center justify-between gap-4 mb-10 slide-reveal">
-                    <div class="flex items-center gap-4">
-                      <svg viewBox="0 0 25 29" width="25" height="29" class="animate-spin duration-7000" aria-hidden="true">
-                        <use href="#section-flower"></use>
-                      </svg>
-                      <h2 class="text-xl uppercase leading-none text-foreground">Education</h2>
-                    </div>
-                    <p class="text-xs sm:text-sm text-muted-foreground font-mono">
-                      Academic foundation &amp; engineering degree
-                    </p>
-                  </div>
-
-                  <div class="edu-layout slide-reveal">
-                    <!-- Primary Highlight: Bachelor of Technology -->
-                    <article class="edu-card edu-card--featured">
-                      <div class="edu-featured-top">
-                        <div class="edu-degree-wrap">
-                          <div class="edu-icon-box" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
-                              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                            </svg>
-                          </div>
-                          <div>
-                            <span class="edu-level-badge">Undergraduate Degree &middot; B.Tech</span>
-                            <h3 class="edu-featured-title font-anton">Bachelor of Technology</h3>
-                            <p class="edu-featured-branch">EEE &ndash; Electrical and Electronics Engineering</p>
-                          </div>
-                        </div>
-
-                        <div class="edu-badges-right">
-                          <span class="exp-date-badge">June 2021</span>
-                          <span class="edu-score-pill">CGPA: 8.2 / 10.0</span>
-                        </div>
-                      </div>
-
-                      <div class="edu-featured-footer">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                          class="text-primary shrink-0" aria-hidden="true">
-                          <path d="M3 21h18"></path>
-                          <path d="M5 21V7l7-4 7 4v14"></path>
-                          <path d="M9 21v-6h6v6"></path>
-                        </svg>
-                        <span>Sree Chaitanya Institute Of Technological Sciences</span>
-                      </div>
-                    </article>
-
-                    <!-- Compact Secondary Qualifications -->
-                    <div class="edu-secondary-grid">
-                      <!-- Intermediate -->
-                      <article class="edu-card edu-card--compact">
-                        <div class="edu-compact-head">
-                          <div>
-                            <h3 class="edu-compact-title">Intermediate (MPC)</h3>
-                            <p class="edu-compact-sub">Maths, Physics &amp; Chemistry</p>
-                          </div>
-                          <span class="edu-score-pill">CGPA: 9.0 / 10.0</span>
-                        </div>
-                        <p class="edu-compact-inst">Sree Chaitanya Junior College</p>
-                      </article>
-
-                      <!-- SSC -->
-                      <article class="edu-card edu-card--compact">
-                        <div class="edu-compact-head">
-                          <div>
-                            <h3 class="edu-compact-title">SSC</h3>
-                            <p class="edu-compact-sub">Secondary School Certificate</p>
-                          </div>
-                          <span class="edu-score-pill">CGPA: 8.2 / 10.0</span>
-                        </div>
-                        <p class="edu-compact-inst">Sree Chaitanya High School</p>
-                      </article>
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              <!-- Section: Projects Showcase -->
+              <!-- Section: Projects Showcase (Enterprise Case Studies + Personal Builds) -->
               <section class="pb-section section" id="selected-projects" aria-label="Projects Showcase">
                 <div class="container">
                   <div class="flex flex-wrap items-center justify-between gap-4 mb-10 slide-reveal">
                     <div class="flex items-center gap-4">
-                      <svg viewBox="0 0 25 29" width="25" height="29" class="animate-spin duration-7000" aria-hidden="true">
+                      <svg viewBox="0 0 25 29" width="22" height="25" aria-hidden="true">
                         <use href="#section-flower"></use>
                       </svg>
                       <h2 class="text-xl uppercase leading-none text-foreground">Enterprise Projects</h2>
@@ -1725,7 +1496,7 @@
                               <span class="repo-btn-label">GitHub Repository</span>
                               <span aria-hidden="true">↗</span>
                             </a>
-                            <a href="#" target="_blank" rel="noopener noreferrer"
+                            <a target="_blank" rel="noopener noreferrer"
                               class="personal-btn personal-btn-secondary repo-demo-btn" hidden>
                               <span>Live Demo</span>
                               <span aria-hidden="true">↗</span>
@@ -1801,10 +1572,10 @@
                               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
                               </svg>
-                              <span class="repo-btn-label">GitHub Repository</span>
+                              <span class="repo-btn-label">View GitHub Profile</span>
                               <span aria-hidden="true">↗</span>
                             </a>
-                            <a href="#" target="_blank" rel="noopener noreferrer"
+                            <a target="_blank" rel="noopener noreferrer"
                               class="personal-btn personal-btn-secondary repo-demo-btn" hidden>
                               <span>Live Demo</span>
                               <span aria-hidden="true">↗</span>
@@ -1834,13 +1605,201 @@
                 </div>
               </div>
 
+              <!-- Section: Certifications -->
+              <section class="pb-section section" id="certifications" aria-label="Certifications">
+                <div class="container">
+                  <div class="flex flex-wrap items-center justify-between gap-4 mb-10 slide-reveal">
+                    <div class="flex items-center gap-4">
+                      <svg viewBox="0 0 25 29" width="22" height="25" aria-hidden="true">
+                        <use href="#section-flower"></use>
+                      </svg>
+                      <h2 class="text-xl uppercase leading-none text-foreground">Certifications</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-muted-foreground font-mono">
+                      Verified credentials &amp; practitioner programs
+                    </p>
+                  </div>
+
+                  <div class="cert-grid slide-reveal">
+                    <!-- Cert 1: Google Cloud Certified — Cloud Digital Leader -->
+                    <article class="cert-card" data-cert="gcp-cdl">
+                      <div class="cert-card-header">
+                        <div class="cert-issuer-wrap">
+                          <div class="cert-badge-icon" aria-hidden="true">
+                            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/googlecloud/googlecloud-original.svg"
+                              alt="" width="24" height="24" loading="lazy" />
+                          </div>
+                          <div>
+                            <p class="cert-issuer">Google Cloud</p>
+                            <span class="cert-status-chip cert-status-chip--active">Active Credential</span>
+                          </div>
+                        </div>
+                        <span class="cert-series-tag">Series 64125</span>
+                      </div>
+
+                      <h3 class="cert-title">Google Cloud Certified &mdash; Cloud Digital Leader</h3>
+
+                      <dl class="cert-meta-grid">
+                        <div class="cert-meta-item">
+                          <dt>Issued</dt>
+                          <dd>13 Feb 2024</dd>
+                        </div>
+                        <div class="cert-meta-item">
+                          <dt>Expires</dt>
+                          <dd>13 Feb 2027</dd>
+                        </div>
+                        <div class="cert-meta-item cert-meta-item--full">
+                          <dt>Credential ID</dt>
+                          <dd class="font-mono text-xs break-all">f2fb68cde83d418b9ca13437e094b90f</dd>
+                        </div>
+                      </dl>
+
+                      <div class="cert-card-actions">
+                        <button type="button" class="cert-action-btn" data-cert-trigger="gcp-cdl">
+                          <span>View Certificate</span>
+                          <span aria-hidden="true">↗</span>
+                        </button>
+                      </div>
+                    </article>
+
+                    <!-- Cert 2: Capgemini OCEAN Core Java -->
+                    <article class="cert-card" data-cert="capgemini-java">
+                      <div class="cert-card-header">
+                        <div class="cert-issuer-wrap">
+                          <div class="cert-badge-icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+                              <path d="M21 10.5A7 7 0 1 0 21 21.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                              <circle cx="22" cy="16" r="2.2" fill="hsl(var(--primary))" />
+                            </svg>
+                          </div>
+                          <div>
+                            <p class="cert-issuer">Capgemini</p>
+                            <span class="cert-status-chip">Practitioner</span>
+                          </div>
+                        </div>
+                        <span class="cert-series-tag">OCEAN Program</span>
+                      </div>
+
+                      <h3 class="cert-title">Java &ndash; Core Java</h3>
+
+                      <dl class="cert-meta-grid">
+                        <div class="cert-meta-item">
+                          <dt>Issued</dt>
+                          <dd>Dec 2023</dd>
+                        </div>
+                        <div class="cert-meta-item">
+                          <dt>Proficiency</dt>
+                          <dd>Practitioner &middot; Grade A5</dd>
+                        </div>
+                        <div class="cert-meta-item cert-meta-item--full">
+                          <dt>Track</dt>
+                          <dd class="font-mono text-xs">Software Engineering &middot; Capability Baselining</dd>
+                        </div>
+                      </dl>
+
+                      <div class="cert-card-actions">
+                        <button type="button" class="cert-action-btn" data-cert-trigger="capgemini-java">
+                          <span>View Certificate</span>
+                          <span aria-hidden="true">↗</span>
+                        </button>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Certifications Viewer Modal -->
+              <div id="cert-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Certificate Viewer" aria-hidden="true" inert>
+                <button type="button" class="modal-close-btn" id="modal-close" aria-label="Close modal">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+                <div class="modal-content-wrap">
+                  <div id="modal-body" class="flex flex-col items-center justify-center min-h-[320px]">
+                    <!-- Dynamic certificate layout is loaded here by JS -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section: Education -->
+              <section class="pb-section section" id="education" aria-label="Education History">
+                <div class="container">
+                  <div class="flex flex-wrap items-center justify-between gap-4 mb-10 slide-reveal">
+                    <div class="flex items-center gap-4">
+                      <svg viewBox="0 0 25 29" width="22" height="25" aria-hidden="true">
+                        <use href="#section-flower"></use>
+                      </svg>
+                      <h2 class="text-xl uppercase leading-none text-foreground">Education</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-muted-foreground font-mono">
+                      Engineering degree &amp; academic background
+                    </p>
+                  </div>
+
+                  <div class="edu-layout slide-reveal">
+                    <!-- Primary Highlight: Bachelor of Technology -->
+                    <article class="edu-card edu-card--featured">
+                      <div class="edu-featured-top">
+                        <div class="edu-degree-wrap">
+                          <div class="edu-icon-box" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                            </svg>
+                          </div>
+                          <div>
+                            <span class="edu-level-badge">Undergraduate Degree &middot; B.Tech</span>
+                            <h3 class="edu-featured-title font-anton">Bachelor of Technology</h3>
+                            <p class="edu-featured-branch">EEE &ndash; Electrical and Electronics Engineering</p>
+                          </div>
+                        </div>
+
+                        <div class="edu-badges-right">
+                          <span class="exp-date-badge">June 2021</span>
+                          <span class="edu-score-pill">CGPA: 8.2 / 10.0</span>
+                        </div>
+                      </div>
+
+                      <div class="edu-featured-footer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                          class="text-primary shrink-0" aria-hidden="true">
+                          <path d="M3 21h18"></path>
+                          <path d="M5 21V7l7-4 7 4v14"></path>
+                          <path d="M9 21v-6h6v6"></path>
+                        </svg>
+                        <span>Sree Chaitanya Institute Of Technological Sciences</span>
+                      </div>
+                    </article>
+
+                    <!-- Compact Earlier Academic Foundation -->
+                    <div class="edu-foundation-bar" aria-label="Secondary Academic Qualifications">
+                      <span class="edu-foundation-label">Prior Academics</span>
+                      <div class="edu-foundation-items">
+                        <span class="edu-foundation-item">
+                          <strong class="text-foreground font-medium">Intermediate (MPC)</strong> &middot; Sree Chaitanya Junior College &middot; <span class="text-primary font-mono">9.0 / 10.0</span>
+                        </span>
+                        <span class="edu-foundation-sep" aria-hidden="true">/</span>
+                        <span class="edu-foundation-item">
+                          <strong class="text-foreground font-medium">SSC</strong> &middot; Sree Chaitanya High School &middot; <span class="text-primary font-mono">8.2 / 10.0</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
               <!-- Section: Recommendations (Remains hidden until genuine recommendations are added) -->
               <section class="pb-section section recommendations-section" id="recommendations"
                 aria-label="Recommendations" hidden>
                 <div class="container">
                   <div class="flex flex-wrap items-center justify-between gap-4 mb-10 slide-reveal">
                     <div class="flex items-center gap-4">
-                      <svg viewBox="0 0 25 29" width="25" height="29" class="animate-spin duration-7000" aria-hidden="true">
+                      <svg viewBox="0 0 25 29" width="22" height="25" aria-hidden="true">
                         <use href="#section-flower"></use>
                       </svg>
                       <h2 class="text-xl uppercase leading-none text-foreground">Recommendations</h2>
